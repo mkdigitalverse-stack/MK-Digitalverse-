@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { CompleteLeadRecord, OpportunityStage } from '../../services/qualification';
 import { adminLeadsService, AdminAuthUser } from '../../services/adminLeadsService';
 import { GrowthAnalyticsService } from '../../services/growthAnalyticsService';
@@ -122,48 +122,104 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
     Partial<Record<'clients' | 'invoices' | 'payments' | 'expenses' | 'contracts', string>>
   >({});
 
-  const loadFinanceData = async () => {
+  // Asynchronous concurrency & reconciliation preservation refs
+  const financeRequestIdRef = useRef<number>(0);
+  const clientsRef = useRef<ClientRecord[]>([]);
+  const paymentsRef = useRef<PaymentRecord[]>([]);
+  const invoicesRef = useRef<InvoiceRecord[]>([]);
+  const hasLoadedValidClientsRef = useRef<boolean>(false);
+  const hasLoadedValidPaymentsRef = useRef<boolean>(false);
+  const hasLoadedContractsRef = useRef<boolean>(false);
+
+  const clearFinanceState = () => {
+    financeRequestIdRef.current += 1;
+    clientsRef.current = [];
+    paymentsRef.current = [];
+    invoicesRef.current = [];
+    hasLoadedValidClientsRef.current = false;
+    hasLoadedValidPaymentsRef.current = false;
+    hasLoadedContractsRef.current = false;
+    setClients([]);
+    setInvoices([]);
+    setPayments([]);
+    setExpenses([]);
+    setContracts([]);
+    setFinanceErrors({});
+    setIsLoadingFinance(false);
+  };
+
+  const loadFinanceData = async (options?: { includeContracts?: boolean }) => {
+    const requestId = ++financeRequestIdRef.current;
     setIsLoadingFinance(true);
     const nextErrors: Partial<Record<'clients' | 'invoices' | 'payments' | 'expenses' | 'contracts', string>> = {};
+    const shouldLoadContracts =
+      Boolean(options?.includeContracts) ||
+      activeTab === 'finance_contracts' ||
+      activeTab === 'finance_clients';
 
     try {
-      const [clientsRes, rawInvoicesRes, paymentsRes, expensesRes, contractsRes] =
+      const [clientsRes, rawInvoicesRes, paymentsRes, expensesRes] =
         await Promise.allSettled([
           financeService.getClients(),
           financeService.getRawInvoices(),
           financeService.getPayments(),
-          financeService.getExpenses(),
-          contractService.getContracts()
+          financeService.getExpenses()
         ]);
 
-      const resolvedClients = clientsRes.status === 'fulfilled' ? clientsRes.value : [];
+      // Discard stale out-of-order response
+      if (requestId !== financeRequestIdRef.current) {
+        return;
+      }
+
+      // 1. Clients: update on success, preserve previously valid clients on error
+      let effectiveClients = clientsRef.current;
       if (clientsRes.status === 'fulfilled') {
+        effectiveClients = clientsRes.value;
+        clientsRef.current = clientsRes.value;
+        hasLoadedValidClientsRef.current = true;
         setClients(clientsRes.value);
       } else {
         nextErrors.clients = clientsRes.reason?.message || 'Unable to load clients.';
         console.warn('[AdminLeadsPage] Failed to fetch clients:', clientsRes.reason);
       }
 
-      const resolvedPayments = paymentsRes.status === 'fulfilled' ? paymentsRes.value : [];
+      // 2. Payments: update and enrich on success, preserve previously valid payments on error
+      let effectivePayments = paymentsRef.current;
       if (paymentsRes.status === 'fulfilled') {
-        setPayments(paymentsRes.value);
+        const invoiceSource =
+          rawInvoicesRes.status === 'fulfilled' ? rawInvoicesRes.value : invoicesRef.current;
+        const enrichedPayments = financeService.enrichPayments(
+          paymentsRes.value,
+          effectiveClients,
+          invoiceSource
+        );
+        effectivePayments = enrichedPayments;
+        paymentsRef.current = enrichedPayments;
+        hasLoadedValidPaymentsRef.current = true;
+        setPayments(enrichedPayments);
       } else {
         nextErrors.payments = paymentsRes.reason?.message || 'Unable to load payments.';
         console.warn('[AdminLeadsPage] Failed to fetch payments:', paymentsRes.reason);
       }
 
+      // 3. Invoices & Reconciliation:
+      // Never replace previously valid invoice payment or client data with empty arrays on partial failure
+      let effectiveInvoices = invoicesRef.current;
       if (rawInvoicesRes.status === 'fulfilled') {
         const reconciledInvoices = financeService.reconcileInvoices(
           rawInvoicesRes.value,
-          resolvedClients,
-          resolvedPayments
+          effectiveClients,
+          effectivePayments
         );
+        effectiveInvoices = reconciledInvoices;
+        invoicesRef.current = reconciledInvoices;
         setInvoices(reconciledInvoices);
       } else {
         nextErrors.invoices = rawInvoicesRes.reason?.message || 'Unable to load invoices.';
         console.warn('[AdminLeadsPage] Failed to fetch invoices:', rawInvoicesRes.reason);
       }
 
+      // 4. Expenses
       if (expensesRes.status === 'fulfilled') {
         setExpenses(expensesRes.value);
       } else {
@@ -171,16 +227,32 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
         console.warn('[AdminLeadsPage] Failed to fetch expenses:', expensesRes.reason);
       }
 
-      if (contractsRes.status === 'fulfilled') {
-        setContracts(contractsRes.value);
-      } else {
-        nextErrors.contracts = contractsRes.reason?.message || 'Unable to load contracts.';
-        console.warn('[AdminLeadsPage] Failed to fetch contracts:', contractsRes.reason);
+      // 5. Contracts (only loaded when viewing Contracts/Clients or after contract mutations)
+      if (shouldLoadContracts) {
+        try {
+          const loadedContracts = await contractService.getContracts({
+            clients: effectiveClients,
+            invoices: effectiveInvoices
+          });
+          if (requestId !== financeRequestIdRef.current) {
+            return;
+          }
+          hasLoadedContractsRef.current = true;
+          setContracts(loadedContracts);
+        } catch (contractErr: any) {
+          if (requestId !== financeRequestIdRef.current) {
+            return;
+          }
+          nextErrors.contracts = contractErr?.message || 'Unable to load contracts.';
+          console.warn('[AdminLeadsPage] Failed to fetch contracts:', contractErr);
+        }
       }
 
       setFinanceErrors(nextErrors);
     } finally {
-      setIsLoadingFinance(false);
+      if (requestId === financeRequestIdRef.current) {
+        setIsLoadingFinance(false);
+      }
     }
   };
 
@@ -222,12 +294,26 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
     return () => unsubscribe();
   }, [isAdmin]);
 
-  // Load finance records when admin is verified
+  // Load finance records when admin is verified; clear all finance state on sign-out or loss of admin access
   useEffect(() => {
-    if (isAdmin) {
-      loadFinanceData();
+    if (!isAdmin) {
+      clearFinanceState();
+      return;
     }
+    loadFinanceData();
   }, [isAdmin]);
+
+  // Lazy-load contracts only when navigating to Contracts or Clients tabs
+  useEffect(() => {
+    if (
+      isAdmin &&
+      (activeTab === 'finance_contracts' || activeTab === 'finance_clients') &&
+      !hasLoadedContractsRef.current &&
+      !isLoadingFinance
+    ) {
+      loadFinanceData({ includeContracts: true });
+    }
+  }, [isAdmin, activeTab]);
 
   // Handle ESC key for modals and drawers
   useEffect(() => {
@@ -251,6 +337,7 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
   };
 
   const handleSignOut = async () => {
+    clearFinanceState();
     try {
       await adminLeadsService.signOut();
     } catch (_) {}
@@ -294,7 +381,7 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
 
   const handleCreateContract = async (contractInput: any) => {
     await contractService.createContract(contractInput);
-    await loadFinanceData();
+    await loadFinanceData({ includeContracts: true });
     setIsCreateContractOpen(false);
     setInitialClientForContract(null);
     setInitialLeadIdForContract(null);
@@ -302,7 +389,7 @@ export const AdminLeadsPage: React.FC<AdminLeadsPageProps> = ({ onReturnHome }) 
 
   const handleCreateMilestone = async (milestoneInput: any) => {
     await contractService.createMilestone(milestoneInput);
-    await loadFinanceData();
+    await loadFinanceData({ includeContracts: true });
     setIsCreateMilestoneOpen(false);
     setActiveContractForMilestone(null);
   };

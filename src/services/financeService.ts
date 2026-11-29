@@ -64,6 +64,7 @@ class FinanceService {
   }
 
   private saveLocalCache() {
+    if (supabase) return;
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY_CLIENTS, JSON.stringify(this.cachedClients));
@@ -313,10 +314,12 @@ class FinanceService {
     payments: PaymentRecord[]
   ): InvoiceRecord[] {
     const clientMap = new Map<string, ClientRecord>(clients.map(c => [c.id, c]));
+    const priorInvoiceMap = new Map<string, InvoiceRecord>(this.cachedInvoices.map(i => [i.id, i]));
     const todayStr = ReportingDateService.toLocalDateString(new Date());
 
     const reconciled: InvoiceRecord[] = rawInvoices.map((row: any) => {
       const client = clientMap.get(row.client_id);
+      const priorInvoice = priorInvoiceMap.get(row.id);
       const invoiceId = row.id;
 
       // Dynamic calculation: Amount Paid is the SUM of all completed payments linked to this invoice
@@ -347,11 +350,27 @@ class FinanceService {
         calculatedStatus = 'overdue';
       }
 
+      const resolvedClientName =
+        client?.name ||
+        row.clientName ||
+        row.client_name ||
+        (priorInvoice?.clientName && priorInvoice.clientName !== 'Unknown Client'
+          ? priorInvoice.clientName
+          : 'Client Record Unavailable');
+
+      const resolvedOrgName =
+        client?.organizationName ||
+        row.organizationName ||
+        row.organization_name ||
+        (priorInvoice?.organizationName && priorInvoice.organizationName !== 'Healthcare Partner'
+          ? priorInvoice.organizationName
+          : '');
+
       return {
         id: row.id,
         clientId: row.client_id,
-        clientName: client?.name || 'Unknown Client',
-        organizationName: client?.organizationName || 'Healthcare Partner',
+        clientName: resolvedClientName,
+        organizationName: resolvedOrgName,
         invoiceNumber: row.invoice_number,
         title: row.title,
         issueDate: row.issue_date,
@@ -486,14 +505,12 @@ class FinanceService {
 
   public async updateInvoiceStatus(invoiceId: string, status: InvoiceStatus): Promise<void> {
     if (supabase) {
-      try {
-        const { error } = await supabase
-          .from('invoices')
-          .update({ status })
-          .eq('id', invoiceId);
-        if (error) throw new Error(error.message);
-      } catch (err) {
-        console.warn('[FinanceService] Supabase updateInvoiceStatus note:', err);
+      const { error } = await supabase
+        .from('invoices')
+        .update({ status })
+        .eq('id', invoiceId);
+      if (error) {
+        throw new Error(`Failed to update invoice status: ${error.message}`);
       }
     }
     const idx = this.cachedInvoices.findIndex(i => i.id === invoiceId);
@@ -507,28 +524,66 @@ class FinanceService {
   // PAYMENTS (REALIZED CASH INCOME & PAYPAL RECORDING)
   // ============================================================================
 
-  public async getPayments(): Promise<PaymentRecord[]> {
+  /**
+   * Enriches payment records with client and invoice metadata in memory,
+   * avoiding fragile PostgREST embedded foreign-key joins.
+   */
+  public enrichPayments(
+    payments: PaymentRecord[],
+    clients: ClientRecord[] = this.cachedClients,
+    invoices: Array<{ id: string; invoiceNumber?: string; invoice_number?: string }> = this.cachedInvoices
+  ): PaymentRecord[] {
+    const clientMap = new Map<string, ClientRecord>(clients.map(c => [c.id, c]));
+    const invoiceMap = new Map<string, string>();
+    invoices.forEach(inv => {
+      const num = inv.invoiceNumber || inv.invoice_number;
+      if (inv.id && num) {
+        invoiceMap.set(inv.id, num);
+      }
+    });
+
+    const enriched = payments.map(payment => {
+      const client = clientMap.get(payment.clientId);
+      const linkedInvoiceNum = payment.invoiceId ? invoiceMap.get(payment.invoiceId) : null;
+      return {
+        ...payment,
+        clientName:
+          client?.name ||
+          (payment.clientName &&
+          payment.clientName !== 'Unknown Client' &&
+          payment.clientName !== 'Client Record Unavailable'
+            ? payment.clientName
+            : 'Client Record Unavailable'),
+        organizationName: client?.organizationName || payment.organizationName || '',
+        invoiceNumber: linkedInvoiceNum || payment.invoiceNumber || null
+      };
+    });
+
+    this.cachedPayments = enriched;
+    return enriched;
+  }
+
+  public async getPayments(options?: {
+    clients?: ClientRecord[];
+    invoices?: Array<{ id: string; invoiceNumber?: string; invoice_number?: string }>;
+  }): Promise<PaymentRecord[]> {
     if (supabase) {
       const { data, error } = await supabase
         .from('payments')
-        .select(`
-            *,
-            clients:client_id (name, organization_name),
-            invoices:invoice_id (invoice_number)
-          `)
+        .select('*')
         .order('payment_date', { ascending: false });
 
       if (error) {
         throw new Error(`Failed to load payments: ${error.message}`);
       }
 
-      const mapped: PaymentRecord[] = (data || []).map((row: any) => ({
+      const rawMapped: PaymentRecord[] = (data || []).map((row: any) => ({
         id: row.id,
         invoiceId: row.invoice_id || null,
         clientId: row.client_id,
-        clientName: row.clients?.name || 'Unknown Client',
-        organizationName: row.clients?.organization_name || '',
-        invoiceNumber: row.invoices?.invoice_number || null,
+        clientName: row.clients?.name || row.client_name || 'Client Record Unavailable',
+        organizationName: row.clients?.organization_name || row.organization_name || '',
+        invoiceNumber: row.invoices?.invoice_number || row.invoice_number || null,
         paymentDate: row.payment_date,
         amount: Number(row.amount || 0),
         feeAmount: Number(row.fee_amount || 0),
@@ -541,8 +596,12 @@ class FinanceService {
         recordedBy: row.recorded_by || null,
         createdAt: row.created_at
       }));
-      this.cachedPayments = mapped;
-      return mapped;
+
+      return this.enrichPayments(
+        rawMapped,
+        options?.clients ?? this.cachedClients,
+        options?.invoices ?? this.cachedInvoices
+      );
     }
     return [...this.cachedPayments];
   }
@@ -638,15 +697,13 @@ class FinanceService {
     if (!paymentId) throw new Error('Payment ID is required.');
 
     if (supabase) {
-      try {
-        const { error } = await supabase
-          .from('payments')
-          .update({ status })
-          .eq('id', paymentId);
+      const { error } = await supabase
+        .from('payments')
+        .update({ status })
+        .eq('id', paymentId);
 
-        if (error) throw new Error(error.message);
-      } catch (err: any) {
-        console.warn('[FinanceService] Supabase updatePaymentStatus note:', err?.message);
+      if (error) {
+        throw new Error(`Failed to update payment status: ${error.message}`);
       }
     }
 
@@ -773,14 +830,12 @@ class FinanceService {
 
   public async deleteExpense(expenseId: string): Promise<void> {
     if (supabase) {
-      try {
-        const { error } = await supabase
-          .from('expenses')
-          .delete()
-          .eq('id', expenseId);
-        if (error) throw new Error(error.message);
-      } catch (err: any) {
-        console.warn('[FinanceService] Supabase deleteExpense note:', err?.message);
+      const { error } = await supabase
+        .from('expenses')
+        .delete()
+        .eq('id', expenseId);
+      if (error) {
+        throw new Error(`Failed to delete expense: ${error.message}`);
       }
     }
     this.cachedExpenses = this.cachedExpenses.filter(e => e.id !== expenseId);

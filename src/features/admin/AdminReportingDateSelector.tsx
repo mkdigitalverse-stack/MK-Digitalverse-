@@ -25,27 +25,33 @@ export const AdminReportingDateSelector: React.FC<AdminReportingDateSelectorProp
   dateContext,
   onChangePeriod
 }) => {
+  const safeDateContext: ReportingDateContext =
+    dateContext && dateContext.currentRange
+      ? dateContext
+      : ReportingDateService.resolveDateContext('30days');
+
   const [isOpen, setIsOpen] = useState(false);
-  const [showCustomPicker, setShowCustomPicker] = useState(dateContext?.period === 'custom');
+  const [showCustomPicker, setShowCustomPicker] = useState(safeDateContext.period === 'custom');
   const [customStart, setCustomStart] = useState(
-    dateContext?.customStartDate ||
+    safeDateContext.customStartDate ||
       ReportingDateService.toLocalDateString(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000))
   );
   const [customEnd, setCustomEnd] = useState(
-    dateContext?.customEndDate || ReportingDateService.toLocalDateString(new Date())
+    safeDateContext.customEndDate || ReportingDateService.toLocalDateString(new Date())
   );
   const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (dateContext?.customStartDate) {
-      setCustomStart(dateContext.customStartDate);
+    if (safeDateContext.customStartDate) {
+      setCustomStart(safeDateContext.customStartDate);
     }
-    if (dateContext?.customEndDate) {
-      setCustomEnd(dateContext.customEndDate);
+    if (safeDateContext.customEndDate) {
+      setCustomEnd(safeDateContext.customEndDate);
     }
-  }, [dateContext?.customStartDate, dateContext?.customEndDate]);
+  }, [safeDateContext.customStartDate, safeDateContext.customEndDate]);
 
-  const activeOption = PERIOD_OPTIONS.find(p => p.id === dateContext?.period) || PERIOD_OPTIONS[5]; // Default This Month
+  const activeOption =
+    PERIOD_OPTIONS.find(p => p.id === safeDateContext.period) || PERIOD_OPTIONS[2]; // Default Last 30 Days
 
   const handleSelect = (id: ReportingPeriod) => {
     setValidationError(null);
@@ -98,7 +104,7 @@ export const AdminReportingDateSelector: React.FC<AdminReportingDateSelectorProp
                 {activeOption.label}
               </span>
               <span className="text-[10px] text-slate-500 font-normal leading-none mt-0.5">
-                {dateContext.currentRange.label}
+                {safeDateContext.currentRange?.label || ''}
               </span>
             </div>
           </div>
@@ -120,7 +126,7 @@ export const AdminReportingDateSelector: React.FC<AdminReportingDateSelectorProp
 
               <div className="py-1">
                 {PERIOD_OPTIONS.map((opt) => {
-                  const isSelected = opt.id === dateContext.period;
+                  const isSelected = opt.id === safeDateContext.period;
                   return (
                     <button
                       key={opt.id}
@@ -139,16 +145,27 @@ export const AdminReportingDateSelector: React.FC<AdminReportingDateSelectorProp
                 })}
               </div>
 
-              {dateContext.previousRange && (
+              {safeDateContext.previousRange && (
                 <div className="px-3 py-2 bg-slate-50/60 text-[11px] text-slate-500">
                   <span className="font-medium text-slate-700 block mb-0.5">Prior Comparison Period:</span>
-                  <span>{dateContext.previousRange.label}</span>
+                  <span>{safeDateContext.previousRange.label}</span>
                 </div>
               )}
             </div>
           </>
         )}
       </div>
+
+      {/* Custom Date Range Re-edit Button when Custom Range is active and picker is collapsed */}
+      {safeDateContext.period === 'custom' && !showCustomPicker && (
+        <button
+          type="button"
+          onClick={() => setShowCustomPicker(true)}
+          className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium transition-colors"
+        >
+          Edit Dates
+        </button>
+      )}
 
       {/* Custom Date Range Inline Controls (When active) */}
       {showCustomPicker && (
@@ -193,10 +210,10 @@ export const AdminReportingDateSelector: React.FC<AdminReportingDateSelectorProp
       )}
 
       {/* Comparison badge/indicator (Clean metadata, zero-pill) */}
-      {dateContext.previousRange && !showCustomPicker && (
+      {safeDateContext.previousRange && !showCustomPicker && (
         <span className="text-[11px] text-slate-500 hidden md:inline-flex items-center gap-1">
           <span>vs.</span>
-          <span className="font-medium text-slate-700">{dateContext.previousRange.label}</span>
+          <span className="font-medium text-slate-700">{safeDateContext.previousRange.label}</span>
         </span>
       )}
     </div>

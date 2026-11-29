@@ -21,7 +21,7 @@ import {
   ClientPortalViewData
 } from '../types/contracts';
 import { financeService } from './financeService';
-import { ClientRecord } from '../types/finance';
+import { ClientRecord, InvoiceRecord } from '../types/finance';
 
 const LOCAL_STORAGE_KEY_CONTRACTS = 'mk_contracts_ledger_v1';
 const LOCAL_STORAGE_KEY_MILESTONES = 'mk_contract_milestones_v1';
@@ -33,7 +33,9 @@ class ContractService {
   private cachedActivities: ContractActivityRecord[] = [];
 
   constructor() {
-    this.initLocalCache();
+    if (!supabase) {
+      this.initLocalCache();
+    }
   }
 
   private initLocalCache() {
@@ -54,6 +56,7 @@ class ContractService {
   }
 
   private saveLocalCache() {
+    if (supabase) return;
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY_CONTRACTS, JSON.stringify(this.cachedContracts));
@@ -91,29 +94,27 @@ class ContractService {
   // CONTRACTS CRUD & RECONCILIATION
   // ============================================================================
 
-  public async getContracts(): Promise<ContractRecord[]> {
+  public async getContracts(options?: {
+    clients?: ClientRecord[];
+    invoices?: InvoiceRecord[];
+  }): Promise<ContractRecord[]> {
     let rawContracts: any[] = [];
-    const clients = await financeService.getClients();
+    const clients = options?.clients ?? (await financeService.getClients());
     const clientMap = new Map<string, ClientRecord>(clients.map(c => [c.id, c]));
-    const allInvoices = await financeService.getInvoices();
-    const allMilestones = await this.getMilestones();
+    const allInvoices = options?.invoices ?? (await financeService.getInvoices({ clients }));
+    const allMilestones = await this.getMilestones(undefined, { invoices: allInvoices });
 
     if (supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('contracts')
-          .select('*')
-          .order('created_at', { ascending: false });
+      const { data, error } = await supabase
+        .from('contracts')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-        if (!error && data) {
-          rawContracts = data;
-        }
-      } catch (e) {
-        console.warn('[ContractService] Supabase contracts query fallback:', e);
+      if (error) {
+        throw new Error(`Failed to load contracts: ${error.message}`);
       }
-    }
-
-    if (rawContracts.length === 0 && this.cachedContracts.length > 0) {
+      rawContracts = data || [];
+    } else if (this.cachedContracts.length > 0) {
       rawContracts = this.cachedContracts.map(c => ({
         id: c.id,
         client_id: c.clientId,
@@ -346,23 +347,23 @@ class ContractService {
   // MILESTONES CRUD
   // ============================================================================
 
-  public async getMilestones(contractId?: string): Promise<ContractMilestoneRecord[]> {
+  public async getMilestones(
+    contractId?: string,
+    options?: { invoices?: InvoiceRecord[] }
+  ): Promise<ContractMilestoneRecord[]> {
     let rawMilestones: any[] = [];
-    const allInvoices = await financeService.getInvoices();
+    const allInvoices = options?.invoices ?? (await financeService.getInvoices());
     const invMap = new Map(allInvoices.map(i => [i.id, i.invoiceNumber]));
 
     if (supabase) {
-      try {
-        let query = supabase.from('contract_milestones').select('*').order('sequence_number', { ascending: true });
-        if (contractId) query = query.eq('contract_id', contractId);
-        const { data, error } = await query;
-        if (!error && data) rawMilestones = data;
-      } catch (e) {
-        console.warn('[ContractService] Supabase milestones query fallback:', e);
+      let query = supabase.from('contract_milestones').select('*').order('sequence_number', { ascending: true });
+      if (contractId) query = query.eq('contract_id', contractId);
+      const { data, error } = await query;
+      if (error) {
+        throw new Error(`Failed to load contract milestones: ${error.message}`);
       }
-    }
-
-    if (rawMilestones.length === 0 && this.cachedMilestones.length > 0) {
+      rawMilestones = data || [];
+    } else if (this.cachedMilestones.length > 0) {
       rawMilestones = this.cachedMilestones.map(m => ({
         id: m.id,
         contract_id: m.contractId,

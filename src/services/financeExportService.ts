@@ -86,7 +86,7 @@ export class FinanceExportService {
     ]);
 
     const csv = [headers.map(escapeCsvField).join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-    const safeDate = new Date().toISOString().split('T')[0];
+    const safeDate = ReportingDateService.toLocalDateString(new Date());
     triggerDownload(csv, `mk_digitalverse_invoices_${safeDate}.csv`);
   }
 
@@ -125,7 +125,7 @@ export class FinanceExportService {
     ]);
 
     const csv = [headers.map(escapeCsvField).join(','), ...rows.map(r => r.map(escapeCsvField).join(','))].join('\r\n');
-    const safeDate = new Date().toISOString().split('T')[0];
+    const safeDate = ReportingDateService.toLocalDateString(new Date());
     triggerDownload(csv, `mk_digitalverse_payments_${safeDate}.csv`);
   }
 
