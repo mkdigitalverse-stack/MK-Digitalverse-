@@ -8,6 +8,10 @@ import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
 import { HomePage } from './features/home/HomePage';
 import { MultiIndustryHomePage } from './features/home/MultiIndustryHomePage';
 import { AboutPage } from './features/about/AboutPage';
+import { ServicesPage } from './features/services/ServicesPage';
+import { IndustriesPage } from './features/industries/IndustriesPage';
+import { BlogsPage } from './features/blogs/BlogsPage';
+import { ContactPage } from './features/contact/ContactPage';
 import { GrowthAuditModal } from './components/ui/GrowthAuditModal';
 import { DesignSystemPage } from './features/design-system/DesignSystemPage';
 import { AdminLeadsPage } from './features/admin/AdminLeadsPage';
@@ -35,6 +39,14 @@ export default function App() {
       ? 'Design System (DS-01)'
       : currentRoute === 'about'
       ? 'About MK Digitalverse'
+      : currentRoute === 'services'
+      ? 'Services'
+      : currentRoute === 'industries'
+      ? 'Industries'
+      : currentRoute === 'blogs'
+      ? 'Blogs & Insights'
+      : currentRoute === 'contact'
+      ? 'Contact Us'
       : currentRoute === 'healthcare'
       ? 'Healthcare Industry'
       : currentRoute === '404'
@@ -73,6 +85,71 @@ export default function App() {
       getMeta('meta[property="og:description"]')?.setAttribute('content', healthcareDesc);
       getMeta('meta[name="twitter:title"]')?.setAttribute('content', healthcareTitle);
       getMeta('meta[name="twitter:description"]')?.setAttribute('content', healthcareDesc);
+    } else if (currentRoute === 'about') {
+      const aboutTitle = 'About MK Digitalverse | Digital Growth Partner';
+      const aboutDesc = 'Meet MK Digitalverse and founder Digital Muid. We build integrated digital growth systems combining strategy, branding, AI automation, high-converting websites, sales funnels, and performance marketing.';
+      const aboutUrl = 'https://mkdigitalverse.in/about';
+
+      document.title = aboutTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', aboutDesc);
+      getCanonical()?.setAttribute('href', aboutUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', aboutUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', aboutTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', aboutDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', aboutTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', aboutDesc);
+    } else if (currentRoute === 'services') {
+      const servicesTitle = 'Services | Digital Growth Capabilities | MK Digitalverse';
+      const servicesDesc = 'Explore integrated digital growth services from MK Digitalverse: performance marketing, digital growth strategy, website design and development, AI and automation, online sales funnels, personal branding, and SaaS solutions.';
+      const servicesUrl = 'https://mkdigitalverse.in/services';
+
+      document.title = servicesTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', servicesDesc);
+      getCanonical()?.setAttribute('href', servicesUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', servicesUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', servicesTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', servicesDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', servicesTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', servicesDesc);
+    } else if (currentRoute === 'industries') {
+      const industriesTitle = 'Industries We Serve | Digital Growth Partner | MK Digitalverse';
+      const industriesDesc = 'Explore digital challenges, growth opportunities, and relevant MK Digitalverse capabilities across 15 industries—including Healthcare, Wellness, Real Estate, Interior Design, Construction, Education, E-Commerce, and Hospitality.';
+      const industriesUrl = 'https://mkdigitalverse.in/industries';
+
+      document.title = industriesTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', industriesDesc);
+      getCanonical()?.setAttribute('href', industriesUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', industriesUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', industriesTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', industriesDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', industriesTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', industriesDesc);
+    } else if (currentRoute === 'blogs') {
+      const blogsTitle = 'Blogs & Insights | Digital Growth Partner | MK Digitalverse';
+      const blogsDesc = 'Explore planned editorial briefings, industry resources, and practical digital growth guides from MK Digitalverse across strategy, marketing, websites, AI automation, sales funnels, personal branding, SaaS, and healthcare.';
+      const blogsUrl = 'https://mkdigitalverse.in/blogs';
+
+      document.title = blogsTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', blogsDesc);
+      getCanonical()?.setAttribute('href', blogsUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', blogsUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', blogsTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', blogsDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', blogsTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', blogsDesc);
+    } else if (currentRoute === 'contact') {
+      const contactTitle = 'Contact MK Digitalverse | Digital Growth Partner';
+      const contactDesc = 'Start a discovery conversation with MK Digitalverse. Call or WhatsApp +91 93358 17155, email mkdigitalverse@gmail.com, or submit our enquiry form to discuss your business growth goals.';
+      const contactUrl = 'https://mkdigitalverse.in/contact';
+
+      document.title = contactTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', contactDesc);
+      getCanonical()?.setAttribute('href', contactUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', contactUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', contactTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', contactDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', contactTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', contactDesc);
     }
 
     return () => {
@@ -134,20 +211,45 @@ export default function App() {
     );
   }
 
-  if (currentRoute === 'home') {
+  if (currentRoute === 'home' || currentRoute === 'about' || currentRoute === 'services' || currentRoute === 'industries' || currentRoute === 'blogs' || currentRoute === 'contact') {
     return (
       <>
-        <SeoStructuredData route="home" />
+        <SeoStructuredData route={currentRoute} />
         <div className="min-h-screen bg-[#FDFBF7] text-[#0A192F] font-sans selection:bg-[#C5A059] selection:text-white">
           <MultiIndustryHeader
             onOpenAuditModal={handleOpenAuditModal}
             onNavigate={navigateTo}
           />
           <main id="main-content">
-            <MultiIndustryHomePage
-              onOpenAuditModal={handleOpenAuditModal}
-              onNavigate={navigateTo}
-            />
+            {currentRoute === 'about' ? (
+              <AboutPage
+                onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+                onNavigateToSolutions={() => navigateTo('services')}
+              />
+            ) : currentRoute === 'services' ? (
+              <ServicesPage
+                onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+              />
+            ) : currentRoute === 'industries' ? (
+              <IndustriesPage
+                onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+              />
+            ) : currentRoute === 'blogs' ? (
+              <BlogsPage
+                onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+              />
+            ) : currentRoute === 'contact' ? (
+              <ContactPage onNavigate={navigateTo} />
+            ) : (
+              <MultiIndustryHomePage
+                onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+              />
+            )}
           </main>
           <MultiIndustryFooter
             onOpenAuditModal={handleOpenAuditModal}
@@ -169,7 +271,7 @@ export default function App() {
       {/* SEO Schema injection */}
       <SeoStructuredData route={currentRoute} />
 
-      {/* Global Layout */}
+      {/* Global Layout (Preserved for /Industries/Healthcare) */}
       <Layout
         activeIndustry={activeIndustry}
         onSelectIndustry={handleSelectIndustry}
@@ -177,18 +279,11 @@ export default function App() {
         currentRoute={currentRoute}
         onNavigate={navigateTo}
       >
-        {currentRoute === 'about' ? (
-          <AboutPage 
-            onOpenAuditModal={handleOpenAuditModal} 
-            onNavigateToSolutions={() => navigateTo('healthcare', 'capabilities')}
-          />
-        ) : (
-          <HomePage
-            activeIndustry={activeIndustry}
-            onSelectIndustry={handleSelectIndustry}
-            onOpenAuditModal={handleOpenAuditModal}
-          />
-        )}
+        <HomePage
+          activeIndustry={activeIndustry}
+          onSelectIndustry={handleSelectIndustry}
+          onOpenAuditModal={handleOpenAuditModal}
+        />
       </Layout>
 
       {/* Confidential Growth Audit Modal */}

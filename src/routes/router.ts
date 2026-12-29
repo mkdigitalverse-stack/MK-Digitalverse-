@@ -10,10 +10,14 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
-export type AppRoute = 'home' | 'healthcare' | 'about' | 'design-system' | 'admin-leads' | '404';
+export type AppRoute = 'home' | 'healthcare' | 'about' | 'services' | 'industries' | 'blogs' | 'contact' | 'design-system' | 'admin-leads' | '404';
 
 export const HEALTHCARE_ROUTE_PATH = '/Industries/Healthcare';
 const HEALTHCARE_ROUTE_PATH_LOWER = '/industries/healthcare';
+export const SERVICES_ROUTE_PATH = '/services';
+export const INDUSTRIES_ROUTE_PATH = '/industries';
+export const BLOGS_ROUTE_PATH = '/blogs';
+export const CONTACT_ROUTE_PATH = '/contact';
 
 export interface RouteState {
   currentRoute: AppRoute;
@@ -78,6 +82,22 @@ function resolveRoute(pathname: string, hash: string): {
     return { route: 'about', anchor: null };
   }
 
+  const isServicesHash = normalizedHash === `#${SERVICES_ROUTE_PATH}`;
+  const isServicesPath = cleanPath === SERVICES_ROUTE_PATH;
+
+  if (isServicesPath || isServicesHash) {
+    const hashAnchor = isServicesHash ? null : parseAnchorFromHash(hash);
+    const needsCanonicalPath =
+      pathname !== SERVICES_ROUTE_PATH || isServicesHash;
+    const canonicalUrl = `${SERVICES_ROUTE_PATH}${hashAnchor ? `#${hashAnchor}` : ''}`;
+
+    return {
+      route: 'services',
+      anchor: hashAnchor,
+      canonicalizeTo: needsCanonicalPath ? canonicalUrl : undefined
+    };
+  }
+
   const isHealthcareHash =
     normalizedHash === `#${HEALTHCARE_ROUTE_PATH_LOWER}`;
   const isHealthcarePath = cleanPath === HEALTHCARE_ROUTE_PATH_LOWER;
@@ -95,11 +115,63 @@ function resolveRoute(pathname: string, hash: string): {
     };
   }
 
+  const isIndustriesHash = normalizedHash === `#${INDUSTRIES_ROUTE_PATH}`;
+  const isIndustriesPath = cleanPath === INDUSTRIES_ROUTE_PATH;
+
+  if (isIndustriesPath || isIndustriesHash) {
+    const hashAnchor = isIndustriesHash ? null : parseAnchorFromHash(hash);
+    const needsCanonicalPath =
+      pathname !== INDUSTRIES_ROUTE_PATH || isIndustriesHash;
+    const canonicalUrl = `${INDUSTRIES_ROUTE_PATH}${hashAnchor ? `#${hashAnchor}` : ''}`;
+
+    return {
+      route: 'industries',
+      anchor: hashAnchor,
+      canonicalizeTo: needsCanonicalPath ? canonicalUrl : undefined
+    };
+  }
+
+  const isBlogsHash = normalizedHash === `#${BLOGS_ROUTE_PATH}`;
+  const isBlogsPath = cleanPath === BLOGS_ROUTE_PATH;
+
+  if (isBlogsPath || isBlogsHash) {
+    const hashAnchor = isBlogsHash ? null : parseAnchorFromHash(hash);
+    const needsCanonicalPath =
+      pathname !== BLOGS_ROUTE_PATH || isBlogsHash;
+    const canonicalUrl = `${BLOGS_ROUTE_PATH}${hashAnchor ? `#${hashAnchor}` : ''}`;
+
+    return {
+      route: 'blogs',
+      anchor: hashAnchor,
+      canonicalizeTo: needsCanonicalPath ? canonicalUrl : undefined
+    };
+  }
+
+  const isContactHash = normalizedHash === `#${CONTACT_ROUTE_PATH}`;
+  const isContactPath = cleanPath === CONTACT_ROUTE_PATH;
+
+  if (isContactPath || isContactHash) {
+    const hashAnchor = isContactHash ? null : parseAnchorFromHash(hash);
+    const needsCanonicalPath =
+      pathname !== CONTACT_ROUTE_PATH || isContactHash;
+    const canonicalUrl = `${CONTACT_ROUTE_PATH}${hashAnchor ? `#${hashAnchor}` : ''}`;
+
+    return {
+      route: 'contact',
+      anchor: hashAnchor,
+      canonicalizeTo: needsCanonicalPath ? canonicalUrl : undefined
+    };
+  }
+
   if (
     hash.startsWith('#/') &&
     hash !== '#/' &&
     !cleanHash.startsWith('#/design-system') &&
     !cleanHash.startsWith('#/about') &&
+    !cleanHash.startsWith('#/services') &&
+    normalizedHash !== `#${INDUSTRIES_ROUTE_PATH}` &&
+    normalizedHash !== `#${BLOGS_ROUTE_PATH}` &&
+    normalizedHash !== `#${CONTACT_ROUTE_PATH}` &&
     !cleanHash.startsWith('#/admin') &&
     !cleanHash.startsWith('#/login') &&
     normalizedHash !== `#${HEALTHCARE_ROUTE_PATH_LOWER}`
@@ -113,6 +185,10 @@ function resolveRoute(pathname: string, hash: string): {
     cleanPath !== '/index.html' &&
     cleanPath !== '/design-system' &&
     cleanPath !== '/about' &&
+    cleanPath !== SERVICES_ROUTE_PATH &&
+    cleanPath !== INDUSTRIES_ROUTE_PATH &&
+    cleanPath !== BLOGS_ROUTE_PATH &&
+    cleanPath !== CONTACT_ROUTE_PATH &&
     cleanPath !== HEALTHCARE_ROUTE_PATH_LOWER &&
     !cleanPath.startsWith('/admin') &&
     !cleanPath.startsWith('/login')
@@ -141,6 +217,18 @@ export function getRouteHref(route: AppRoute, targetAnchor?: string): string {
   }
   if (route === 'about') {
     return `/about${hashPart}`;
+  }
+  if (route === 'services') {
+    return `${SERVICES_ROUTE_PATH}${hashPart}`;
+  }
+  if (route === 'industries') {
+    return `${INDUSTRIES_ROUTE_PATH}${hashPart}`;
+  }
+  if (route === 'blogs') {
+    return `${BLOGS_ROUTE_PATH}${hashPart}`;
+  }
+  if (route === 'contact') {
+    return `${CONTACT_ROUTE_PATH}${hashPart}`;
   }
   if (route === 'design-system') {
     return '#/design-system';
@@ -183,7 +271,7 @@ export function useRouter(): RouteState {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
-      } else if (resolved.route === 'about' || resolved.route === 'home' || resolved.route === 'healthcare') {
+      } else if (resolved.route === 'about' || resolved.route === 'services' || resolved.route === 'industries' || resolved.route === 'blogs' || resolved.route === 'contact' || resolved.route === 'home' || resolved.route === 'healthcare') {
         window.scrollTo(0, 0);
       }
     };
@@ -200,7 +288,7 @@ export function useRouter(): RouteState {
 
   useEffect(() => {
     if (!anchor) return;
-    if (currentRoute !== 'home' && currentRoute !== 'healthcare') return;
+    if (currentRoute !== 'home' && currentRoute !== 'healthcare' && currentRoute !== 'services' && currentRoute !== 'industries' && currentRoute !== 'blogs' && currentRoute !== 'contact') return;
 
     const timer = window.setTimeout(() => {
       const el = document.getElementById(anchor);

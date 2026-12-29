@@ -297,7 +297,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <Youtube className="w-4 h-4" />
                 </a>
                 <a
-                  href={SITE_CONFIG.socials.whatsapp}
+                  href={SITE_CONFIG.contact.healthcareWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-9 h-9 rounded-xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 hover:text-white hover:border-emerald-400 hover:bg-emerald-600 transition-all"

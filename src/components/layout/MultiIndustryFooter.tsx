@@ -154,18 +154,18 @@ export const MultiIndustryFooter: React.FC<MultiIndustryFooterProps> = ({
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                'Digital Growth Strategy',
-                'Performance Marketing',
-                'Website Design & Dev',
-                'AI & Automation',
-                'Online Sales Funnels',
-                'Personal Branding',
-                'SaaS & Business Solutions'
-              ].map((label) => (
+                { label: 'Performance Marketing', anchor: 'performance-marketing' },
+                { label: 'Digital Growth Strategy', anchor: 'strategy' },
+                { label: 'Website Design & Dev', anchor: 'web-development' },
+                { label: 'AI & Automation', anchor: 'ai-automation' },
+                { label: 'Online Sales Funnels', anchor: 'sales-funnels' },
+                { label: 'Personal Branding', anchor: 'personal-branding' },
+                { label: 'SaaS & Business Solutions', anchor: 'saas-solutions' }
+              ].map(({ label, anchor }) => (
                 <li key={label}>
                   <a
-                    href="/#services"
-                    onClick={(e) => handleLink(e, 'home', 'services')}
+                    href={`/services#${anchor}`}
+                    onClick={(e) => handleLink(e, 'services', anchor)}
                     className="text-slate-300 hover:text-[#D4AF37] transition-colors"
                   >
                     {label}
@@ -192,17 +192,17 @@ export const MultiIndustryFooter: React.FC<MultiIndustryFooterProps> = ({
                 </a>
               </li>
               {[
-                'Real Estate & Interiors',
-                'Education & Coaching',
-                'LMS & Training',
-                'E-Commerce & Fashion',
-                'Hospitality & Dining',
-                'View All 14 Industries'
-              ].map((label) => (
+                { label: 'Real Estate', anchor: 'industry-real-estate' },
+                { label: 'Interior Design', anchor: 'industry-interior-design' },
+                { label: 'Education & Coaching', anchor: 'industry-education' },
+                { label: 'LMS & Training', anchor: 'industry-lms-training' },
+                { label: 'E-Commerce & Fashion', anchor: 'industry-ecommerce' },
+                { label: 'View All 15 Industries', anchor: 'industry-directory' }
+              ].map(({ label, anchor }) => (
                 <li key={label}>
                   <a
-                    href="/#industries"
-                    onClick={(e) => handleLink(e, 'home', 'industries')}
+                    href={`/industries#${anchor}`}
+                    onClick={(e) => handleLink(e, 'industries', anchor)}
                     className="text-slate-300 hover:text-[#D4AF37] transition-colors"
                   >
                     {label}
@@ -238,11 +238,11 @@ export const MultiIndustryFooter: React.FC<MultiIndustryFooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/#blogs"
-                  onClick={(e) => handleLink(e, 'home', 'blogs')}
+                  href="/blogs"
+                  onClick={(e) => handleLink(e, 'blogs')}
                   className="text-slate-300 hover:text-[#D4AF37] transition-colors"
                 >
-                  Blogs & Guides
+                  Blogs &amp; Guides
                 </a>
               </li>
               <li>
@@ -256,8 +256,8 @@ export const MultiIndustryFooter: React.FC<MultiIndustryFooterProps> = ({
               </li>
               <li>
                 <a
-                  href="/#contact"
-                  onClick={(e) => handleLink(e, 'home', 'contact')}
+                  href="/contact"
+                  onClick={(e) => handleLink(e, 'contact')}
                   className="text-slate-300 hover:text-[#D4AF37] transition-colors"
                 >
                   Contact Us

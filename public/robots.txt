@@ -5,4 +5,4 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://mkdigitalverse.com/sitemap.xml
+Sitemap: https://mkdigitalverse.in/sitemap.xml

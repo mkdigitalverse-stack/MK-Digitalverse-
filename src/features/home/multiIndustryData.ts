@@ -10,6 +10,7 @@ import {
   Flower2,
   Users,
   Building2,
+  Palette,
   Hammer,
   Shirt,
   GraduationCap,
@@ -167,7 +168,7 @@ export const MARQUEE_SERVICES = [
 ];
 
 export const INDUSTRY_FILTER_TABS: Array<{ id: IndustryFilterCategory; label: string }> = [
-  { id: 'all', label: 'All Industries (14)' },
+  { id: 'all', label: 'All Industries (15)' },
   { id: 'healthcare-lifestyle', label: 'Healthcare & Wellness' },
   { id: 'real-estate-spaces', label: 'Real Estate & Spaces' },
   { id: 'education-digital', label: 'Education & Digital' },
@@ -214,12 +215,21 @@ export const MULTI_INDUSTRIES: MultiIndustryItem[] = [
     icon: Building2
   },
   {
-    id: 'interior-construction',
-    name: 'Interior Design & Construction',
+    id: 'interior-design',
+    name: 'Interior Design',
     category: 'real-estate-spaces',
     summary:
-      'Portfolio-driven websites, inquiry qualification forms, consultation funnels, and visual authority positioning for studios and builders.',
-    focusAreas: 'Portfolio websites · Lead qualification · Local visibility',
+      'Portfolio-driven websites, consultation funnels, visual storytelling, and inquiry qualification for residential and commercial interior studios.',
+    focusAreas: 'Portfolio websites · Consultation funnels · Visual authority',
+    icon: Palette
+  },
+  {
+    id: 'construction',
+    name: 'Construction',
+    category: 'real-estate-spaces',
+    summary:
+      'Credible project showcase platforms, tender and quote inquiry routing, local search visibility, and structured lead follow-up for builders and contractors.',
+    focusAreas: 'Project showcases · Quote pipelines · Local visibility',
     icon: Hammer
   },
   {
@@ -440,7 +450,7 @@ export const MULTI_FAQS: MultiFaqItem[] = [
     category: 'Partnership',
     question: 'Does MK Digitalverse only work with healthcare businesses?',
     answer:
-      'No. MK Digitalverse is a multi-industry Digital Growth Partner. While we maintain a dedicated specialist vertical for healthcare organizations at /Industries/Healthcare, we also partner with businesses across wellness, real estate, interior design and construction, education, coaching and consulting, LMS and training, MLM and direct selling, fashion, e-commerce, professional services, events and photography, hotels and banquet venues, and restaurants and bakeries.'
+      'No. MK Digitalverse is a multi-industry Digital Growth Partner. While we maintain a dedicated vertical page for healthcare organizations at /Industries/Healthcare, we also support businesses across wellness, MLM and direct selling, real estate, interior design, construction, fashion, education, coaching and consulting, LMS and training, professional services, e-commerce, events and photography, hotels and banquet venues, and restaurants and bakeries.'
   },
   {
     category: 'Services',

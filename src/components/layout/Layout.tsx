@@ -41,7 +41,7 @@ export const Layout: React.FC<LayoutProps> = ({
         currentRoute={currentRoute}
         onNavigate={onNavigate}
       />
-      <FloatingWhatsApp />
+      <FloatingWhatsApp context="healthcare" />
     </div>
   );
 };

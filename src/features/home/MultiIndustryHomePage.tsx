@@ -135,7 +135,7 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0" />
-                  <span>14 Industries Served</span>
+                  <span>15 Industries Served</span>
                 </div>
                 <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
                   <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0" />
@@ -387,8 +387,8 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
                 {MARQUEE_SERVICES.map((service) => (
                   <a
                     key={`${dupIndex}-${service}`}
-                    href="/#services"
-                    onClick={(e) => handleNavClick(e, 'home', 'services')}
+                    href="/services"
+                    onClick={(e) => handleNavClick(e, 'services')}
                     tabIndex={dupIndex === 1 ? -1 : undefined}
                     className="px-6 py-3.5 rounded-xl bg-white/6 border border-[#C5A059]/25 text-white text-sm sm:text-base font-display font-semibold whitespace-nowrap hover:border-[#D4AF37] hover:bg-white/10 transition-colors shrink-0"
                   >
@@ -477,6 +477,16 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                 Seven connected disciplines engineered so marketing, web experience, sales funnels, automation, and software work in step instead of competing silos.
               </p>
+              <div className="pt-1">
+                <a
+                  href="/services"
+                  onClick={(e) => handleNavClick(e, 'services')}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#8B6B23] hover:text-[#0A192F] transition-colors"
+                >
+                  <span>Explore full Services overview</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
             <div className="lg:col-span-5">
               <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#0A192F]/10 bg-[#F5F2EB]">
@@ -565,11 +575,21 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
                 Industries We Serve
               </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A192F] tracking-tight leading-[1.15]">
-                Tailored growth systems across 14 industries.
+                Tailored growth systems across 15 industries.
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Every sector converts differently. We adapt messaging, funnels, web UX, and follow-up automation to how customers in your industry evaluate and decide.
               </p>
+              <div className="pt-1">
+                <a
+                  href="/industries"
+                  onClick={(e) => handleNavClick(e, 'industries')}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#8B6B23] hover:text-[#0A192F] transition-colors"
+                >
+                  <span>Explore full Industries directory</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -741,6 +761,16 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A192F] tracking-tight leading-[1.15]">
               Practical briefings on strategy, funnels, and automation.
             </h2>
+            <div className="pt-1">
+              <a
+                href="/blogs"
+                onClick={(e) => handleNavClick(e, 'blogs')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#8B6B23] hover:text-[#0A192F] transition-colors"
+              >
+                <span>Explore Blogs &amp; Insights</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -879,6 +909,15 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
             >
               <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
               <span>Chat on WhatsApp</span>
+            </a>
+
+            <a
+              href="/contact"
+              onClick={(e) => handleNavClick(e, 'contact')}
+              className="px-6 py-4 rounded-xl text-sm font-semibold text-[#D4AF37] hover:text-white underline decoration-[#D4AF37]/45 underline-offset-4 transition-colors inline-flex items-center gap-1.5 min-h-[50px]"
+            >
+              <span>Go to Contact Page</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 

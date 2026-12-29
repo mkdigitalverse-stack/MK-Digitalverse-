@@ -30,10 +30,10 @@ const NAV_ITEMS: Array<{
 }> = [
   { label: 'Home', href: '/', route: 'home', anchor: 'home' },
   { label: 'About', href: '/about', route: 'about' },
-  { label: 'Services', href: '/#services', route: 'home', anchor: 'services' },
-  { label: 'Industries', href: '/#industries', route: 'home', anchor: 'industries' },
-  { label: 'Blogs', href: '/#blogs', route: 'home', anchor: 'blogs' },
-  { label: 'Contact Us', href: '/#contact', route: 'home', anchor: 'contact' }
+  { label: 'Services', href: '/services', route: 'services' },
+  { label: 'Industries', href: '/industries', route: 'industries' },
+  { label: 'Blogs', href: '/blogs', route: 'blogs' },
+  { label: 'Contact Us', href: '/contact', route: 'contact' }
 ];
 
 export const MultiIndustryHeader: React.FC<MultiIndustryHeaderProps> = ({

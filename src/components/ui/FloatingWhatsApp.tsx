@@ -3,9 +3,21 @@ import { SITE_CONFIG } from '../../config/site';
 import { analytics } from '../../services/analytics';
 import { MessageCircle, X } from 'lucide-react';
 
-export const FloatingWhatsApp: React.FC = () => {
+interface FloatingWhatsAppProps {
+  context?: 'general' | 'healthcare';
+}
+
+export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ context = 'general' }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [dismissedTooltip, setDismissedTooltip] = useState(false);
+  const whatsappHref =
+    context === 'healthcare'
+      ? SITE_CONFIG.contact.healthcareWhatsappUrl
+      : SITE_CONFIG.contact.whatsappUrl;
+  const tooltipSubtitle =
+    context === 'healthcare'
+      ? 'Instant Healthcare Inquiry Response'
+      : 'Direct Digital Growth Support';
 
   const handleClick = () => {
     analytics.trackWhatsAppClick('FloatingButton');
@@ -27,7 +39,7 @@ export const FloatingWhatsApp: React.FC = () => {
               Executive WhatsApp Desk
             </span>
             <span className="text-[10px] text-slate-300 leading-tight">
-              Instant Healthcare Inquiry Response
+              {tooltipSubtitle}
             </span>
           </div>
           <button
@@ -46,7 +58,7 @@ export const FloatingWhatsApp: React.FC = () => {
 
       {/* Floating Action Button */}
       <a
-        href={SITE_CONFIG.contact.whatsappUrl}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}

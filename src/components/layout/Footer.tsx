@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
               <a 
-                href={SITE_CONFIG.contact.whatsappUrl} 
+                href={SITE_CONFIG.contact.healthcareWhatsappUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 onClick={() => analytics.trackWhatsAppClick('FooterContact')}
@@ -248,7 +248,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <Youtube className="w-4 h-4" />
               </a>
               <a
-                href={SITE_CONFIG.socials.whatsapp}
+                href={SITE_CONFIG.contact.healthcareWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => analytics.trackWhatsAppClick('FooterSocialIcon')}
