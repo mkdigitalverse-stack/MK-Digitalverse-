@@ -7,6 +7,7 @@ import {
   Target, 
   TrendingUp, 
   CheckCircle2, 
+  ArrowLeft,
   ArrowRight,
   ShieldCheck,
   Workflow,
@@ -180,18 +181,18 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
                 <button
                   key={stage.id}
                   onClick={() => setActiveStageId(stage.id)}
-                  className={`p-3 rounded-xl transition-all cursor-pointer text-left relative group border ${
+                  className={`p-3 rounded-xl transition-all duration-200 cursor-pointer text-left relative group border ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-xl scale-102 z-10'
-                      : 'bg-[#050B18] text-slate-200 hover:bg-[#102240] border-white/10'
+                      ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-[#D4AF37] shadow-xl ring-1 ring-[#D4AF37]/35 z-10'
+                      : 'bg-[#050B18] text-slate-200 hover:bg-[#102240] border-white/10 hover:border-[#C5A059]/35'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className={`text-[10px] font-mono font-bold uppercase ${isActive ? 'text-[#D4AF37]' : 'text-slate-400'}`}>
+                    <span className={`text-[10px] font-mono font-bold uppercase tabular-nums ${isActive ? 'text-[#D4AF37]' : 'text-slate-400'}`}>
                       0{stage.id}
                     </span>
                     {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                     )}
                   </div>
 
@@ -217,7 +218,7 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
                   onClick={() => setActiveStageId(stage.id)}
                   className={`p-2.5 rounded-xl text-left transition-all border ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] border-2 border-[#D4AF37] text-white shadow-md'
+                      ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] border-[#D4AF37] text-white shadow-md ring-1 ring-[#D4AF37]/30'
                       : 'bg-[#0B172A] border-white/10 text-slate-200'
                   }`}
                 >
@@ -327,16 +328,18 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
                   <button
                     disabled={activeStageId === 1}
                     onClick={() => setActiveStageId(prev => Math.max(1, prev - 1))}
-                    className="flex-1 py-2 rounded-xl bg-[#050B18] text-slate-200 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all border border-white/10 cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl bg-[#050B18] text-slate-200 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all border border-white/10 cursor-pointer inline-flex items-center justify-center gap-1.5"
                   >
-                    ← Prev Stage
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Prev Stage</span>
                   </button>
                   <button
                     disabled={activeStageId === BLUEPRINT_STAGES.length}
                     onClick={() => setActiveStageId(prev => Math.min(BLUEPRINT_STAGES.length, prev + 1))}
-                    className="flex-1 py-2 rounded-xl bg-[#050B18] text-[#D4AF37] border border-[#C5A059]/40 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all cursor-pointer shadow-md"
+                    className="flex-1 py-2.5 rounded-xl bg-[#050B18] text-[#D4AF37] border border-[#C5A059]/40 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all cursor-pointer shadow-md inline-flex items-center justify-center gap-1.5"
                   >
-                    Next Stage →
+                    <span>Next Stage</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>

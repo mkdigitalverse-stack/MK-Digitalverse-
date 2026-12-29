@@ -39,7 +39,7 @@ export const RightFitEvaluation: React.FC<RightFitProps> = ({ onOpenAuditModal }
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/30 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-white text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <span className="font-bold text-[#D4AF37] uppercase font-mono">Partnership Mutual Alignment</span>
                   <span className="text-slate-300 hidden sm:inline">• High-Value Clinical Partnerships Only</span>
                 </div>
@@ -55,8 +55,8 @@ export const RightFitEvaluation: React.FC<RightFitProps> = ({ onOpenAuditModal }
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           
           {/* Great Fit Box */}
-          <div className="p-8 rounded-3xl bg-[#0B172A] border border-[#C5A059]/40 space-y-6 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#C5A059] to-[#D4AF37]" />
+          <div className="mk-card-dark p-8 rounded-3xl bg-[#0B172A] border border-[#C5A059]/35 space-y-6 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C5A059] to-[#D4AF37]" />
             
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#050B18] border border-[#C5A059]/40 text-[#D4AF37] flex items-center justify-center shrink-0">
@@ -68,8 +68,8 @@ export const RightFitEvaluation: React.FC<RightFitProps> = ({ onOpenAuditModal }
             <ul className="space-y-4 text-sm text-slate-200">
               {RIGHT_FIT_PRINCIPLE.fitCriteria.greatFit.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#050B18] border border-[#C5A059]/40 text-[#D4AF37] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    ✓
+                  <div className="w-5 h-5 rounded-full bg-[#050B18] border border-[#C5A059]/40 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 stroke-[2.5]" />
                   </div>
                   <span className="leading-relaxed">{item}</span>
                 </li>
@@ -78,8 +78,8 @@ export const RightFitEvaluation: React.FC<RightFitProps> = ({ onOpenAuditModal }
           </div>
 
           {/* Not Fit Box */}
-          <div className="p-8 rounded-3xl bg-[#0B172A] border border-rose-500/30 space-y-6 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 to-rose-400" />
+          <div className="mk-card-dark p-8 rounded-3xl bg-[#0B172A] border border-rose-500/30 space-y-6 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-rose-400" />
 
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#050B18] border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0">
@@ -91,8 +91,8 @@ export const RightFitEvaluation: React.FC<RightFitProps> = ({ onOpenAuditModal }
             <ul className="space-y-4 text-sm text-slate-300">
               {RIGHT_FIT_PRINCIPLE.fitCriteria.notFit.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#050B18] border border-rose-500/30 text-rose-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    ✕
+                  <div className="w-5 h-5 rounded-full bg-[#050B18] border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <X className="w-3 h-3 stroke-[2.5]" />
                   </div>
                   <span className="leading-relaxed">{item}</span>
                 </li>

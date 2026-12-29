@@ -143,7 +143,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = () => {
               {/* Counter Display */}
               <div className="py-2">
                 <div className="flex items-baseline">
-                  <span className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight drop-shadow-[0_0_20px_rgba(212,175,55,0.35)]">
+                  <span className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight tabular-nums drop-shadow-[0_0_20px_rgba(212,175,55,0.35)]">
                     {count}
                   </span>
                   <span className="text-3xl sm:text-4xl font-display font-extrabold text-[#D4AF37] ml-0.5">
@@ -240,7 +240,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = () => {
                     <circle cx="15" cy="18" r="4" fill="#1877F2" />
                     <circle cx="55" cy="10" r="4" fill="#3B82F6" />
                     <circle cx="55" cy="28" r="4" fill="#1877F2" />
-                    <circle cx="105" cy="18" r="6" fill="#D4AF37" className="animate-pulse" />
+                    <circle cx="105" cy="18" r="6" fill="#D4AF37" />
                     <circle cx="145" cy="18" r="4" fill="#D4AF37" />
 
                     {/* Travelling Data Signal Dot */}
@@ -310,7 +310,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = () => {
                       animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
                       transition={{ duration: 1.8, ease: "easeOut" }}
                     />
-                    <circle cx="155" cy="4" r="3.5" fill="#D4AF37" className="animate-pulse" />
+                    <circle cx="155" cy="4" r="3.5" fill="#D4AF37" />
                   </svg>
                 </div>
 

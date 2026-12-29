@@ -78,7 +78,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F5F2EB] border border-[#C5A059]/40 shadow-xs">
-            <span className="flex h-2 w-2 rounded-full bg-[#C5A059] animate-pulse" />
+            <span className="flex h-2 w-2 rounded-full bg-[#C5A059]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#8B6B23]">
               Executive FAQ & Knowledge Base
             </span>
@@ -125,10 +125,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
             {/* All Tab */}
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
                 selectedCategory === 'all'
-                  ? 'bg-[#C5A059] text-[#0A192F] border-[#C5A059] shadow-md scale-105'
-                  : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/30 hover:border-[#D4AF37] hover:text-white'
+                  ? 'bg-[#C5A059] text-[#0A192F] border-[#C5A059] shadow-md'
+                  : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/25 hover:border-[#D4AF37] hover:text-white'
               }`}
             >
               <HelpCircle className="w-3.5 h-3.5 text-current" />
@@ -144,10 +144,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                 <button
                   key={cat.key}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
+                  className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
                     isSelected
-                      ? 'bg-[#C5A059] text-[#0A192F] border-[#C5A059] shadow-md scale-105'
-                      : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/30 hover:border-[#D4AF37] hover:text-white'
+                      ? 'bg-[#C5A059] text-[#0A192F] border-[#C5A059] shadow-md'
+                      : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/25 hover:border-[#D4AF37] hover:text-white'
                   }`}
                 >
                   {renderCategoryIcon(cat.key)}
@@ -221,7 +221,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
             })
           ) : (
             <div className="p-12 text-center rounded-2xl bg-[#0B172A] border border-[#C5A059]/40 space-y-3">
-              <HelpCircle className="w-8 h-8 text-[#D4AF37] mx-auto animate-bounce" />
+              <HelpCircle className="w-8 h-8 text-[#D4AF37] mx-auto" />
               <h3 className="text-base font-bold text-white">No questions matched your search criteria</h3>
               <p className="text-xs text-slate-300 max-w-md mx-auto">
                 Try searching for broader terms like "Healthcare", "Audit", or "Retainer", or browse our categories above.

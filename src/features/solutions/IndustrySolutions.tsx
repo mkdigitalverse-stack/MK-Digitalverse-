@@ -176,10 +176,10 @@ export const IndustrySolutions: React.FC<IndustryProps> = ({ onOpenAuditModal })
               <button
                 key={seg.id}
                 onClick={() => setSelectedSegmentId(seg.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 cursor-pointer border ${
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 shrink-0 flex items-center gap-2 cursor-pointer border ${
                   isSelected
-                    ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg'
-                    : 'bg-[#0B172A] text-slate-300 border-white/10 hover:border-[#C5A059]/40 hover:text-white'
+                    ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-[#D4AF37] shadow-lg ring-1 ring-[#D4AF37]/35'
+                    : 'bg-[#0B172A] text-slate-300 border-[#C5A059]/20 hover:border-[#C5A059]/60 hover:text-white'
                 }`}
               >
                 <IconComp className={`w-3.5 h-3.5 ${isSelected ? 'text-[#D4AF37]' : 'text-[#C5A059]'}`} />
@@ -198,6 +198,7 @@ export const IndustrySolutions: React.FC<IndustryProps> = ({ onOpenAuditModal })
               <img
                 src={selectedSegment.image}
                 alt={selectedSegment.altText}
+                referrerPolicy="no-referrer"
                 className="w-full h-[300px] sm:h-[360px] object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-90"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-transparent to-transparent opacity-90" />
@@ -264,10 +265,10 @@ export const IndustrySolutions: React.FC<IndustryProps> = ({ onOpenAuditModal })
               <div
                 key={seg.id}
                 onClick={() => setSelectedSegmentId(seg.id)}
-                className={`p-5 rounded-2xl bg-[#0B172A] border transition-all cursor-pointer space-y-3 group ${
+                className={`mk-card-dark p-5 rounded-2xl bg-[#0B172A] border cursor-pointer space-y-3 group ${
                   seg.id === selectedSegmentId
-                    ? 'border-[#D4AF37] shadow-xl ring-1 ring-[#D4AF37]'
-                    : 'border-white/10 hover:border-[#C5A059]/50 hover:shadow-lg'
+                    ? 'border-[#D4AF37] shadow-xl ring-1 ring-[#D4AF37]/45'
+                    : 'border-white/10'
                 }`}
               >
                 <div className="flex items-center justify-between">

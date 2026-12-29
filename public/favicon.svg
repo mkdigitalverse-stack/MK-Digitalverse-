@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="MK Digitalverse">
+  <defs>
+    <linearGradient id="mkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2240" />
+      <stop offset="55%" stop-color="#0A192F" />
+      <stop offset="100%" stop-color="#050B18" />
+    </linearGradient>
+    <linearGradient id="mkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D88B" />
+      <stop offset="48%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B88E3F" />
+    </linearGradient>
+    <linearGradient id="mkBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C158" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#C5A059" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded square badge -->
+  <rect x="12" y="12" width="488" height="488" rx="108" ry="108" fill="url(#mkBg)" />
+  <rect x="24" y="24" width="464" height="464" rx="96" ry="96" fill="none" stroke="url(#mkBorder)" stroke-width="10" />
+
+  <!-- Subtle architectural inner hairline -->
+  <rect x="48" y="48" width="416" height="416" rx="74" ry="74" fill="none" stroke="#C5A059" stroke-opacity="0.2" stroke-width="2" />
+
+  <!-- Balanced geometric M monogram (x=84..248, y=166..342) -->
+  <path
+    fill="url(#mkGold)"
+    d="M84 342V166h42l40 84 40-84h42v176h-36V230l-35 72h-22l-35-72v112H84z"
+  />
+
+  <!-- Balanced geometric K monogram (x=274..428, y=166..342) -->
+  <path
+    fill="url(#mkGold)"
+    d="M274 166h38v78l64-78h48l-68 82 72 94h-49l-51-68-16 19v49h-38V166z"
+  />
+
+  <!-- Signature gold growth accent bar (centered x=84..428) -->
+  <rect x="84" y="368" width="344" height="9" rx="4.5" fill="url(#mkGold)" fill-opacity="0.82" />
+</svg>

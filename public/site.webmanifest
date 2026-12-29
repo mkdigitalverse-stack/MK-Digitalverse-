@@ -1,0 +1,23 @@
+{
+  "name": "MK Digitalverse",
+  "short_name": "MK Digitalverse",
+  "description": "Digital Growth Partner for Healthcare Organizations",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050B18",
+  "theme_color": "#0A192F",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

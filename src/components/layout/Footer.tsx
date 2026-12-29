@@ -4,6 +4,7 @@ import { analytics } from '../../services/analytics';
 import { submitNewsletterSubscriber } from '../../services/supabaseNewsletter';
 import { getAttributionData } from '../../lib/utm';
 import { SITE_CONFIG } from '../../config/site';
+import { BrandMark } from '../ui/BrandMark';
 import { 
   HeartPulse, 
   Castle, 
@@ -15,6 +16,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   Sparkles,
+  Star,
   Globe2,
   Facebook,
   Linkedin,
@@ -24,9 +26,13 @@ import {
   MessageCircle
 } from 'lucide-react';
 
+import { AppRoute, getRouteHref } from '../../routes/router';
+
 interface FooterProps {
   onSelectIndustry: (ind: IndustryType) => void;
   onOpenAuditModal: () => void;
+  currentRoute?: AppRoute;
+  onNavigate?: (route: AppRoute, anchor?: string) => void;
 }
 
 export interface FooterNavLink {
@@ -40,12 +46,12 @@ export const FOOTER_NAVIGATION = {
   industries: {
     title: 'Healthcare Organizations',
     links: [
-      { label: 'Hospitals & Medical Networks', href: '#industries', isIndustryAction: 'healthcare' as IndustryType },
-      { label: 'IVF & Fertility Institutes', href: '#industries', isIndustryAction: 'healthcare' as IndustryType },
-      { label: 'Dental & Orthodontic Chains', href: '#industries', isIndustryAction: 'healthcare' as IndustryType },
-      { label: 'Cosmetic & Aesthetic Clinics', href: '#industries', isIndustryAction: 'healthcare' as IndustryType },
-      { label: 'Diagnostic & Pathology Labs', href: '#industries', isIndustryAction: 'healthcare' as IndustryType },
-      { label: 'Specialty Surgical Centers', href: '#industries', isIndustryAction: 'healthcare' as IndustryType }
+      { label: 'Hospitals & Medical Networks', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType },
+      { label: 'IVF & Fertility Institutes', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType },
+      { label: 'Dental & Orthodontic Chains', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType },
+      { label: 'Cosmetic & Aesthetic Clinics', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType },
+      { label: 'Diagnostic & Pathology Labs', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType },
+      { label: 'Specialty Surgical Centers', href: '#healthcare-segments', isIndustryAction: 'healthcare' as IndustryType }
     ]
   },
   solutions: {
@@ -53,7 +59,7 @@ export const FOOTER_NAVIGATION = {
     links: [
       { label: 'Healthcare Growth Strategy', href: '#capabilities' },
       { label: 'Brand Positioning', href: '#capabilities' },
-      { label: 'Conversion-Focused Websites ⭐', href: '#capabilities', badge: 'Flagship' },
+      { label: 'Conversion-Focused Websites', href: '#capabilities', badge: 'Flagship' },
       { label: 'AI-Powered Business Systems', href: '#capabilities' },
       { label: 'Performance Marketing', href: '#capabilities' }
     ]
@@ -80,9 +86,41 @@ export const FOOTER_NAVIGATION = {
   }
 };
 
-export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditModal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onSelectIndustry,
+  onOpenAuditModal,
+  currentRoute = 'home',
+  onNavigate
+}) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  const sectionTargetRoute: AppRoute = currentRoute === 'healthcare' ? 'healthcare' : 'home';
+
+  const getSectionAnchor = (href: string): string | null => {
+    if (!href.startsWith('#') || href.startsWith('#/')) return null;
+    if (href === '#privacy-policy' || href === '#terms-of-service' || href === '#accessibility') {
+      return null;
+    }
+    return href.slice(1);
+  };
+
+  const handleSectionLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const sectionId = getSectionAnchor(href);
+    if (!sectionId || !onNavigate) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(sectionTargetRoute, sectionId);
+  };
+
+  const resolveFooterHref = (href: string): string => {
+    const sectionId = getSectionAnchor(href);
+    if (!sectionId) return href;
+    return getRouteHref(sectionTargetRoute, sectionId);
+  };
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,11 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
         {/* Brand & Positioning Statement */}
         <div className="lg:col-span-4 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#C5A059]/40 p-[1px] shadow-md shrink-0">
-              <div className="w-full h-full bg-[#0A192F] rounded-[10px] flex items-center justify-center font-black text-[#D4AF37] text-lg tracking-tighter">
-                MK
-              </div>
-            </div>
+            <BrandMark size="md" />
             <div className="flex flex-col justify-center">
               <span className="font-display font-extrabold text-base text-white tracking-tight block leading-tight">
                 MK Digitalverse
@@ -154,11 +188,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
                 target="_blank" 
                 rel="noopener noreferrer"
                 onClick={() => analytics.trackWhatsAppClick('FooterContact')}
-                className="hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
+                className="hover:text-[#D4AF37] transition-colors inline-flex flex-wrap items-center gap-x-2 gap-y-0.5"
               >
                 <span>Direct Executive Desk: {SITE_CONFIG.contact.phone}</span>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-mono px-2 py-0.5 rounded border border-emerald-500/30 font-bold">
-                  WhatsApp Available
+                <span className="inline-flex items-center gap-1.5 text-[10px] text-emerald-400 font-mono font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>WhatsApp</span>
                 </span>
               </a>
             </div>
@@ -242,8 +277,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
                   <button
                     onClick={() => {
                       onSelectIndustry(link.isIndustryAction!);
-                      const el = document.getElementById('industries');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      if (onNavigate) {
+                        onNavigate(sectionTargetRoute, 'healthcare-segments');
+                      } else {
+                        const el = document.getElementById('healthcare-segments');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }
                     }}
                     className="hover:text-[#D4AF37] transition-colors text-left flex items-center gap-1.5 cursor-pointer"
                   >
@@ -251,7 +290,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
                     <span>{link.label}</span>
                   </button>
                 ) : (
-                  <a href={link.href} className="hover:text-white transition-colors">
+                  <a
+                    href={resolveFooterHref(link.href)}
+                    onClick={(e) => handleSectionLinkClick(e, link.href)}
+                    className="hover:text-white transition-colors"
+                  >
                     {link.label}
                   </a>
                 )}
@@ -268,8 +311,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
           <ul className="space-y-2 text-slate-300">
             {FOOTER_NAVIGATION.solutions.links.map((link, idx) => (
               <li key={idx}>
-                <a href={link.href} className="hover:text-white transition-colors">
-                  {link.label}
+                <a
+                  href={resolveFooterHref(link.href)}
+                  onClick={(e) => handleSectionLinkClick(e, link.href)}
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 group"
+                >
+                  <span>{link.label}</span>
+                  {link.badge === 'Flagship' && (
+                    <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]/30 shrink-0 transition-transform duration-200 group-hover:scale-110" aria-label="Flagship capability" />
+                  )}
                 </a>
               </li>
             ))}
@@ -284,7 +334,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
           <ul className="space-y-2 text-slate-300">
             {FOOTER_NAVIGATION.frameworks.links.map((link, idx) => (
               <li key={idx}>
-                <a href={link.href} className="hover:text-[#D4AF37] transition-colors">
+                <a
+                  href={resolveFooterHref(link.href)}
+                  onClick={(e) => handleSectionLinkClick(e, link.href)}
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
                   {link.label}
                 </a>
               </li>
@@ -300,7 +354,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectIndustry, onOpenAuditMod
           <ul className="space-y-2 text-slate-300">
             {FOOTER_NAVIGATION.company.links.map((link, idx) => (
               <li key={idx}>
-                <a href={link.href} className="hover:text-white transition-colors">
+                <a
+                  href={resolveFooterHref(link.href)}
+                  onClick={(e) => handleSectionLinkClick(e, link.href)}
+                  className="hover:text-white transition-colors"
+                >
                   {link.label}
                 </a>
               </li>

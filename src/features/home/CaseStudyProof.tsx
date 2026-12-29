@@ -99,7 +99,7 @@ export const CaseStudyProof: React.FC<CaseStudyProps> = ({ onOpenAuditModal }) =
           {CASE_STUDIES.map((cs) => (
             <div
               key={cs.id}
-              className="p-6 sm:p-8 rounded-3xl bg-[#0B172A] border border-[#C5A059]/40 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+              className="mk-card-dark p-6 sm:p-8 rounded-3xl bg-[#0B172A] border border-[#C5A059]/35 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
             >
               
               {/* Left Column: Problem & Strategic Headline */}
@@ -142,7 +142,7 @@ export const CaseStudyProof: React.FC<CaseStudyProps> = ({ onOpenAuditModal }) =
               <div className="lg:col-span-3 space-y-4">
                 <div className="p-5 rounded-xl bg-[#050B18] border border-[#C5A059]/40 text-center space-y-2 shadow-inner text-white">
                   <span className="text-[10px] font-mono uppercase font-bold text-[#D4AF37] block">System Benchmark Outcome</span>
-                  <div className="text-3xl font-extrabold text-white font-display">
+                  <div className="text-3xl font-extrabold text-white font-display tabular-nums">
                     {cs.outcome.primaryMetric}
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
@@ -150,8 +150,9 @@ export const CaseStudyProof: React.FC<CaseStudyProps> = ({ onOpenAuditModal }) =
                   </p>
                 </div>
 
-                <div className="text-[10px] text-slate-400 font-mono text-center">
-                  ✔ {cs.outcome.verifiedFact}
+                <div className="text-[10px] text-slate-400 font-mono flex items-center justify-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                  <span>{cs.outcome.verifiedFact}</span>
                 </div>
               </div>
 

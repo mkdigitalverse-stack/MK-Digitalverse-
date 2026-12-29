@@ -85,7 +85,7 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/30 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-white text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <span className="font-bold text-[#D4AF37] uppercase font-mono">Core Capability Triad</span>
                   <span className="text-slate-300 hidden sm:inline">• Patient Acquisition & Digital Infrastructure</span>
                 </div>
@@ -112,10 +112,10 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`p-4 sm:p-5 rounded-2xl text-left transition-all border cursor-pointer space-y-2 ${
+                className={`p-4 sm:p-5 rounded-2xl text-left transition-all duration-200 border cursor-pointer space-y-2 ${
                   isSelected
-                    ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-xl scale-102 z-10'
-                    : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/40 hover:text-white'
+                    ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-[#D4AF37] shadow-xl ring-1 ring-[#D4AF37]/35 z-10'
+                    : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/20 hover:border-[#C5A059]/60 hover:text-white'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -276,6 +276,7 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
                   <img
                     src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80"
                     alt="Doctor Specialist Profile"
+                    referrerPolicy="no-referrer"
                     className="w-16 h-16 rounded-xl object-cover border border-[#C5A059]/40 shrink-0"
                   />
                   <div>
@@ -359,8 +360,9 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
                       <Lock className="w-2.5 h-2.5 text-emerald-400" />
                       <span>https://stjude-specialtyclinic.org/consultation</span>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded">
-                      ⚡ 0.28s Load
+                    <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded inline-flex items-center gap-1 tabular-nums">
+                      <Zap className="w-3 h-3 shrink-0" />
+                      <span>0.28s Load</span>
                     </span>
                   </div>
 
@@ -599,7 +601,7 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
                 </div>
 
                 {/* Reach → Qualified Enquiries → Appointments → Growth KPI Funnel */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono tabular-nums">
                   <div className="p-3 rounded-xl bg-[#0B172A] border border-white/10">
                     <span className="text-slate-300 text-[10px] block">REACH</span>
                     <span className="text-base font-bold text-white mt-0.5 block">{timeRange === 'month' ? '128,400' : '385,000'}</span>
@@ -618,7 +620,7 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
                     <span className="text-[9px] text-emerald-400">Confirmed</span>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[#0B172A] border border-[#C5A059]/40">
+                  <div className="p-3 rounded-xl bg-[#0B172A] border border-[#C5A059]/35">
                     <span className="text-[#D4AF37] text-[10px] block">GROWTH</span>
                     <span className="text-base font-bold text-emerald-400 mt-0.5 block">{timeRange === 'month' ? '+38%' : '+44%'}</span>
                     <span className="text-[9px] text-amber-300">Net Revenue Lift</span>

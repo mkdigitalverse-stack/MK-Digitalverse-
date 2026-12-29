@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { IndustryType } from '../../types';
 import { SITE_CONFIG } from '../../config/site';
+import { BrandMark } from '../ui/BrandMark';
 import { 
   HeartPulse, 
   ArrowRight, 
@@ -25,17 +26,36 @@ import {
   Info
 } from 'lucide-react';
 
+import { AppRoute, getRouteHref } from '../../routes/router';
+
 interface HeaderProps {
   activeIndustry: IndustryType;
   onSelectIndustry: (ind: IndustryType) => void;
   onOpenAuditModal: () => void;
+  currentRoute?: AppRoute;
+  onNavigate?: (route: AppRoute, anchor?: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   activeIndustry,
   onSelectIndustry,
-  onOpenAuditModal
+  onOpenAuditModal,
+  currentRoute = 'home',
+  onNavigate
 }) => {
+  const sectionTargetRoute: AppRoute = currentRoute === 'healthcare' ? 'healthcare' : 'home';
+
+  const handleRouteClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: AppRoute,
+    anchor?: string
+  ) => {
+    if (!onNavigate) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(route, anchor);
+    setMobileMenuOpen(false);
+  };
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'solutions' | 'about' | null>(null);
@@ -44,7 +64,8 @@ export const Header: React.FC<HeaderProps> = ({
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -82,17 +103,12 @@ export const Header: React.FC<HeaderProps> = ({
           
           {/* Brand Logo & Tagline */}
           <a 
-            href="#" 
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#C5A059] rounded-xl p-1"
+            href={getRouteHref('home')}
+            onClick={(e) => handleRouteClick(e, 'home')}
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-xl p-1"
             aria-label="MK Digitalverse Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A192F] to-[#1E3A8A] p-[1.5px] shadow-md shadow-slate-900/40 group-hover:scale-105 transition-all shrink-0">
-              <div className="w-full h-full bg-[#050B18] rounded-[10px] flex items-center justify-center border border-[#C5A059]/30">
-                <span className="font-display font-black text-lg text-[#D4AF37] tracking-tight">
-                  MK
-                </span>
-              </div>
-            </div>
+            <BrandMark size="md" className="group-hover:scale-[1.04]" />
             <div className="flex flex-col justify-center">
               <span className="font-display font-extrabold text-base text-white tracking-tight group-hover:text-[#D4AF37] transition-colors leading-tight">
                 MK Digitalverse
@@ -107,22 +123,25 @@ export const Header: React.FC<HeaderProps> = ({
           <nav className="hidden lg:flex items-center gap-8 font-display text-sm font-semibold text-slate-200">
             
             <a 
-              href="#capabilities" 
-              className="hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
+              href={getRouteHref(sectionTargetRoute, 'capabilities')}
+              onClick={(e) => handleRouteClick(e, sectionTargetRoute, 'capabilities')}
+              className="mk-nav-link hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
             >
               Solutions
             </a>
 
             <a 
-              href="#/about" 
-              className="hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
+              href={getRouteHref('about')}
+              onClick={(e) => handleRouteClick(e, 'about')}
+              className="mk-nav-link hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
             >
               About
             </a>
 
             <a 
-              href="#faq" 
-              className="hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
+              href={getRouteHref(sectionTargetRoute, 'faq')}
+              onClick={(e) => handleRouteClick(e, sectionTargetRoute, 'faq')}
+              className="mk-nav-link hover:text-[#D4AF37] transition-colors py-2 min-h-[44px] flex items-center cursor-pointer"
             >
               Contact
             </a>
@@ -133,10 +152,10 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden md:flex items-center gap-4">
             <button
               onClick={onOpenAuditModal}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#C5A059] hover:from-[#E5C158] hover:to-[#D4AF37] text-[#050B18] font-display font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-900/30 border border-[#C5A059]/40 flex items-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-95 min-h-[44px]"
+              className="btn-gold-primary px-5 py-2.5 rounded-xl text-[#050B18] font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer group min-h-[44px]"
             >
               <span>Book Discovery Call</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           </div>
 
@@ -175,8 +194,14 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="space-y-6">
               <nav className="flex flex-col gap-3 font-display text-base font-bold text-slate-100">
                 <a 
-                  href="#capabilities" 
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={getRouteHref(sectionTargetRoute, 'capabilities')}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      handleRouteClick(e, sectionTargetRoute, 'capabilities');
+                    } else {
+                      setMobileMenuOpen(false);
+                    }
+                  }}
                   className="p-3.5 rounded-xl hover:bg-[#0B1730] border border-transparent hover:border-[#C5A059]/30 flex items-center justify-between min-h-[48px]"
                 >
                   <span>Solutions</span>
@@ -184,8 +209,14 @@ export const Header: React.FC<HeaderProps> = ({
                 </a>
 
                 <a 
-                  href="#/about" 
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={getRouteHref('about')}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      handleRouteClick(e, 'about');
+                    } else {
+                      setMobileMenuOpen(false);
+                    }
+                  }}
                   className="p-3.5 rounded-xl hover:bg-[#0B1730] border border-transparent hover:border-[#C5A059]/30 flex items-center justify-between min-h-[48px]"
                 >
                   <span>About</span>
@@ -193,8 +224,14 @@ export const Header: React.FC<HeaderProps> = ({
                 </a>
 
                 <a 
-                  href="#faq" 
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={getRouteHref(sectionTargetRoute, 'faq')}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      handleRouteClick(e, sectionTargetRoute, 'faq');
+                    } else {
+                      setMobileMenuOpen(false);
+                    }
+                  }}
                   className="p-3.5 rounded-xl hover:bg-[#0B1730] border border-transparent hover:border-[#C5A059]/30 flex items-center justify-between min-h-[48px]"
                 >
                   <span>Contact</span>

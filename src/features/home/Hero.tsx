@@ -75,8 +75,8 @@ export const Hero: React.FC<HeroProps> = ({
           transition={{ duration: 0.6 }}
           className="flex flex-col items-start mb-8"
         >
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B172A] border border-[#C5A059]/40 shadow-lg">
-            <span className="flex h-2 w-2 rounded-full bg-[#D4AF37] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B172A]/90 border border-[#C5A059]/35 shadow-lg">
+            <span className="flex h-2 w-2 rounded-full bg-[#D4AF37]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
               DIGITAL GROWTH PARTNER FOR HEALTHCARE
             </span>
@@ -109,19 +109,19 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Core Outcome Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3 rounded-xl bg-[#0B172A]/90 border border-[#C5A059]/30 shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+              <div className="mk-card-dark flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3.5 rounded-xl bg-[#0B172A]/85 border border-[#C5A059]/25">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>Healthcare Growth Strategy</span>
               </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3 rounded-xl bg-[#0B172A]/90 border border-[#C5A059]/30 shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+              <div className="mk-card-dark flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3.5 rounded-xl bg-[#0B172A]/85 border border-[#C5A059]/25">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>Brand Positioning & Authority</span>
               </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3 rounded-xl bg-[#0B172A]/90 border border-[#C5A059]/30 shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+              <div className="mk-card-dark flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3.5 rounded-xl bg-[#0B172A]/85 border border-[#C5A059]/25">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>Conversion-Focused Websites</span>
               </div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3 rounded-xl bg-[#0B172A]/90 border border-[#C5A059]/30 shadow-xs hover:border-[#D4AF37]/60 transition-colors">
+              <div className="mk-card-dark flex items-center gap-2.5 text-xs font-semibold text-slate-200 p-3.5 rounded-xl bg-[#0B172A]/85 border border-[#C5A059]/25">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>AI Systems & Performance Marketing</span>
               </div>
@@ -131,16 +131,16 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <button
                 onClick={onOpenAuditModal}
-                className="btn-gold-primary px-8 py-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer shadow-lg shadow-[#C5A059]/20 hover:scale-[1.02] active:scale-98 transition-all"
+                className="btn-gold-primary px-8 py-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer group"
               >
                 <Sparkles className="w-4 h-4 text-[#0A192F]" />
                 <span>Book Discovery Call</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
 
               <a
                 href="#growth-system"
-                className="px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 bg-[#0B172A] text-white border border-[#C5A059]/40 hover:bg-[#102240] hover:border-[#D4AF37] hover:scale-[1.01] transition-all"
+                className="px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 bg-[#0B172A]/90 text-white border border-[#C5A059]/35 hover:bg-[#102240] hover:border-[#D4AF37]/70 transition-all duration-250"
               >
                 <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
                 <span>Explore Growth System™</span>
@@ -179,10 +179,11 @@ export const Hero: React.FC<HeroProps> = ({
               <motion.img
                 src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80"
                 alt="Executive Healthcare Leadership & Clinical Excellence Environment"
+                referrerPolicy="no-referrer"
                 className="w-full h-[420px] sm:h-[480px] object-cover object-center"
-                initial={{ scale: 1.05 }}
+                initial={{ scale: 1.04 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
+                transition={{ duration: 1.1, ease: "easeOut" }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-transparent to-transparent" />
 
@@ -223,16 +224,16 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="flex items-center justify-between pb-2 border-b border-white/10">
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+                    <Activity className="w-4 h-4 text-[#D4AF37]" />
                     <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
                       Healthcare Growth Index™
                     </span>
                   </div>
-                  <span className="text-[9px] text-amber-300/80 font-mono ml-6">[System Benchmark]</span>
+                  <span className="text-[9px] text-amber-300/80 font-mono ml-6">System Benchmark</span>
                 </div>
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#C5A059]/20 border border-[#C5A059]/30 text-amber-300 font-mono text-xs font-extrabold">
+                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#C5A059]/15 border border-[#C5A059]/30 text-amber-300 font-mono text-xs font-extrabold tabular-nums">
                   <span>78</span>
-                  <span className="text-xs">→</span>
+                  <ArrowRight className="w-3 h-3 text-slate-400" />
                   <span className="text-emerald-400">91</span>
                 </div>
               </div>
@@ -257,30 +258,30 @@ export const Hero: React.FC<HeroProps> = ({
                     strokeWidth="2"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
-                    transition={{ duration: 2, ease: "easeOut" }}
+                    transition={{ duration: 1.6, ease: "easeOut" }}
                   />
                 </svg>
               </div>
 
-              <div className="space-y-2 text-xs font-medium">
+              <div className="space-y-2 text-xs font-medium tabular-nums">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-white/5">
                   <span className="text-slate-300">Qualified Enquiries</span>
-                  <span className="text-emerald-400 font-bold font-mono flex items-center gap-1">
-                    <span>↑ 142%</span>
+                  <span className="text-emerald-400 font-bold font-mono">
+                    +142%
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-white/5">
                   <span className="text-slate-300">Appointment Conversion</span>
-                  <span className="text-emerald-400 font-bold font-mono flex items-center gap-1">
-                    <span>↑ 38%</span>
+                  <span className="text-emerald-400 font-bold font-mono">
+                    +38%
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between p-2 rounded-lg bg-slate-900/80 border border-white/5">
                   <span className="text-slate-300">Patient Trust Index</span>
-                  <span className="text-amber-300 font-bold font-mono flex items-center gap-1">
-                    <span>↑ 96%</span>
+                  <span className="text-amber-300 font-bold font-mono">
+                    96%
                   </span>
                 </div>
               </div>
@@ -318,10 +319,11 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80"
                 alt="Healthcare Video Preview"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover opacity-60"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/40">
-                <div className="w-16 h-16 rounded-full bg-[#C5A059] text-[#0A192F] flex items-center justify-center shadow-2xl mb-3 animate-pulse font-bold">
+                <div className="w-16 h-16 rounded-full bg-[#C5A059] text-[#0A192F] flex items-center justify-center shadow-2xl mb-3 font-bold">
                   <Play className="w-7 h-7 fill-current ml-1" />
                 </div>
                 <div className="text-sm font-bold text-white">Cinematic Healthcare Footage</div>

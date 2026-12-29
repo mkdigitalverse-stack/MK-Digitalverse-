@@ -46,6 +46,9 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
   // Perform Calculation using external calculation module
   const opportunityData = calculateHealthcareOpportunity(hcInputs);
 
+  const sliderStyle = (val: number, min: number, max: number) =>
+    ({ '--slider-progress': `${((val - min) / (max - min)) * 100}%` } as React.CSSProperties);
+
   return (
     <section id="roi-calculator" className="py-20 md:py-28 bg-[#FDFBF7] text-[#0A192F] relative border-b border-[#0A192F]/10 overflow-hidden">
       <div className="absolute inset-0 bg-cream-grid pointer-events-none opacity-50" />
@@ -77,14 +80,14 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 className="w-full h-[220px] sm:h-[280px] object-cover object-center brightness-90 hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/30 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-white text-xs">
+              <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/35 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-white text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <span className="font-bold text-[#D4AF37] uppercase font-mono">Patient Intake Volume Simulation</span>
                   <span className="text-slate-300 hidden sm:inline">• Live Revenue Lift Modeling</span>
                 </div>
-                <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">
-                  Interactive Simulator v1.8
+                <span className="text-[11px] font-mono text-emerald-400 font-semibold">
+                  Interactive Simulator
                 </span>
               </div>
             </div>
@@ -112,8 +115,8 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 <span>Reset Baseline</span>
               </button>
 
-              <span className="text-[11px] font-mono font-bold text-[#D4AF37] bg-[#050B18] px-3 py-1.5 rounded-lg border border-[#C5A059]/40">
-                Model: Clinical Triage v1.8
+              <span className="text-[11px] font-mono font-semibold text-[#D4AF37] bg-[#050B18] px-3 py-1.5 rounded-lg border border-[#C5A059]/30">
+                Clinical Intake Model
               </span>
             </div>
           </div>
@@ -135,26 +138,28 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
               {/* Healthcare Tailored Sliders */}
               <div className="space-y-6">
                 {/* Slider 1: Monthly Patient Enquiries */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between items-center text-xs">
-                    <label className="font-semibold text-white flex items-center gap-1.5">
+                    <label htmlFor="slider-inquiries" className="font-semibold text-white flex items-center gap-1.5">
                       <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Monthly Patient Enquiries</span>
                     </label>
-                    <span className="font-bold text-[#D4AF37] font-mono text-sm">
+                    <span className="font-bold text-[#D4AF37] font-mono text-sm tabular-nums bg-[#0B172A] border border-[#C5A059]/25 px-2.5 py-0.5 rounded-md">
                       {hcInputs.monthlyInquiries.toLocaleString()} / mo
                     </span>
                   </div>
                   <input
+                    id="slider-inquiries"
                     type="range"
                     min={20}
                     max={1000}
                     step={10}
                     value={hcInputs.monthlyInquiries}
+                    style={sliderStyle(hcInputs.monthlyInquiries, 20, 1000)}
                     onChange={(e) => setHcInputs({ ...hcInputs, monthlyInquiries: Number(e.target.value) })}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
+                    className="mk-slider"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex justify-between text-[10px] font-mono text-slate-400 tabular-nums">
                     <span>20 / mo</span>
                     <span>500 / mo</span>
                     <span>1,000 / mo</span>
@@ -162,26 +167,28 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 {/* Slider 2: Conversion Rate */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between items-center text-xs">
-                    <label className="font-semibold text-white flex items-center gap-1.5">
+                    <label htmlFor="slider-conversion" className="font-semibold text-white flex items-center gap-1.5">
                       <TrendingUp className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Current Consultation Booking Rate</span>
                     </label>
-                    <span className="font-bold text-[#D4AF37] font-mono text-sm">
+                    <span className="font-bold text-[#D4AF37] font-mono text-sm tabular-nums bg-[#0B172A] border border-[#C5A059]/25 px-2.5 py-0.5 rounded-md">
                       {hcInputs.conversionRate}%
                     </span>
                   </div>
                   <input
+                    id="slider-conversion"
                     type="range"
                     min={2}
                     max={25}
                     step={1}
                     value={hcInputs.conversionRate}
+                    style={sliderStyle(hcInputs.conversionRate, 2, 25)}
                     onChange={(e) => setHcInputs({ ...hcInputs, conversionRate: Number(e.target.value) })}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
+                    className="mk-slider"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex justify-between text-[10px] font-mono text-slate-400 tabular-nums">
                     <span>2% (Low Intake)</span>
                     <span>10% (Average)</span>
                     <span>25% (High)</span>
@@ -189,26 +196,28 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 {/* Slider 3: Average Case / Treatment Value */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between items-center text-xs">
-                    <label className="font-semibold text-white flex items-center gap-1.5">
+                    <label htmlFor="slider-case-value" className="font-semibold text-white flex items-center gap-1.5">
                       <HeartPulse className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Average Treatment / Case Value</span>
                     </label>
-                    <span className="font-bold text-[#D4AF37] font-mono text-sm">
+                    <span className="font-bold text-[#D4AF37] font-mono text-sm tabular-nums bg-[#0B172A] border border-[#C5A059]/25 px-2.5 py-0.5 rounded-md">
                       {formatINR(hcInputs.averageCaseValue)}
                     </span>
                   </div>
                   <input
+                    id="slider-case-value"
                     type="range"
                     min={20000}
                     max={2500000}
                     step={20000}
                     value={hcInputs.averageCaseValue}
+                    style={sliderStyle(hcInputs.averageCaseValue, 20000, 2500000)}
                     onChange={(e) => setHcInputs({ ...hcInputs, averageCaseValue: Number(e.target.value) })}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
+                    className="mk-slider"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex justify-between text-[10px] font-mono text-slate-400 tabular-nums">
                     <span>₹20,000</span>
                     <span>₹10 Lakhs</span>
                     <span>₹25 Lakhs</span>
@@ -216,26 +225,28 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 {/* Slider 4: Patient Repeat Multiplier */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between items-center text-xs">
-                    <label className="font-semibold text-white flex items-center gap-1.5">
+                    <label htmlFor="slider-ltv" className="font-semibold text-white flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Patient LTV / Care Cycle Multiplier</span>
                     </label>
-                    <span className="font-bold text-[#D4AF37] font-mono text-sm">
-                      {hcInputs.repeatMultiplier}x LTV
+                    <span className="font-bold text-[#D4AF37] font-mono text-sm tabular-nums bg-[#0B172A] border border-[#C5A059]/25 px-2.5 py-0.5 rounded-md">
+                      {hcInputs.repeatMultiplier.toFixed(1)}x LTV
                     </span>
                   </div>
                   <input
+                    id="slider-ltv"
                     type="range"
                     min={1.0}
                     max={2.0}
                     step={0.1}
                     value={hcInputs.repeatMultiplier}
+                    style={sliderStyle(hcInputs.repeatMultiplier, 1.0, 2.0)}
                     onChange={(e) => setHcInputs({ ...hcInputs, repeatMultiplier: Number(e.target.value) })}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
+                    className="mk-slider"
                   />
-                  <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                  <div className="flex justify-between text-[10px] font-mono text-slate-400 tabular-nums">
                     <span>1.0x (Single Visit)</span>
                     <span>1.5x (Recurring)</span>
                     <span>2.0x (High LTV)</span>
@@ -269,7 +280,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 <div>
-                  <div className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+                  <div className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight tabular-nums">
                     +{formatINR(opportunityData.annualRevenueGrowth)}
                   </div>
                   <span className="text-xs text-slate-300 block mt-1">
@@ -278,7 +289,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 {/* Comparative Metric Breakdown */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="grid grid-cols-2 gap-3 pt-2 tabular-nums">
                   <div className="p-3.5 rounded-xl bg-[#0B172A] border border-white/10 space-y-1">
                     <span className="text-[10px] font-mono text-slate-400 uppercase block">Current Baseline</span>
                     <div className="text-sm font-bold text-white">
@@ -289,7 +300,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#0B172A] border border-[#C5A059]/40 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-[#0B172A] border border-[#C5A059]/35 space-y-1">
                     <span className="text-[10px] font-mono text-[#D4AF37] uppercase block">Optimized Intake</span>
                     <div className="text-sm font-bold text-white">
                       {formatINR(opportunityData.projectedAnnualRevenue)}
@@ -301,7 +312,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                 </div>
 
                 {/* Conversion Rate Benchmark Bar */}
-                <div className="p-3.5 rounded-xl bg-[#0B172A] border border-white/10 flex items-center justify-between text-xs font-semibold">
+                <div className="p-3.5 rounded-xl bg-[#0B172A] border border-white/10 flex items-center justify-between text-xs font-semibold tabular-nums">
                   <span className="text-slate-300">Intake Conversion Efficiency:</span>
                   <span className="text-[#D4AF37] font-mono font-bold">
                     {hcInputs.conversionRate}% → {opportunityData.projectedConversionRate}%

@@ -2,7 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { IndustryType } from './types';
 import { SeoStructuredData } from './components/ui/SeoStructuredData';
 import { Layout } from './components/layout/Layout';
+import { MultiIndustryHeader } from './components/layout/MultiIndustryHeader';
+import { MultiIndustryFooter } from './components/layout/MultiIndustryFooter';
+import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
 import { HomePage } from './features/home/HomePage';
+import { MultiIndustryHomePage } from './features/home/MultiIndustryHomePage';
 import { AboutPage } from './features/about/AboutPage';
 import { GrowthAuditModal } from './components/ui/GrowthAuditModal';
 import { DesignSystemPage } from './features/design-system/DesignSystemPage';
@@ -27,14 +31,60 @@ export default function App() {
       // Do not contaminate public marketing analytics with internal admin workspace views
       return;
     }
-    const pageTitle = currentRoute === 'design-system' 
-      ? 'Design System (DS-01)' 
+    const pageTitle = currentRoute === 'design-system'
+      ? 'Design System (DS-01)'
       : currentRoute === 'about'
       ? 'About MK Digitalverse'
-      : currentRoute === '404' 
-      ? '404 Not Found' 
+      : currentRoute === 'healthcare'
+      ? 'Healthcare Industry'
+      : currentRoute === '404'
+      ? '404 Not Found'
       : 'Home';
     analytics.trackPageView(pageTitle);
+  }, [currentRoute]);
+
+  useEffect(() => {
+    if (currentRoute === 'admin-leads' || typeof document === 'undefined') return;
+
+    const getMeta = (selector: string) => document.querySelector<HTMLMetaElement>(selector);
+    const getCanonical = () => document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    const defaults = {
+      title: document.title,
+      description: getMeta('meta[name="description"]')?.getAttribute('content') ?? '',
+      canonical: getCanonical()?.getAttribute('href') ?? '',
+      ogUrl: getMeta('meta[property="og:url"]')?.getAttribute('content') ?? '',
+      ogTitle: getMeta('meta[property="og:title"]')?.getAttribute('content') ?? '',
+      ogDescription: getMeta('meta[property="og:description"]')?.getAttribute('content') ?? '',
+      twitterTitle: getMeta('meta[name="twitter:title"]')?.getAttribute('content') ?? '',
+      twitterDescription: getMeta('meta[name="twitter:description"]')?.getAttribute('content') ?? ''
+    };
+
+    if (currentRoute === 'healthcare') {
+      const healthcareTitle = 'Healthcare Digital Growth Partner | MK Digitalverse';
+      const healthcareDesc = 'Predictable patient acquisition systems, AI business automation, conversion-focused websites, and authority branding built for hospitals, specialty clinics, and medical groups.';
+      const healthcareUrl = 'https://mkdigitalverse.in/Industries/Healthcare';
+
+      document.title = healthcareTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', healthcareDesc);
+      getCanonical()?.setAttribute('href', healthcareUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', healthcareUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', healthcareTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', healthcareDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', healthcareTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', healthcareDesc);
+    }
+
+    return () => {
+      document.title = defaults.title;
+      if (defaults.description) getMeta('meta[name="description"]')?.setAttribute('content', defaults.description);
+      if (defaults.canonical) getCanonical()?.setAttribute('href', defaults.canonical);
+      if (defaults.ogUrl) getMeta('meta[property="og:url"]')?.setAttribute('content', defaults.ogUrl);
+      if (defaults.ogTitle) getMeta('meta[property="og:title"]')?.setAttribute('content', defaults.ogTitle);
+      if (defaults.ogDescription) getMeta('meta[property="og:description"]')?.setAttribute('content', defaults.ogDescription);
+      if (defaults.twitterTitle) getMeta('meta[name="twitter:title"]')?.setAttribute('content', defaults.twitterTitle);
+      if (defaults.twitterDescription) getMeta('meta[name="twitter:description"]')?.setAttribute('content', defaults.twitterDescription);
+    };
   }, [currentRoute]);
 
   const handleSelectIndustry = (industry: IndustryType) => {
@@ -61,7 +111,7 @@ export default function App() {
   if (currentRoute === '404') {
     return (
       <>
-        <SeoStructuredData />
+        <SeoStructuredData route="404" />
         <NotFoundPage 
           onReturnHome={() => navigateTo('home')} 
           onOpenAuditModal={handleOpenAuditModal} 
@@ -78,8 +128,38 @@ export default function App() {
   if (currentRoute === 'design-system') {
     return (
       <>
-        <SeoStructuredData />
+        <SeoStructuredData route="design-system" />
         <DesignSystemPage onBackToHome={() => navigateTo('home')} />
+      </>
+    );
+  }
+
+  if (currentRoute === 'home') {
+    return (
+      <>
+        <SeoStructuredData route="home" />
+        <div className="min-h-screen bg-[#FDFBF7] text-[#0A192F] font-sans selection:bg-[#C5A059] selection:text-white">
+          <MultiIndustryHeader
+            onOpenAuditModal={handleOpenAuditModal}
+            onNavigate={navigateTo}
+          />
+          <main id="main-content">
+            <MultiIndustryHomePage
+              onOpenAuditModal={handleOpenAuditModal}
+              onNavigate={navigateTo}
+            />
+          </main>
+          <MultiIndustryFooter
+            onOpenAuditModal={handleOpenAuditModal}
+            onNavigate={navigateTo}
+          />
+          <FloatingWhatsApp />
+        </div>
+        <GrowthAuditModal
+          isOpen={auditModalOpen}
+          onClose={handleCloseAuditModal}
+          initialIndustry={activeIndustry}
+        />
       </>
     );
   }
@@ -87,18 +167,20 @@ export default function App() {
   return (
     <>
       {/* SEO Schema injection */}
-      <SeoStructuredData />
+      <SeoStructuredData route={currentRoute} />
 
       {/* Global Layout */}
       <Layout
         activeIndustry={activeIndustry}
         onSelectIndustry={handleSelectIndustry}
         onOpenAuditModal={handleOpenAuditModal}
+        currentRoute={currentRoute}
+        onNavigate={navigateTo}
       >
         {currentRoute === 'about' ? (
           <AboutPage 
             onOpenAuditModal={handleOpenAuditModal} 
-            onNavigateToSolutions={() => navigateTo('home', 'capabilities')}
+            onNavigateToSolutions={() => navigateTo('healthcare', 'capabilities')}
           />
         ) : (
           <HomePage

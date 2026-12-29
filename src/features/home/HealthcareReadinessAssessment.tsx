@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, ArrowRight, CheckCircle2, AlertCircle, HelpCircle, RefreshCw, BarChart2 } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, HelpCircle, RefreshCw, BarChart2 } from 'lucide-react';
 import { READINESS_ASSESSMENT_QUESTIONS } from '../../theme/designTokens';
 
 interface AssessmentProps {
@@ -100,7 +100,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
               <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/30 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md flex items-center justify-between gap-2 text-white text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <span className="font-bold text-[#D4AF37] uppercase font-mono">Digital Acquisition Maturity Quiz</span>
                 </div>
                 <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
@@ -143,11 +143,11 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
                   <button
                     key={idx}
                     onClick={() => handleSelectOption(opt.weight)}
-                    className="w-full p-4 rounded-xl bg-[#050B18] border border-[#C5A059]/30 hover:border-[#D4AF37] hover:bg-[#0F203C] transition-all duration-150 text-left text-xs sm:text-sm text-slate-200 flex items-center justify-between group cursor-pointer shadow-md"
+                    className="w-full p-4 rounded-xl bg-[#050B18] border border-[#C5A059]/25 hover:border-[#D4AF37] hover:bg-[#0F203C] transition-all duration-200 text-left text-xs sm:text-sm text-slate-200 flex items-center justify-between group cursor-pointer shadow-md"
                   >
                     <span className="font-medium pr-4">{opt.text}</span>
-                    <span className="w-6 h-6 rounded-full border border-[#C5A059]/40 group-hover:border-[#D4AF37] group-hover:bg-[#0B172A] flex items-center justify-center shrink-0 transition-all text-[#D4AF37] text-xs">
-                      →
+                    <span className="w-6 h-6 rounded-full border border-[#C5A059]/40 group-hover:border-[#D4AF37] group-hover:bg-[#0B172A] flex items-center justify-center shrink-0 transition-all text-[#D4AF37]">
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
                   </button>
                 ))}
@@ -162,9 +162,10 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
                 {currentStep > 0 && (
                   <button
                     onClick={() => setCurrentStep(prev => prev - 1)}
-                    className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                    className="text-slate-400 hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1"
                   >
-                    ← Back
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Back</span>
                   </button>
                 )}
               </div>
@@ -191,7 +192,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-lg mx-auto text-left">
                 <div className="p-3.5 rounded-xl bg-[#050B18] border border-[#C5A059]/30 space-y-1">
                   <div className="text-[10px] text-slate-400 uppercase font-mono">Growth Score</div>
-                  <div className="text-lg font-bold font-mono text-white">{totalScore} / {maxScore}</div>
+                  <div className="text-lg font-bold font-mono text-white tabular-nums">{totalScore} / {maxScore}</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#050B18] border border-[#C5A059]/30 space-y-1">
                   <div className="text-[10px] text-slate-400 uppercase font-mono">Readiness Tier</div>

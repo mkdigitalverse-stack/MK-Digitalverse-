@@ -81,6 +81,7 @@ export const DifferentiationMatrix: React.FC<MatrixProps> = ({ onOpenAuditModal 
               <img
                 src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80"
                 alt="Healthcare executive growth audit consultation"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
             </div>

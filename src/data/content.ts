@@ -158,7 +158,7 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
   },
   {
     id: 4,
-    title: 'Stage 4: Conversion-Focused Websites ⭐',
+    title: 'Stage 4: Conversion-Focused Websites',
     subtitle: 'Flagship Digital Platform for Patient Conversion',
     description: 'We design and develop high-performing enterprise Next.js web platforms that build immediate credibility, streamline navigation, and convert visitors into qualified patient enquiries.',
     deliverables: ['Enterprise Next.js Web Engine™', 'Interactive Appointment & Slot Schedulers', 'Sub-Second Page Load Speeds (Core Web Vitals 95+)', 'Medical SEO & Schema Markup'],
@@ -233,8 +233,8 @@ export const CAPABILITIES: CapabilityItem[] = [
   },
   {
     id: 'conversion_websites',
-    pillarNumber: '03 ⭐ Flagship Capability',
-    title: 'Conversion-Focused Websites ⭐',
+    pillarNumber: '03 Flagship Capability',
+    title: 'Conversion-Focused Websites',
     purpose: 'Design and develop high-performing websites that build trust, improve patient experience, and convert visitors into qualified patient enquiries.',
     shortDesc: 'Sub-second digital flagships engineered for high-intent booking UI, doctor showcases, and effortless patient conversion.',
     fullDesc: 'Conversion-Focused Websites are the digital cornerstone of the Healthcare Growth System™. Built on custom enterprise Next.js architecture, they deliver sub-second load times, interactive specialist finders, seamless appointment flows, and deep medical SEO schema to maximize visitor conversion.',

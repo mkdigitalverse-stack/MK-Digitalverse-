@@ -21,7 +21,7 @@ export const FloatingWhatsApp: React.FC = () => {
             isHovered ? 'opacity-100 translate-x-0 scale-100' : 'opacity-90 translate-x-1 scale-98'
           }`}
         >
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
           <div className="flex flex-col">
             <span className="font-bold text-white text-[11px] leading-tight">
               Executive WhatsApp Desk
@@ -56,8 +56,8 @@ export const FloatingWhatsApp: React.FC = () => {
         title="Chat with MK Digitalverse on WhatsApp"
         className="relative group w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] p-[2px] shadow-2xl shadow-emerald-900/50 hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 focus:ring-offset-[#050B18] flex items-center justify-center"
       >
-        {/* Subtle Ambient Pulse Ring */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366]/30 animate-ping duration-1000 pointer-events-none opacity-40 group-hover:opacity-0" />
+        {/* Subtle Hover Halo Ring */}
+        <span className="absolute -inset-1 rounded-full bg-[#25D366]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
         {/* Inner Button Canvas */}
         <div className="w-full h-full bg-[#075E54] group-hover:bg-[#128C7E] rounded-full flex items-center justify-center transition-colors">

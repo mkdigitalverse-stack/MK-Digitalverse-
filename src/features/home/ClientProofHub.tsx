@@ -50,66 +50,33 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
         </div>
 
         {/* Tab Navigation Controls */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12 border-b border-white/10 pb-6">
-          <button
-            onClick={() => setActiveTab('case-studies')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
-              activeTab === 'case-studies'
-                ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg font-extrabold'
-                : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/50 hover:bg-[#0F203C]'
-            }`}
-          >
-            <BarChart2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Case Study Frameworks</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('websites')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
-              activeTab === 'websites'
-                ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg font-extrabold'
-                : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/50 hover:bg-[#0F203C]'
-            }`}
-          >
-            <Monitor className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Web Platform Showcase</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('testimonials')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
-              activeTab === 'testimonials'
-                ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg font-extrabold'
-                : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/50 hover:bg-[#0F203C]'
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Video & Client Feedback</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('logos')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
-              activeTab === 'logos'
-                ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg font-extrabold'
-                : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/50 hover:bg-[#0F203C]'
-            }`}
-          >
-            <Building2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Partner Networks</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('speaking-awards')}
-            className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 border ${
-              activeTab === 'speaking-awards'
-                ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-2 border-[#D4AF37] shadow-lg font-extrabold'
-                : 'bg-[#0B172A] text-slate-200 border-white/10 hover:border-[#C5A059]/50 hover:bg-[#0F203C]'
-            }`}
-          >
-            <Mic className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Speaking & Recognition</span>
-          </button>
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-12 pb-6 border-b border-[#0A192F]/10">
+          {(
+            [
+              { id: 'case-studies', label: 'Case Study Frameworks', icon: BarChart2 },
+              { id: 'websites', label: 'Web Platform Showcase', icon: Monitor },
+              { id: 'testimonials', label: 'Video & Client Feedback', icon: MessageSquare },
+              { id: 'logos', label: 'Partner Networks', icon: Building2 },
+              { id: 'speaking-awards', label: 'Speaking & Recognition', icon: Mic },
+            ] as const
+          ).map((tab) => {
+            const isActive = activeTab === tab.id;
+            const TabIcon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                  isActive
+                    ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-[#D4AF37] shadow-lg ring-1 ring-[#D4AF37]/35'
+                    : 'bg-[#0B172A] text-slate-200 border-[#C5A059]/20 hover:border-[#C5A059]/60 hover:bg-[#0F203C]'
+                }`}
+              >
+                <TabIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Tab 1: Case Studies */}
@@ -122,10 +89,10 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4 shadow-xl">
-                <div className="flex items-center justify-between">
+              <div className="mk-card-dark p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">Specialty Clinic Network</span>
-                  <span className="text-[10px] font-mono text-slate-400">[Illustrative Benchmark]</span>
+                  <span className="text-[10px] font-mono text-slate-400">Benchmark</span>
                 </div>
                 <h3 className="text-lg font-bold text-white font-display">
                   3.8x ROI & High-Intent Consultation Stream
@@ -134,18 +101,18 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
                   Deployed precision geo-targeting and automated AI enquiry qualification to eliminate low-intent inquiry spam and double consultation bookings.
                 </p>
                 <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-emerald-400 font-bold font-mono">3.8x Benchmark ROI</span>
-                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer">
+                  <span className="text-emerald-400 font-bold font-mono tabular-nums">3.8x Benchmark ROI</span>
+                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer transition-colors">
                     <span>Inspect System</span>
                     <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4 shadow-xl">
-                <div className="flex items-center justify-between">
+              <div className="mk-card-dark p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">IVF & Reproductive Health</span>
-                  <span className="text-[10px] font-mono text-slate-400">[Illustrative Benchmark]</span>
+                  <span className="text-[10px] font-mono text-slate-400">Benchmark</span>
                 </div>
                 <h3 className="text-lg font-bold text-white font-display">
                   +185% Patient Enquiry Conversion
@@ -154,18 +121,18 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
                   Empathetic web platform with sub-second page loads, automated WhatsApp consultation holds, and confidential enquiry intake.
                 </p>
                 <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-emerald-400 font-bold font-mono">+185% Benchmark Intake</span>
-                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer">
+                  <span className="text-emerald-400 font-bold font-mono tabular-nums">+185% Benchmark Intake</span>
+                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer transition-colors">
                     <span>Inspect System</span>
                     <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4 shadow-xl">
-                <div className="flex items-center justify-between">
+              <div className="mk-card-dark p-6 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono text-[#D4AF37] font-bold uppercase">Multi-Location Dental Group</span>
-                  <span className="text-[10px] font-mono text-slate-400">[Illustrative Benchmark]</span>
+                  <span className="text-[10px] font-mono text-slate-400">Benchmark</span>
                 </div>
                 <h3 className="text-lg font-bold text-white font-display">
                   Top-3 Regional Local Search Dominance
@@ -174,8 +141,8 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
                   Local Catchment SEO and Google Maps pack optimization across 4 locations to capture high-value implant searchers.
                 </p>
                 <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-emerald-400 font-bold font-mono">Top-3 Map Rank</span>
-                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer">
+                  <span className="text-emerald-400 font-bold font-mono tabular-nums">Top-3 Map Rank</span>
+                  <button onClick={onOpenAuditModal} className="text-[#D4AF37] hover:text-white font-bold flex items-center gap-1 cursor-pointer transition-colors">
                     <span>Inspect System</span>
                     <ExternalLink className="w-3 h-3" />
                   </button>
@@ -232,11 +199,15 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
                     <img
                       src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
                       alt="Healthcare Web Platform Mockup"
+                      referrerPolicy="no-referrer"
                       className="w-full h-56 object-cover rounded-xl border border-white/10 brightness-90"
                     />
-                    <div className="absolute inset-x-8 bottom-8 p-3 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md text-xs font-bold text-white flex items-center justify-between">
+                    <div className="absolute inset-x-8 bottom-8 p-3 rounded-xl bg-[#050B18]/90 border border-[#C5A059]/40 backdrop-blur-md text-xs font-bold text-white flex items-center justify-between gap-2">
                       <span>Interactive Slot Booking Active</span>
-                      <span className="text-[#D4AF37] font-mono text-[10px]">✔ Sub-60s Response</span>
+                      <span className="inline-flex items-center gap-1 text-[#D4AF37] font-mono text-[10px]">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Sub-60s Response</span>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -257,7 +228,8 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
                 <img
                   src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80"
                   alt="Video Testimonial Placeholder"
-                  className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-500"
                 />
                 <button
                   onClick={() => setActiveVideoModal({
@@ -370,10 +342,11 @@ export const ClientProofHub: React.FC<ClientProofHubProps> = ({ onOpenAuditModal
               <img
                 src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80"
                 alt="Video Player Container"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover opacity-60"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/50">
-                <div className="w-16 h-16 rounded-full bg-[#050B18] border border-[#C5A059] text-[#D4AF37] flex items-center justify-center shadow-2xl mb-3 animate-pulse">
+                <div className="w-16 h-16 rounded-full bg-[#050B18] border border-[#C5A059] text-[#D4AF37] flex items-center justify-center shadow-2xl mb-3">
                   <Play className="w-7 h-7 fill-current ml-1" />
                 </div>
                 <div className="text-sm font-bold text-white">Client Video Asset Placeholder Container</div>

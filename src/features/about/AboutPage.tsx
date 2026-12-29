@@ -127,7 +127,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <span>CORE OPERATING PHILOSOPHY</span>
                 </div>
 
-                <blockquote className="text-lg sm:text-2xl font-display font-semibold text-white leading-relaxed italic border-l-4 border-[#D4AF37] pl-5">
+                <blockquote className="text-lg sm:text-2xl font-display font-semibold text-white leading-relaxed italic border-l-2 border-[#D4AF37]/80 pl-5">
                   "Every digital investment should contribute to measurable business growth. We don't measure success by the number of websites built, campaigns launched, or posts published—we measure success by the business growth our clients achieve because they partnered with MK Digitalverse."
                 </blockquote>
 
@@ -170,6 +170,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <img
                   src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80"
                   alt="Muid Khan - Founder & Strategic Growth Director at MK Digitalverse"
+                  referrerPolicy="no-referrer"
                   className="w-full h-[400px] sm:h-[480px] object-cover object-top group-hover:scale-105 transition-transform duration-700 brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/30 to-transparent" />
@@ -324,7 +325,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             ].map((exp, idx) => (
               <div 
                 key={idx}
-                className="p-6 sm:p-8 rounded-3xl bg-white border border-[#C5A059]/30 shadow-xs hover:shadow-lg hover:border-[#C5A059] transition-all space-y-3 flex flex-col justify-between"
+                className="mk-card-light p-6 sm:p-8 rounded-3xl bg-white border border-[#C5A059]/30 space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="w-10 h-10 rounded-xl bg-[#F5F2EB] border border-[#C5A059]/40 flex items-center justify-center text-[#8B6B23]">
@@ -366,7 +367,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-3xl bg-white border border-[#C5A059]/30 shadow-xs space-y-4 text-center">
+            <div className="mk-card-light p-8 rounded-3xl bg-white border border-[#C5A059]/30 space-y-4 text-center">
               <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F5F2EB] border border-[#C5A059]/40 flex items-center justify-center text-[#8B6B23]">
                 <Award className="w-6 h-6 text-[#C5A059]" />
               </div>
@@ -376,12 +377,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
                 Recognized for engineering high-converting web architectures and clinical trust frameworks.
               </p>
-              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase">
-                [ VERIFIED INDUSTRY ACCREDITATION ]
+              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase tracking-widest">
+                Verified Industry Accreditation
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white border border-[#C5A059]/30 shadow-xs space-y-4 text-center">
+            <div className="mk-card-light p-8 rounded-3xl bg-white border border-[#C5A059]/30 space-y-4 text-center">
               <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F5F2EB] border border-[#C5A059]/40 flex items-center justify-center text-[#8B6B23]">
                 <Mic className="w-6 h-6 text-[#C5A059]" />
               </div>
@@ -391,12 +392,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
                 Conducting leadership briefings on patient pre-qualification, doctor branding, and healthcare AI systems.
               </p>
-              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase">
-                [ EXECUTIVE BRIEFING ARCHIVE ]
+              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase tracking-widest">
+                Executive Briefing Archive
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-white border border-[#C5A059]/30 shadow-xs space-y-4 text-center">
+            <div className="mk-card-light p-8 rounded-3xl bg-white border border-[#C5A059]/30 space-y-4 text-center">
               <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F5F2EB] border border-[#C5A059]/40 flex items-center justify-center text-[#8B6B23]">
                 <FileText className="w-6 h-6 text-[#C5A059]" />
               </div>
@@ -406,8 +407,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
                 Authoring the Healthcare Growth System™ blueprint for clinical practices and hospital networks.
               </p>
-              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase">
-                [ PROPRIETARY METHODOLOGY ]
+              <div className="pt-2 text-[10px] font-mono font-bold text-[#8B6B23] uppercase tracking-widest">
+                Proprietary Methodology
               </div>
             </div>
           </div>
