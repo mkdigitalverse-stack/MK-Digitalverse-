@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { analytics } from '../../services/analytics';
-import type { AppRoute } from '../../routes/router';
+import { WEBSITE_DESIGN_SERVICE_ROUTE_PATH, type AppRoute } from '../../routes/router';
 import {
   MULTI_INDUSTRIES,
   PROCESS_STEPS,
@@ -228,6 +228,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             service={service}
             isAlternate={idx % 2 === 1}
             onDiscuss={(serviceId) => handleBookCall(`ServicesDetail:${serviceId}`)}
+            dedicatedRoute={service.id === 'web-development' ? 'service-web-design' : undefined}
+            dedicatedHref={service.id === 'web-development' ? WEBSITE_DESIGN_SERVICE_ROUTE_PATH : undefined}
+            dedicatedLabel={service.id === 'web-development' ? 'View full service page' : undefined}
+            onNavigate={onNavigate}
           />
         ))}
       </section>

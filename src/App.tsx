@@ -9,6 +9,7 @@ import { HomePage } from './features/home/HomePage';
 import { MultiIndustryHomePage } from './features/home/MultiIndustryHomePage';
 import { AboutPage } from './features/about/AboutPage';
 import { ServicesPage } from './features/services/ServicesPage';
+import { WebsiteDesignServicePage } from './features/services/WebsiteDesignServicePage';
 import { IndustriesPage } from './features/industries/IndustriesPage';
 import { BlogsPage } from './features/blogs/BlogsPage';
 import { ContactPage } from './features/contact/ContactPage';
@@ -41,6 +42,8 @@ export default function App() {
       ? 'About MK Digitalverse'
       : currentRoute === 'services'
       ? 'Services'
+      : currentRoute === 'service-web-design'
+      ? 'Website Design & Development'
       : currentRoute === 'industries'
       ? 'Industries'
       : currentRoute === 'blogs'
@@ -111,6 +114,19 @@ export default function App() {
       getMeta('meta[property="og:description"]')?.setAttribute('content', servicesDesc);
       getMeta('meta[name="twitter:title"]')?.setAttribute('content', servicesTitle);
       getMeta('meta[name="twitter:description"]')?.setAttribute('content', servicesDesc);
+    } else if (currentRoute === 'service-web-design') {
+      const webDesignTitle = 'Website Design & Development Company in Lucknow | MK Digitalverse';
+      const webDesignDesc = 'Professional website design and development in Lucknow by MK Digitalverse. We build responsive, business-focused websites with SEO-ready foundations.';
+      const webDesignUrl = 'https://mkdigitalverse.in/services/website-design-development';
+
+      document.title = webDesignTitle;
+      getMeta('meta[name="description"]')?.setAttribute('content', webDesignDesc);
+      getCanonical()?.setAttribute('href', webDesignUrl);
+      getMeta('meta[property="og:url"]')?.setAttribute('content', webDesignUrl);
+      getMeta('meta[property="og:title"]')?.setAttribute('content', webDesignTitle);
+      getMeta('meta[property="og:description"]')?.setAttribute('content', webDesignDesc);
+      getMeta('meta[name="twitter:title"]')?.setAttribute('content', webDesignTitle);
+      getMeta('meta[name="twitter:description"]')?.setAttribute('content', webDesignDesc);
     } else if (currentRoute === 'industries') {
       const industriesTitle = 'Industries We Serve | Digital Growth Partner | MK Digitalverse';
       const industriesDesc = 'Explore digital challenges, growth opportunities, and relevant MK Digitalverse capabilities across 15 industries—including Healthcare, Wellness, Real Estate, Interior Design, Construction, Education, E-Commerce, and Hospitality.';
@@ -211,7 +227,7 @@ export default function App() {
     );
   }
 
-  if (currentRoute === 'home' || currentRoute === 'about' || currentRoute === 'services' || currentRoute === 'industries' || currentRoute === 'blogs' || currentRoute === 'contact') {
+  if (currentRoute === 'home' || currentRoute === 'about' || currentRoute === 'services' || currentRoute === 'service-web-design' || currentRoute === 'industries' || currentRoute === 'blogs' || currentRoute === 'contact') {
     return (
       <>
         <SeoStructuredData route={currentRoute} />
@@ -230,6 +246,10 @@ export default function App() {
             ) : currentRoute === 'services' ? (
               <ServicesPage
                 onOpenAuditModal={handleOpenAuditModal}
+                onNavigate={navigateTo}
+              />
+            ) : currentRoute === 'service-web-design' ? (
+              <WebsiteDesignServicePage
                 onNavigate={navigateTo}
               />
             ) : currentRoute === 'industries' ? (

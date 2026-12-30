@@ -10,11 +10,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
-export type AppRoute = 'home' | 'healthcare' | 'about' | 'services' | 'industries' | 'blogs' | 'contact' | 'design-system' | 'admin-leads' | '404';
+export type AppRoute = 'home' | 'healthcare' | 'about' | 'services' | 'service-web-design' | 'industries' | 'blogs' | 'contact' | 'design-system' | 'admin-leads' | '404';
 
 export const HEALTHCARE_ROUTE_PATH = '/Industries/Healthcare';
 const HEALTHCARE_ROUTE_PATH_LOWER = '/industries/healthcare';
 export const SERVICES_ROUTE_PATH = '/services';
+export const WEBSITE_DESIGN_SERVICE_ROUTE_PATH = '/services/website-design-development';
 export const INDUSTRIES_ROUTE_PATH = '/industries';
 export const BLOGS_ROUTE_PATH = '/blogs';
 export const CONTACT_ROUTE_PATH = '/contact';
@@ -80,6 +81,22 @@ function resolveRoute(pathname: string, hash: string): {
     cleanPath === '/about'
   ) {
     return { route: 'about', anchor: null };
+  }
+
+  const isWebDesignServiceHash = normalizedHash === `#${WEBSITE_DESIGN_SERVICE_ROUTE_PATH}`;
+  const isWebDesignServicePath = cleanPath === WEBSITE_DESIGN_SERVICE_ROUTE_PATH;
+
+  if (isWebDesignServicePath || isWebDesignServiceHash) {
+    const hashAnchor = isWebDesignServiceHash ? null : parseAnchorFromHash(hash);
+    const needsCanonicalPath =
+      pathname !== WEBSITE_DESIGN_SERVICE_ROUTE_PATH || isWebDesignServiceHash;
+    const canonicalUrl = `${WEBSITE_DESIGN_SERVICE_ROUTE_PATH}${hashAnchor ? `#${hashAnchor}` : ''}`;
+
+    return {
+      route: 'service-web-design',
+      anchor: hashAnchor,
+      canonicalizeTo: needsCanonicalPath ? canonicalUrl : undefined
+    };
   }
 
   const isServicesHash = normalizedHash === `#${SERVICES_ROUTE_PATH}`;
@@ -169,6 +186,7 @@ function resolveRoute(pathname: string, hash: string): {
     !cleanHash.startsWith('#/design-system') &&
     !cleanHash.startsWith('#/about') &&
     !cleanHash.startsWith('#/services') &&
+    normalizedHash !== `#${WEBSITE_DESIGN_SERVICE_ROUTE_PATH}` &&
     normalizedHash !== `#${INDUSTRIES_ROUTE_PATH}` &&
     normalizedHash !== `#${BLOGS_ROUTE_PATH}` &&
     normalizedHash !== `#${CONTACT_ROUTE_PATH}` &&
@@ -186,6 +204,7 @@ function resolveRoute(pathname: string, hash: string): {
     cleanPath !== '/design-system' &&
     cleanPath !== '/about' &&
     cleanPath !== SERVICES_ROUTE_PATH &&
+    cleanPath !== WEBSITE_DESIGN_SERVICE_ROUTE_PATH &&
     cleanPath !== INDUSTRIES_ROUTE_PATH &&
     cleanPath !== BLOGS_ROUTE_PATH &&
     cleanPath !== CONTACT_ROUTE_PATH &&
@@ -217,6 +236,9 @@ export function getRouteHref(route: AppRoute, targetAnchor?: string): string {
   }
   if (route === 'about') {
     return `/about${hashPart}`;
+  }
+  if (route === 'service-web-design') {
+    return `${WEBSITE_DESIGN_SERVICE_ROUTE_PATH}${hashPart}`;
   }
   if (route === 'services') {
     return `${SERVICES_ROUTE_PATH}${hashPart}`;
@@ -271,7 +293,7 @@ export function useRouter(): RouteState {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         });
-      } else if (resolved.route === 'about' || resolved.route === 'services' || resolved.route === 'industries' || resolved.route === 'blogs' || resolved.route === 'contact' || resolved.route === 'home' || resolved.route === 'healthcare') {
+      } else if (resolved.route === 'about' || resolved.route === 'services' || resolved.route === 'service-web-design' || resolved.route === 'industries' || resolved.route === 'blogs' || resolved.route === 'contact' || resolved.route === 'home' || resolved.route === 'healthcare') {
         window.scrollTo(0, 0);
       }
     };
@@ -288,7 +310,7 @@ export function useRouter(): RouteState {
 
   useEffect(() => {
     if (!anchor) return;
-    if (currentRoute !== 'home' && currentRoute !== 'healthcare' && currentRoute !== 'services' && currentRoute !== 'industries' && currentRoute !== 'blogs' && currentRoute !== 'contact') return;
+    if (currentRoute !== 'home' && currentRoute !== 'healthcare' && currentRoute !== 'services' && currentRoute !== 'service-web-design' && currentRoute !== 'industries' && currentRoute !== 'blogs' && currentRoute !== 'contact') return;
 
     const timer = window.setTimeout(() => {
       const el = document.getElementById(anchor);

@@ -1,17 +1,26 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Info, Users, AlertCircle, Handshake } from 'lucide-react';
+import type { AppRoute } from '../../routes/router';
 import type { FullServiceDetail } from './servicesData';
 
 interface ServiceDetailSectionProps {
   service: FullServiceDetail;
   isAlternate: boolean;
   onDiscuss: (serviceId: string) => void;
+  dedicatedRoute?: AppRoute;
+  dedicatedHref?: string;
+  dedicatedLabel?: string;
+  onNavigate?: (route: AppRoute, anchor?: string) => void;
 }
 
 export const ServiceDetailSection: React.FC<ServiceDetailSectionProps> = ({
   service,
   isAlternate,
-  onDiscuss
+  onDiscuss,
+  dedicatedRoute,
+  dedicatedHref,
+  dedicatedLabel,
+  onNavigate
 }) => {
   const Icon = service.icon;
   const { detail } = service;
@@ -61,7 +70,7 @@ export const ServiceDetailSection: React.FC<ServiceDetailSectionProps> = ({
               </span>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => onDiscuss(service.id)}
@@ -70,6 +79,21 @@ export const ServiceDetailSection: React.FC<ServiceDetailSectionProps> = ({
                 <span>Discuss {service.title}</span>
                 <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
               </button>
+
+              {dedicatedRoute && dedicatedHref && dedicatedLabel && onNavigate && (
+                <a
+                  href={dedicatedHref}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate(dedicatedRoute);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B6B23] hover:text-[#0A192F] underline decoration-[#C5A059]/45 underline-offset-4 transition-colors"
+                >
+                  <span>{dedicatedLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 

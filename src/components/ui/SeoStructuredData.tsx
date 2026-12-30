@@ -4,7 +4,7 @@ import { MULTI_FAQS } from '../../features/home/multiIndustryData';
 import { ABOUT_FAQS } from '../../features/about/aboutFaqs';
 import { ORDERED_FULL_SERVICES, SERVICES_FAQS } from '../../features/services/servicesData';
 import { FULL_INDUSTRIES, INDUSTRIES_FAQS } from '../../features/industries/industriesData';
-import { AppRoute, HEALTHCARE_ROUTE_PATH, SERVICES_ROUTE_PATH, INDUSTRIES_ROUTE_PATH, BLOGS_ROUTE_PATH, CONTACT_ROUTE_PATH } from '../../routes/router';
+import { AppRoute, HEALTHCARE_ROUTE_PATH, SERVICES_ROUTE_PATH, WEBSITE_DESIGN_SERVICE_ROUTE_PATH, INDUSTRIES_ROUTE_PATH, BLOGS_ROUTE_PATH, CONTACT_ROUTE_PATH } from '../../routes/router';
 
 interface SeoStructuredDataProps {
   route?: AppRoute;
@@ -14,6 +14,7 @@ const CANONICAL_ORIGIN = 'https://mkdigitalverse.in';
 const HEALTHCARE_CANONICAL_URL = `${CANONICAL_ORIGIN}${HEALTHCARE_ROUTE_PATH}`;
 const ABOUT_CANONICAL_URL = `${CANONICAL_ORIGIN}/about`;
 const SERVICES_CANONICAL_URL = `${CANONICAL_ORIGIN}${SERVICES_ROUTE_PATH}`;
+const WEB_DESIGN_CANONICAL_URL = `${CANONICAL_ORIGIN}${WEBSITE_DESIGN_SERVICE_ROUTE_PATH}`;
 const INDUSTRIES_CANONICAL_URL = `${CANONICAL_ORIGIN}${INDUSTRIES_ROUTE_PATH}`;
 const BLOGS_CANONICAL_URL = `${CANONICAL_ORIGIN}${BLOGS_ROUTE_PATH}`;
 const CONTACT_CANONICAL_URL = `${CANONICAL_ORIGIN}${CONTACT_ROUTE_PATH}`;
@@ -23,13 +24,14 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
   const isMultiHomeRoute = route === 'home';
   const isAboutRoute = route === 'about';
   const isServicesRoute = route === 'services';
+  const isWebDesignServiceRoute = route === 'service-web-design';
   const isIndustriesRoute = route === 'industries';
   const isBlogsRoute = route === 'blogs';
   const isContactRoute = route === 'contact';
   const baseUrl = CANONICAL_ORIGIN;
 
   const organizationSchema =
-    isMultiHomeRoute || isAboutRoute || isServicesRoute || isIndustriesRoute || isBlogsRoute || isContactRoute
+    isMultiHomeRoute || isAboutRoute || isServicesRoute || isWebDesignServiceRoute || isIndustriesRoute || isBlogsRoute || isContactRoute
       ? {
           '@context': 'https://schema.org',
           '@type': 'Organization',
@@ -169,6 +171,58 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
           }
         }))
       }
+    : isWebDesignServiceRoute
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        'name': 'Website Design & Development Company in Lucknow | MK Digitalverse',
+        'url': WEB_DESIGN_CANONICAL_URL,
+        'description':
+          'Professional website design and development in Lucknow by MK Digitalverse. We build responsive, business-focused websites with SEO-ready foundations.',
+        'isPartOf': {
+          '@type': 'WebSite',
+          'name': 'MK Digitalverse',
+          'url': CANONICAL_ORIGIN
+        },
+        'mainEntity': {
+          '@type': 'Service',
+          'name': 'Website Design & Development',
+          'serviceType': 'Website Design and Development',
+          'url': WEB_DESIGN_CANONICAL_URL,
+          'description':
+            'Strategy-led, responsive, and SEO-conscious website design and development services including business websites, UI/UX design, e-commerce platforms, custom web applications, landing pages, and website redesigns.',
+          'provider': {
+            '@type': 'Organization',
+            'name': 'MK Digitalverse',
+            'url': CANONICAL_ORIGIN,
+            'email': 'mkdigitalverse@gmail.com',
+            'telephone': '+919335817155'
+          },
+          'areaServed': [
+            {
+              '@type': 'City',
+              'name': 'Lucknow'
+            },
+            {
+              '@type': 'Country',
+              'name': 'India'
+            }
+          ],
+          'hasOfferCatalog': {
+            '@type': 'OfferCatalog',
+            'name': 'Website Design & Development Services',
+            'itemListElement': [
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Business Website Design' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'UI/UX Design' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Responsive Website Development' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'E-commerce Website Development' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Custom Website & Web Application Development' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Landing Page Design & Development' } },
+              { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Website Redesign & Optimisation' } }
+            ]
+          }
+        }
+      }
     : isIndustriesRoute
     ? {
         '@context': 'https://schema.org',
@@ -241,7 +295,7 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
     ? SERVICES_FAQS
     : isIndustriesRoute
     ? INDUSTRIES_FAQS
-    : isBlogsRoute || isContactRoute
+    : isBlogsRoute || isContactRoute || isWebDesignServiceRoute
     ? null
     : FAQS;
 
@@ -320,6 +374,31 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
             'position': 2,
             'name': 'Services',
             'item': SERVICES_CANONICAL_URL
+          }
+        ]
+      }
+    : isWebDesignServiceRoute
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': 'Home',
+            'item': `${CANONICAL_ORIGIN}/`
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': 'Services',
+            'item': SERVICES_CANONICAL_URL
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': 'Website Design & Development',
+            'item': WEB_DESIGN_CANONICAL_URL
           }
         ]
       }
