@@ -18,6 +18,7 @@ import { analytics } from '../../services/analytics';
 import { submitNewsletterSubscriber } from '../../services/supabaseNewsletter';
 import { getAttributionData } from '../../lib/utm';
 import { BrandMark } from '../ui/BrandMark';
+import { SERVICES_REGISTRY, getServiceHref } from '../../config/servicesRegistry';
 import type { AppRoute } from '../../routes/router';
 
 interface MultiIndustryFooterProps {
@@ -150,28 +151,27 @@ export const MultiIndustryFooter: React.FC<MultiIndustryFooterProps> = ({
           {/* Services Column */}
           <div className="lg:col-span-2 space-y-4">
             <h3 className="text-sm font-semibold text-white pb-2 border-b border-white/10">
-              Services
+              Services (7)
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {[
-                { label: 'Performance Marketing', anchor: 'performance-marketing' },
-                { label: 'Digital Growth Strategy', anchor: 'strategy' },
-                { label: 'Website Design & Dev', anchor: 'web-development' },
-                { label: 'AI & Automation', anchor: 'ai-automation' },
-                { label: 'Online Sales Funnels', anchor: 'sales-funnels' },
-                { label: 'Personal Branding', anchor: 'personal-branding' },
-                { label: 'SaaS & Business Solutions', anchor: 'saas-solutions' }
-              ].map(({ label, anchor }) => (
-                <li key={label}>
-                  <a
-                    href={`/services#${anchor}`}
-                    onClick={(e) => handleLink(e, 'services', anchor)}
-                    className="text-slate-300 hover:text-[#D4AF37] transition-colors"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
+              {SERVICES_REGISTRY.map((service) => {
+                const route: AppRoute = service.published ? 'service-web-design' : 'services';
+                const href = getServiceHref(service);
+                return (
+                  <li key={service.id}>
+                    <a
+                      href={href}
+                      onClick={(e) => handleLink(e, route, service.published ? undefined : service.id)}
+                      className="text-slate-300 hover:text-[#D4AF37] transition-colors inline-flex items-center gap-1.5 group"
+                    >
+                      <span className="truncate">{service.title}</span>
+                      {service.published && (
+                        <span className="text-[8px] font-mono uppercase bg-[#C5A059]/20 text-[#D4AF37] px-1.5 py-0.5 rounded">Live</span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
