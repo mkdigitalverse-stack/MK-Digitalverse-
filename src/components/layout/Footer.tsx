@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 
 import { AppRoute, getRouteHref } from '../../routes/router';
+import { SERVICES_REGISTRY, getServiceHref } from '../../config/servicesRegistry';
 
 interface FooterProps {
   onSelectIndustry: (ind: IndustryType) => void;
@@ -65,12 +66,12 @@ export const FOOTER_NAVIGATION = {
     ]
   },
   frameworks: {
-    title: 'Growth System™',
+    title: 'Growth System',
     links: [
-      { label: 'Healthcare Growth System™', href: '#growth-system' },
-      { label: 'Healthcare Growth Audit™', href: '#growth-system' },
-      { label: 'Healthcare Growth Index™', href: '#growth-system' },
-      { label: 'Implementation Playbook™', href: '#growth-system' }
+      { label: 'Healthcare Growth System', href: '#growth-system' },
+      { label: 'Healthcare Growth Audit', href: '#growth-system' },
+      { label: 'Healthcare Growth Index', href: '#growth-system' },
+      { label: 'Implementation Playbook', href: '#growth-system' }
     ]
   },
   company: {
@@ -303,26 +304,35 @@ export const Footer: React.FC<FooterProps> = ({
           </ul>
         </div>
 
-        {/* Group 2: Solutions */}
-        <div className="lg:col-span-2 space-y-3">
+        {/* Group 2: Services */}
+        <div className="lg:col-span-3 space-y-3">
           <h4 className="text-white font-bold uppercase tracking-wider text-xs border-b border-white/10 pb-2 font-display">
-            {FOOTER_NAVIGATION.solutions.title}
+            Services
           </h4>
           <ul className="space-y-2 text-slate-300">
-            {FOOTER_NAVIGATION.solutions.links.map((link, idx) => (
-              <li key={idx}>
-                <a
-                  href={resolveFooterHref(link.href)}
-                  onClick={(e) => handleSectionLinkClick(e, link.href)}
-                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 group"
-                >
-                  <span>{link.label}</span>
-                  {link.badge === 'Flagship' && (
-                    <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]/30 shrink-0 transition-transform duration-200 group-hover:scale-110" aria-label="Flagship capability" />
-                  )}
-                </a>
-              </li>
-            ))}
+            {SERVICES_REGISTRY.map((service) => {
+              const route: AppRoute = service.published ? 'service-web-design' : 'services';
+              const href = getServiceHref(service);
+              return (
+                <li key={service.id}>
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      if (!onNavigate) return;
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onNavigate(route, service.published ? undefined : service.id);
+                    }}
+                    className="hover:text-white transition-colors inline-flex items-center gap-1.5 group"
+                  >
+                    <span className="truncate">{service.title}</span>
+                    {service.published && (
+                      <Star className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]/30 shrink-0 transition-transform duration-200 group-hover:scale-110" aria-label="Flagship capability" />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

@@ -51,7 +51,7 @@ export class NotificationTemplateFormatter {
    */
   public static formatNotificationText(payload: LeadNotificationPayload, recipientEmail: string): { subject: string; body: string } {
     const titles: Record<LeadNotificationPayload['leadType'], string> = {
-      growth_audit: 'New Healthcare Growth Audit™ Enquiry',
+      growth_audit: 'New Healthcare Growth Audit Enquiry',
       discovery_call: 'New Discovery Call Request',
       contact_enquiry: 'New Website Enquiry'
     };

@@ -229,7 +229,7 @@ export const SIGNATURE_BRAND_EXPERIENCE = {
   journeyMap: [
     { section: "Hero", question: "Can you help us grow?" },
     { section: "Industry Challenges & Solutions", question: "Do you understand our problems?" },
-    { section: "Growth System™ Framework", question: "How do you solve them?" },
+    { section: "Growth System Framework", question: "How do you solve them?" },
     { section: "Growth Capabilities", question: "What capabilities make it possible?" },
     { section: "Differentiation & Case Studies", question: "Why should we trust you?" },
     { section: "Growth Assessment Calculator", question: "What opportunity are we missing?" },
@@ -325,7 +325,7 @@ export const THE_TRUST_PYRAMID = {
   layers: [
     { level: 5, title: "Partnership", description: "Mutual strategic alignment as long-term Digital Growth Partner" },
     { level: 4, title: "Proof & Results", description: "Trust Library: verified case studies, patient growth metrics, executive testimonials" },
-    { level: 3, title: "Authority & Expertise", description: "Healthcare Growth System™, proprietary frameworks, strategic domain mastery" },
+    { level: 3, title: "Authority & Expertise", description: "Healthcare Growth System, proprietary frameworks, strategic domain mastery" },
     { level: 2, title: "Process & Transparency", description: "Clear 6-stage growth pipeline: Discovery → Audit → Strategy → Implementation → Measurement → Optimization" },
     { level: 1, title: "First Impression (5-Sec)", description: "Who we are, who we serve (Hospitals, Clinics, IVF, Dental, Labs), and measurable outcome" }
   ],
@@ -404,9 +404,9 @@ export const HEALTHCARE_DECISION_JOURNEY = {
     "Hospital Owner", "Managing Director", "CEO", "Practice Manager", "Marketing Head", "Clinic Founder"
   ],
   decisionQuestions: [
-    { num: "Q1", question: "Do you understand healthcare?", response: "Healthcare-first positioning, industry language, and Healthcare Growth System™." },
+    { num: "Q1", question: "Do you understand healthcare?", response: "Healthcare-first positioning, industry language, and Healthcare Growth System." },
     { num: "Q2", question: "Can you actually help us?", response: "Growth methodology, verified case studies, patient metrics, and executive testimonials." },
-    { num: "Q3", question: "How do you work?", response: "Strategic Discovery Call → Healthcare Growth Audit™ → Growth Roadmap → Implementation." },
+    { num: "Q3", question: "How do you work?", response: "Strategic Discovery Call → Healthcare Growth Audit → Growth Roadmap → Implementation." },
     { num: "Q4", question: "Can we trust you?", response: "Awards, speaking engagements, proprietary frameworks, and transparent client reviews." },
     { num: "Q5", question: "Are you the right partner?", response: "Right-fit philosophy, long-term partnership commitment, and selective engagement." },
     { num: "Q6", question: "What's the next step?", response: "Book a Strategic Discovery Call — one clear, low-friction conversion path." }
@@ -448,14 +448,14 @@ export const TECHNICAL_EXCELLENCE_AND_SEO = {
   aeoQuestions: [
     {
       q: "How can a hospital or healthcare organization build predictable patient enquiry growth?",
-      a: "By implementing an integrated Healthcare Growth System™ combining brand positioning, conversion-focused digital assets, AI enquiry follow-ups, and closed-loop acquisition analytics."
+      a: "By implementing an integrated Healthcare Growth System combining brand positioning, conversion-focused digital assets, AI enquiry follow-ups, and closed-loop acquisition analytics."
     },
     {
       q: "Why do traditional clinic websites fail to generate qualified appointments?",
       a: "Most clinic websites act as static brochureware without conversion friction reduction, trust signals, or structured patient enquiry management systems."
     },
     {
-      q: "What is a Healthcare Growth Audit™?",
+      q: "What is a Healthcare Growth Audit?",
       a: "A comprehensive strategic evaluation analyzing patient acquisition funnels, digital visibility, reputation sentiment, conversion leakage, and operational enquiry follow-ups."
     }
   ]
@@ -554,7 +554,7 @@ export const WEBSITE_VISUAL_SYSTEM_V1 = {
   patientAcquisitionJourney: [
     { step: "01", title: "Patient Search", desc: "Patient searches 'specialist clinic near me'", icon: "🔍", metric: "High Intent Demand" },
     { step: "02", title: "Website Visit", desc: "Arrives at conversion-focused digital experience", icon: "🌐", metric: "Sub-2.5s LCP" },
-    { step: "03", title: "Trust Building", desc: "Sees hospital credentials, reviews, and Healthcare Growth System™", icon: "🛡️", metric: "5-Star Authority" },
+    { step: "03", title: "Trust Building", desc: "Sees hospital credentials, reviews, and Healthcare Growth System", icon: "🛡️", metric: "5-Star Authority" },
     { step: "04", title: "Appointment Booking", desc: "Seamless booking via single Strategic Discovery CTA", icon: "📅", metric: "+45% Conversion" },
     { step: "05", title: "Treatment", desc: "Patient attends consultation with confidence", icon: "🏥", metric: "Qualified Care" },
     { step: "06", title: "Review & Referral", desc: "Automated feedback loop generates reputation velocity", icon: "⭐", metric: "Looping Growth" }

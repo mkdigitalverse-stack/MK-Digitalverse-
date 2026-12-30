@@ -163,7 +163,7 @@ export const ComponentSystemSection: React.FC<ComponentSystemProps> = ({ onOpenA
                     Healthcare
                   </span>
                   <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold">
-                    AI Growth System™
+                    AI Growth System
                   </span>
                   <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-bold">
                     Right-Fit Verified

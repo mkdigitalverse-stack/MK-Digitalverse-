@@ -57,7 +57,7 @@ export const calculateHealthcareOpportunity = (inputs: HealthcareInputs): Growth
 
   const conversionLiftPercentage = Math.round(((projectedConversionRate - conversionRate) / conversionRate) * 100);
 
-  const interpretationText = `Based on your inputs, your clinic may be missing approximately ${estimatedMissedOpportunitiesAnnual} qualified patient treatments annually due to intake drop-off or delayed after-hours inquiry responses. Implementing 24/7 AI Triage and clinical trust profiling could capture an estimated ${formatINR(annualRevenueGrowth)} in additional annual patient revenue. A Healthcare Growth Audit™ will pinpoint your exact intake friction points.`;
+  const interpretationText = `Based on your inputs, your clinic may be missing approximately ${estimatedMissedOpportunitiesAnnual} qualified patient treatments annually due to intake drop-off or delayed after-hours inquiry responses. Implementing 24/7 AI Triage and clinical trust profiling could capture an estimated ${formatINR(annualRevenueGrowth)} in additional annual patient revenue. A Healthcare Growth Audit will pinpoint your exact intake friction points.`;
 
   return {
     industry: 'healthcare',

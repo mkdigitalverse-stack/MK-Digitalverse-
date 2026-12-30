@@ -173,7 +173,7 @@ export const MasterDesignSystemPhasesSection: React.FC<MasterPhasesProps> = ({ o
             onClick={onOpenAuditModal}
             className="mt-4 inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-900 text-amber-300 font-bold text-xs uppercase tracking-wider hover:bg-slate-800 active:scale-95 transition-all shadow-2xl cursor-pointer border border-amber-500/30"
           >
-            <span>Book Strategic Growth Audit™</span>
+            <span>Book Strategic Growth Audit</span>
             <ArrowRight className="w-4 h-4 text-amber-400" />
           </button>
         </div>

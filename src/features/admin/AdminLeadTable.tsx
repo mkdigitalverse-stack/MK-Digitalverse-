@@ -127,7 +127,7 @@ export const AdminLeadTable: React.FC<AdminLeadTableProps> = ({
   const renderLeadTypeLabel = (type: string) => {
     switch (type) {
       case 'growth_audit':
-        return <span className="text-amber-900 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Growth Audit™</span>;
+        return <span className="text-amber-900 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Growth Audit</span>;
       case 'discovery_call':
         return <span className="text-blue-900 font-medium bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-[11px]">Discovery Call</span>;
       default:

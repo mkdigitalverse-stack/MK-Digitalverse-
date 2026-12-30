@@ -36,7 +36,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
         color: "text-[#D4AF37]",
         borderColor: "border-[#C5A059]/40",
         bgColor: "bg-[#050B18]",
-        summary: "Your healthcare organization has strong digital foundations. A Healthcare Growth Audit™ will unlock high-yield optimizations in conversion rates and patient lifetime value.",
+        summary: "Your healthcare organization has strong digital foundations. A Healthcare Growth Audit will unlock high-yield optimizations in conversion rates and patient lifetime value.",
         nextStep: "Request Audit for Optimization"
       };
     } else if (score >= 6) {
@@ -45,8 +45,8 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
         color: "text-[#D4AF37]",
         borderColor: "border-[#C5A059]/40",
         bgColor: "bg-[#050B18]",
-        summary: "Your organization has foundational assets but suffers from conversion leakages and unmanaged patient touchpoints. Implementing the Healthcare Growth System™ will scale predictable enquiry volume.",
-        nextStep: "Request Strategic Growth Audit™"
+        summary: "Your organization has foundational assets but suffers from conversion leakages and unmanaged patient touchpoints. Implementing the Healthcare Growth System will scale predictable enquiry volume.",
+        nextStep: "Request Strategic Growth Audit"
       };
     } else {
       return {
@@ -55,7 +55,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
         borderColor: "border-[#C5A059]/40",
         bgColor: "bg-[#050B18]",
         summary: "Your digital presence is underperforming relative to your clinical capabilities. A custom strategy will build a predictable digital growth engine for your organization.",
-        nextStep: "Request Growth Blueprint Audit™"
+        nextStep: "Request Growth Blueprint Audit"
       };
     }
   };
@@ -81,7 +81,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0A192F] tracking-tight">
-            Healthcare Growth Readiness Assessment™
+            Healthcare Growth Readiness Assessment
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed">
@@ -200,7 +200,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#050B18] border border-[#C5A059]/30 space-y-1 col-span-2 sm:col-span-1">
                   <div className="text-[10px] text-slate-400 uppercase font-mono">Next Recommendation</div>
-                  <div className="text-xs font-bold text-[#D4AF37]">Growth Audit™</div>
+                  <div className="text-xs font-bold text-[#D4AF37]">Growth Audit</div>
                 </div>
               </div>
 
@@ -210,7 +210,7 @@ export const HealthcareReadinessAssessment: React.FC<AssessmentProps> = ({ onOpe
                   onClick={onOpenAuditModal}
                   className="btn-gold-primary w-full sm:w-auto px-8 py-4 rounded-full text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Request Healthcare Growth Audit™</span>
+                  <span>Request Healthcare Growth Audit</span>
                   <ArrowRight className="w-4 h-4 text-[#0A192F]" />
                 </button>
 

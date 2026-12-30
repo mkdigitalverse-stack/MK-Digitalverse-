@@ -36,7 +36,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         onOpenAuditModal={onOpenAuditModal}
       />
 
-      {/* 03 — HEALTHCARE GROWTH SYSTEM™ */}
+      {/* 03 — HEALTHCARE GROWTH SYSTEM */}
       <div id="growth-system">
         <GrowthFramework
           onOpenAuditModal={onOpenAuditModal}
@@ -80,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
       </div>
 
-      {/* 08 — HEALTHCARE GROWTH AUDIT™ */}
+      {/* 08 — HEALTHCARE GROWTH AUDIT */}
       <div id="readiness-assessment">
         <HealthcareReadinessAssessment
           onOpenAuditModal={onOpenAuditModal}

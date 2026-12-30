@@ -109,7 +109,7 @@ export const TwelveMandatesGlobalSection: React.FC<MandatesProps> = ({ onOpenAud
                     <div className="text-xs text-slate-500">Unpredictable Patient Enquiries</div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-xs font-mono text-emerald-400 font-bold">AFTER (MK Growth System™)</div>
+                    <div className="text-xs font-mono text-emerald-400 font-bold">AFTER (MK Growth System)</div>
                     <div className="text-lg font-bold text-amber-300">Connected 80/20 Story System</div>
                     <div className="text-xs text-emerald-300">+145% Qualified Appointments</div>
                   </div>

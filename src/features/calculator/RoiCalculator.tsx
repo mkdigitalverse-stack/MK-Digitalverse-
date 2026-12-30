@@ -101,7 +101,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-between pb-8 mb-8 border-b border-white/10 gap-4">
             <div className="flex items-center gap-2">
               <HeartPulse className="w-5 h-5 text-[#D4AF37]" />
-              <span className="text-sm font-bold text-white uppercase tracking-wider font-display">Healthcare Growth System™ Calculator</span>
+              <span className="text-sm font-bold text-white uppercase tracking-wider font-display">Healthcare Growth System Calculator</span>
             </div>
 
             {/* Quick Actions Bar */}
@@ -338,7 +338,7 @@ export const RoiCalculator: React.FC<CalculatorProps> = ({
                   >
                     <Sparkles className="w-4 h-4 text-[#0A192F]" />
                     <span>
-                      Request Healthcare Growth Audit™
+                      Request Healthcare Growth Audit
                     </span>
                     <ArrowRight className="w-4 h-4 text-[#0A192F]" />
                   </button>

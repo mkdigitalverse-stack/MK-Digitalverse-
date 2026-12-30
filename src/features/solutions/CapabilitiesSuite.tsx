@@ -516,7 +516,7 @@ export const CapabilitiesSuite: React.FC<CapabilitiesProps> = ({ onOpenAuditModa
                     { title: "3. Follow-up", desc: "< 60s automated WhatsApp / SMS response", color: "#C5A059" },
                     { title: "4. Appointment", desc: "Specialty slot reservation hold", color: "#1877F2" },
                     { title: "5. CRM Integration", desc: "Sync to front-desk schedule", color: "#1877F2" },
-                    { title: "6. Measurement", desc: "Closed-loop Healthcare Growth Index™", color: "#D4AF37" }
+                    { title: "6. Measurement", desc: "Closed-loop Healthcare Growth Index", color: "#D4AF37" }
                   ].map((node, idx) => (
                     <motion.div 
                       key={idx}

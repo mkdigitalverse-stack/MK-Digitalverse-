@@ -1092,7 +1092,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                 label="Validation Success State"
                 value="dr.sharma@apollo.com"
                 readOnly
-                successMessage="Domain verified. Ready for Growth Audit™ generation."
+                successMessage="Domain verified. Ready for Growth Audit generation."
               />
             </div>
 
@@ -1119,7 +1119,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                   defaultChecked
                 />
                 <Checkbox
-                  label="Receive Monthly Healthcare Growth Index™ Briefing"
+                  label="Receive Monthly Healthcare Growth Index Briefing"
                   description="Executive summary delivered on the 1st of every month."
                 />
               </div>
@@ -1192,7 +1192,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
               <Badge variant="cyan" className="mb-3">Metric Card</Badge>
               <Heading level="h3" className="mb-2">Gradient Metric Base</Heading>
               <Text variant="bodySmall" muted>
-                High-contrast vertical gradient for displaying numbers, HGI™ metrics, and case study outcomes.
+                High-contrast vertical gradient for displaying numbers, HGI metrics, and case study outcomes.
               </Text>
             </Card>
           </GridContainer>
@@ -1245,7 +1245,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
                 A Digital Growth Partner takes complete end-to-end accountability for revenue expansion—building custom web infrastructure, deploying AI pre-qualification engines, and optimizing intake pipelines.
               </AccordionItem>
 
-              <AccordionItem title="How does the Healthcare Growth Audit™ work?">
+              <AccordionItem title="How does the Healthcare Growth Audit work?">
                 The audit evaluates patient intake drop-off, search authority, and doctor profiling to generate an actionable expansion blueprint.
               </AccordionItem>
             </div>
@@ -1254,7 +1254,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
 
           {/* Timeline Steps Demo */}
           <div className="p-6 sm:p-8 rounded-2xl bg-zinc-950 border border-white/10 space-y-6">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400">Implementation Playbook™ Timeline</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400">Implementation Playbook Timeline</h4>
             <div className="space-y-2">
               <TimelineStep
                 stepNumber="01"
@@ -1269,7 +1269,7 @@ export const DesignSystemPage: React.FC<DesignSystemPageProps> = ({ onBackToHome
               <TimelineStep
                 stepNumber="03"
                 title="Phase 3: Launch & Demand Scaling (Days 16–21)"
-                description="Activating Search Engine Dominance campaigns and real-time executive HGI™ reporting dashboard."
+                description="Activating Search Engine Dominance campaigns and real-time executive HGI reporting dashboard."
                 isLast
               />
             </div>

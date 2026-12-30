@@ -47,7 +47,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Discover',
     title: 'Market & Catchment Discovery',
     subtitle: 'Identify uncaptured regional patient demand & growth potential',
-    ipName: 'Healthcare Catchment Intelligence™',
+    ipName: 'Healthcare Catchment Intelligence',
     purpose: 'Deep analysis of local patient demographics, treatment search volumes, and specialty doctor capacity.',
     deliverables: ['Catchment Demographic Audit', 'Specialty Demand Map', 'Competitor Gap Matrix'],
     metrics: 'Pinpoint 100% of catchment opportunities',
@@ -58,7 +58,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Audit',
     title: 'Growth & Intake System Audit',
     subtitle: 'Diagnostic evaluation of patient journey friction & lead leakage',
-    ipName: 'Patient Intake Diagnostic™',
+    ipName: 'Patient Intake Diagnostic',
     purpose: 'Evaluate website speed, booking form drop-offs, front-desk response times, and doctor authority messaging.',
     deliverables: ['Conversion Bottleneck Audit', 'Response Latency Report', 'Doctor Trust Scorecard'],
     metrics: 'Sub-60s enquiry response benchmark target',
@@ -69,7 +69,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Strategy',
     title: 'Growth Roadmap & Unit Economics',
     subtitle: 'Align clinical doctor availability with high-margin treatment demand',
-    ipName: 'Healthcare Growth Strategy™',
+    ipName: 'Healthcare Growth Strategy',
     purpose: 'Architect predictable patient acquisition budgets, consultation fees, and doctor schedule optimization.',
     deliverables: ['Specialty Unit Economics Model', 'Doctor Capacity Schedule', '365-Day Growth Roadmap'],
     metrics: 'Clear unit ROI per acquired patient',
@@ -80,7 +80,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Build',
     title: 'Conversion-Focused Web Engine',
     subtitle: 'Deploy sub-second, high-converting healthcare web platform',
-    ipName: 'Healthcare Web Conversion Engine™',
+    ipName: 'Healthcare Web Conversion Engine',
     purpose: 'Engineered digital platform featuring doctor profiles, verified care pathways, and interactive slot reservations.',
     deliverables: ['Custom Next.js Web Platform', 'Interactive Appointment Widget', 'Medical Schema & Local SEO'],
     metrics: '+185% increase in visitor-to-appointment conversion',
@@ -91,7 +91,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Acquire',
     title: 'Precision Geo-Acquisition',
     subtitle: 'Capture high-intent treatment searchers across Google & Meta',
-    ipName: 'Precision Geo-Acquisition Engine™',
+    ipName: 'Precision Geo-Acquisition Engine',
     purpose: 'Dominant search visibility when treatment-ready patients search for specialized care.',
     deliverables: ['Google Search & Maps Campaigns', 'Meta Visual Care Campaigns', 'Local SEO Map Pack Domination'],
     metrics: '2.5x increase in qualified treatment search traffic',
@@ -102,7 +102,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Automate',
     title: '24/7 AI Triage & Follow-Up',
     subtitle: 'Automated enquiry qualification & sub-60 second response',
-    ipName: 'AI Patient Qualification Workflow™',
+    ipName: 'AI Patient Qualification Workflow',
     purpose: 'Instant WhatsApp and CRM qualification that engages patients 24/7 without burdening front-desk teams.',
     deliverables: ['24/7 AI Triage Assistant', 'Automated WhatsApp Nurture', 'CRM Integration'],
     metrics: '< 60 seconds average enquiry response time',
@@ -113,9 +113,9 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Measure',
     title: 'Closed-Loop ROI Intelligence',
     subtitle: 'Track every ad click to verified clinic consultation & revenue',
-    ipName: 'Healthcare Growth Index™ Dashboard',
+    ipName: 'Healthcare Growth Index Dashboard',
     purpose: 'Executive reporting suite displaying enquiry volume, cost-per-acquired-patient, and doctor schedule fill rates.',
-    deliverables: ['Healthcare Growth Index™ Dashboard', 'Attribution Analytics', 'Unit LTV Reports'],
+    deliverables: ['Healthcare Growth Index Dashboard', 'Attribution Analytics', 'Unit LTV Reports'],
     metrics: '100% closed-loop revenue accountability',
     systemAdvantage: 'Replaces vanity metrics with real booked appointments and net practice growth.'
   },
@@ -124,7 +124,7 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
     stageName: 'Optimize',
     title: 'Continuous Growth Scaling',
     subtitle: 'Data-driven weekly iterations to scale revenue & regional dominance',
-    ipName: 'Predictable Growth Scaling Protocol™',
+    ipName: 'Predictable Growth Scaling Protocol',
     purpose: 'Continuous AI marketing optimization, A/B landing page iterations, and multi-location expansion.',
     deliverables: ['Weekly Performance Iterations', 'Multi-Specialty Expansion', 'Quarterly Growth Review'],
     metrics: '15-25% Month-over-Month growth lift',
@@ -157,7 +157,7 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#0A192F] tracking-tight leading-[1.15]">
-            The Healthcare Growth System™
+            The Healthcare Growth System
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
             An 8-stage interactive blueprint engineered for sustainable, high-trust digital growth.
@@ -358,7 +358,7 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white mb-3">
-            Ready to Build Your Healthcare Growth System™?
+            Ready to Build Your Healthcare Growth System?
           </h3>
 
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">

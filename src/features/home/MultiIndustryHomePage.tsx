@@ -287,7 +287,7 @@ export const MultiIndustryHomePage: React.FC<MultiIndustryHomePageProps> = ({
                     Live Industry Vertical · Dedicated Platform
                   </div>
                   <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0A192F]">
-                    Healthcare Growth System™
+                    Healthcare Growth System
                   </h3>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                     Inspect our full specialist platform engineered for hospitals, specialty clinics, IVF institutes, dental chains, and diagnostic networks—complete with interactive growth readiness quiz, ROI opportunity calculator, and capability suite.

@@ -5,7 +5,7 @@ export const INDUSTRY_DATA: Record<'healthcare', IndustryData> = {
     id: 'healthcare',
     title: 'Healthcare Growth Systems',
     headline: 'Helping Healthcare Organizations Achieve Measurable Business Growth',
-    ipName: 'Healthcare Growth System™',
+    ipName: 'Healthcare Growth System',
     tagline: 'Predictable Patient Acquisition & Clinical Reputation Engineering',
     description: 'We partner with healthcare organizations to build end-to-end patient growth engines. From high-trust digital clinical experiences to AI-driven lead qualification and performance marketing.',
     targetAudience: [
@@ -131,10 +131,10 @@ export const COMPARISON_MATRIX: ComparisonPoint[] = [
 export const FRAMEWORK_STAGES: FrameworkStage[] = [
   {
     id: 1,
-    title: 'Stage 1: Healthcare Growth Audit™',
+    title: 'Stage 1: Healthcare Growth Audit',
     subtitle: 'Diagnose Opportunities & Intake Bottlenecks',
     description: 'We perform a forensic diagnostic audit of your entire digital footprint and intake funnel—pinpointing revenue leaks, ad capital waste, and response delays before building your growth strategy.',
-    deliverables: ['Healthcare Growth Audit™ Report', 'Intake Leak & Bottleneck Map', 'Unit Economics Benchmark', 'Opportunity Matrix'],
+    deliverables: ['Healthcare Growth Audit Report', 'Intake Leak & Bottleneck Map', 'Unit Economics Benchmark', 'Opportunity Matrix'],
     icon: 'Search',
     techStack: ['Audit Diagnostics', 'Funnel Analytics', 'Unit Economics']
   },
@@ -152,7 +152,7 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
     title: 'Stage 3: Brand Positioning',
     subtitle: 'Build Trust Before the First Consultation',
     description: 'We engineer high-trust clinical authority profiles and narrative positioning that showcase doctor expertise, case outcomes, and institution prestige—eliminating price resistance.',
-    deliverables: ['Clinical Trust Architecture™', 'Doctor & Specialist Authority Portals', 'Patient Trust Proof Showcase', 'Prestige Brand Positioning'],
+    deliverables: ['Clinical Trust Architecture', 'Doctor & Specialist Authority Portals', 'Patient Trust Proof Showcase', 'Prestige Brand Positioning'],
     icon: 'Award',
     techStack: ['Authority Messaging', 'Clinical Storytelling', 'Brand Systems']
   },
@@ -161,7 +161,7 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
     title: 'Stage 4: Conversion-Focused Websites',
     subtitle: 'Flagship Digital Platform for Patient Conversion',
     description: 'We design and develop high-performing enterprise Next.js web platforms that build immediate credibility, streamline navigation, and convert visitors into qualified patient enquiries.',
-    deliverables: ['Enterprise Next.js Web Engine™', 'Interactive Appointment & Slot Schedulers', 'Sub-Second Page Load Speeds (Core Web Vitals 95+)', 'Medical SEO & Schema Markup'],
+    deliverables: ['Enterprise Next.js Web Engine', 'Interactive Appointment & Slot Schedulers', 'Sub-Second Page Load Speeds (Core Web Vitals 95+)', 'Medical SEO & Schema Markup'],
     icon: 'Code2',
     techStack: ['Next.js App Router', 'React', 'Tailwind CSS', 'TypeScript', 'SEO Schema']
   },
@@ -170,7 +170,7 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
     title: 'Stage 5: AI-Powered Business Systems',
     subtitle: 'Automate Workflows & Operational Efficiency',
     description: 'We deploy 24/7 conversational AI agents that triage incoming patient inquiries in under 30 seconds, pre-qualify intent, and route ready-to-book leads directly to staff WhatsApp and CRM.',
-    deliverables: ['24/7 AI Triage & Routing Engine™', 'Instant Lead Qualification Sequences', 'WhatsApp & SMS Coordinator Alerts', 'EHR & CRM Real-Time Integration'],
+    deliverables: ['24/7 AI Triage & Routing Engine', 'Instant Lead Qualification Sequences', 'WhatsApp & SMS Coordinator Alerts', 'EHR & CRM Real-Time Integration'],
     icon: 'Bot',
     techStack: ['Gemini AI Triage', 'WhatsApp Cloud API', 'CRM Integration', 'Webhooks']
   },
@@ -179,7 +179,7 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
     title: 'Stage 6: Performance Marketing',
     subtitle: 'Generate Predictable, Qualified Enquiries',
     description: 'We execute data-driven acquisition campaigns across Google Search, Google Maps, and Meta channels to capture active patients searching for specialized treatment.',
-    deliverables: ['Precision Geo-Funnel Engine™', 'Top-3 Google Search Dominance', 'Geo-Targeted High-Intent Campaigns', 'Local SEO & Reputation Engine'],
+    deliverables: ['Precision Geo-Funnel Engine', 'Top-3 Google Search Dominance', 'Geo-Targeted High-Intent Campaigns', 'Local SEO & Reputation Engine'],
     icon: 'TrendingUp',
     techStack: ['Google Ads Search/Maps', 'Meta Ads Manager', 'Local SEO Schema']
   },
@@ -188,9 +188,9 @@ export const FRAMEWORK_STAGES: FrameworkStage[] = [
     title: 'Stage 7: Measurement & Continuous Optimization',
     subtitle: 'Track Performance & Continuous Improvement',
     description: 'We track bottom-line revenue, verified patient appointments, and acquisition costs in real-time, executing weekly data-driven optimizations for long-term sustainable growth.',
-    deliverables: ['Healthcare Growth Index™ (HGI™) Dashboard', 'Real-Time Revenue & CAC Attribution', 'Weekly Conversion Rate Optimization', 'Sustainable Scale Strategy'],
+    deliverables: ['Healthcare Growth Index (HGI) Dashboard', 'Real-Time Revenue & CAC Attribution', 'Weekly Conversion Rate Optimization', 'Sustainable Scale Strategy'],
     icon: 'BarChart3',
-    techStack: ['Custom Analytics API', 'HGI™ Tracking', 'Unit Economics Analytics']
+    techStack: ['Custom Analytics API', 'HGI Tracking', 'Unit Economics Analytics']
   }
 ];
 
@@ -203,7 +203,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     shortDesc: 'A rigorous diagnostic approach that aligns unit economics with market opportunity before executing campaigns.',
     fullDesc: 'We evaluate your organization’s entire acquisition model—from initial intake friction to patient lifetime value or treatment package size. We construct a bespoke growth blueprint tailored specifically to your financial targets.',
     icon: 'Target',
-    framework: 'Healthcare Growth Audit™',
+    framework: 'Healthcare Growth Audit',
     industryApplicability: 'healthcare',
     features: ['Unit Economics & LTV Modeling', 'Patient Intake Leak Diagnosis', 'Competitive Market Gap Analysis', 'Custom Revenue Blueprinting'],
     businessOutcome: 'Eliminates ad capital waste and establishes clear unit economics for scalable expansion.',
@@ -221,7 +221,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     shortDesc: 'Position your doctors or medical practice as the premier choice in your region, creating immediate trust.',
     fullDesc: 'We engineer high-trust brand systems that highlight clinical excellence, doctor credentials, and facility prestige. By positioning your institution as a category authority, we reduce price resistance and increase appointment conversion.',
     icon: 'Award',
-    framework: 'Clinical Trust Architecture™',
+    framework: 'Clinical Trust Architecture',
     industryApplicability: 'healthcare',
     features: ['Doctor & Specialist Authority Portals', 'Clinical Case Showcase Systems', 'Hospital Narrative Engineering', 'Prestige Patient Psychological Mapping'],
     businessOutcome: 'Commands fee authority and drives 2.4x higher consultation acceptance.',
@@ -237,9 +237,9 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Conversion-Focused Websites',
     purpose: 'Design and develop high-performing websites that build trust, improve patient experience, and convert visitors into qualified patient enquiries.',
     shortDesc: 'Sub-second digital flagships engineered for high-intent booking UI, doctor showcases, and effortless patient conversion.',
-    fullDesc: 'Conversion-Focused Websites are the digital cornerstone of the Healthcare Growth System™. Built on custom enterprise Next.js architecture, they deliver sub-second load times, interactive specialist finders, seamless appointment flows, and deep medical SEO schema to maximize visitor conversion.',
+    fullDesc: 'Conversion-Focused Websites are the digital cornerstone of the Healthcare Growth System. Built on custom enterprise Next.js architecture, they deliver sub-second load times, interactive specialist finders, seamless appointment flows, and deep medical SEO schema to maximize visitor conversion.',
     icon: 'Code2',
-    framework: 'Enterprise Next.js Web Engine™',
+    framework: 'Enterprise Next.js Web Engine',
     industryApplicability: 'healthcare',
     features: ['Next.js App Router Architecture', 'Sub-Second Core Web Vitals (95+ Rating)', 'Interactive Patient Consultation & Slot Schedulers', 'Medical & Clinical SEO Schema Markup'],
     businessOutcome: 'Converts cold website visitors into verified clinical patient enquiries at +185% higher efficiency.',
@@ -257,7 +257,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     shortDesc: 'Instant, intelligent qualification engines that engage prospects day or night and route qualified leads to staff.',
     fullDesc: 'Our conversational AI agents handle incoming patient inquiries in under 30 seconds, qualifying clinical intent, budget, and specialty needs before routing ready-to-book leads directly to staff WhatsApp and CRM.',
     icon: 'Cpu',
-    framework: 'AI Triage & Routing Engine™',
+    framework: 'AI Triage & Routing Engine',
     industryApplicability: 'healthcare',
     features: ['24/7 Smart Conversational Triage', 'Patient Intent & Specialty Pre-Screening', 'Instant WhatsApp & SMS Routing', 'EHR & CRM Real-Time Sync'],
     businessOutcome: 'Responds in under 30 seconds 24/7 and reduces cost per acquired patient by up to 45%.',
@@ -275,7 +275,7 @@ export const CAPABILITIES: CapabilityItem[] = [
     shortDesc: 'Search-intent Google campaigns and geo-fenced Meta funnels designed for measurable revenue.',
     fullDesc: 'We execute hyper-targeted acquisition campaigns designed to capture active patients searching for specialized treatments. Fully integrated with real-time analytics dashboards.',
     icon: 'Zap',
-    framework: 'Precision Geo-Funnel Engine™',
+    framework: 'Precision Geo-Funnel Engine',
     industryApplicability: 'healthcare',
     features: ['Google Search & Maps Domination', 'Meta (Instagram) High-Intent Ads', 'Hyper-Local Geo-Fenced Targeting', 'Real-Time Revenue Attribution Dashboards'],
     businessOutcome: 'Delivers predictable, high-margin patient acquisition with an average 3.8x ROAS.',

@@ -84,7 +84,7 @@ export const FAQ_DATA: FaqItem[] = [
     id: 'hc-2',
     category: 'healthcare',
     question: 'Can you optimize or re-engineer our existing clinic website?',
-    answer: 'Yes. Most clinic websites suffer from slow load times, poor mobile UX, and lack of clear patient triage. We perform a comprehensive Healthcare Growth Audit™ to identify intake bottlenecks, then re-architect your digital platform with zero operational downtime—transforming your website into a high-converting patient acquisition asset.',
+    answer: 'Yes. Most clinic websites suffer from slow load times, poor mobile UX, and lack of clear patient triage. We perform a comprehensive Healthcare Growth Audit to identify intake bottlenecks, then re-architect your digital platform with zero operational downtime—transforming your website into a high-converting patient acquisition asset.',
     tags: ['website optimization', 'growth audit', 'conversion rate']
   },
   {
@@ -97,8 +97,8 @@ export const FAQ_DATA: FaqItem[] = [
   {
     id: 'hc-4',
     category: 'healthcare',
-    question: 'What is included in the Healthcare Growth Audit™?',
-    answer: 'The Healthcare Growth Audit™ is a diagnostic review of your practice’s digital intake efficiency, online search authority, competitive positioning, and inquiry-to-appointment conversion drop-offs. You receive a strategic blueprint mapping out uncaptured patient revenue opportunities and immediate action items.',
+    question: 'What is included in the Healthcare Growth Audit?',
+    answer: 'The Healthcare Growth Audit is a diagnostic review of your practice’s digital intake efficiency, online search authority, competitive positioning, and inquiry-to-appointment conversion drop-offs. You receive a strategic blueprint mapping out uncaptured patient revenue opportunities and immediate action items.',
     tags: ['healthcare growth audit', 'diagnostic', 'blueprint']
   },
   {

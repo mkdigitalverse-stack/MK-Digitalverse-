@@ -243,7 +243,7 @@ export const DesignSystemV2Section: React.FC<DesignSystemV2Props> = ({ onOpenAud
                 isHoveredButton ? 'translate-x-full' : '-translate-x-full'
               }`}
             />
-            <span className="relative z-10">Request Executive Growth Audit™</span>
+            <span className="relative z-10">Request Executive Growth Audit</span>
             <ArrowRight className="w-4 h-4 text-amber-400 relative z-10 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>

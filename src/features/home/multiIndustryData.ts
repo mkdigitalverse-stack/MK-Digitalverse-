@@ -416,7 +416,7 @@ export const GROWTH_GUIDES: GrowthGuidePreview[] = [
   {
     id: 'healthcare-playbook',
     category: 'Dedicated Vertical · Live Now',
-    title: 'Healthcare Growth System™ Architecture',
+    title: 'Healthcare Growth System Architecture',
     summary:
       'Explore our complete specialist blueprint built specifically for hospitals, IVF institutes, dental chains, and diagnostic centers.',
     readScope: 'Full interactive page',

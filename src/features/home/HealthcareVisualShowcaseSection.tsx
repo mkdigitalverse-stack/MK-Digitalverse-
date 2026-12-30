@@ -118,7 +118,7 @@ export const HealthcareVisualShowcaseSection: React.FC<VisualShowcaseProps> = ({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/90 via-[#0A192F]/40 to-transparent p-6 flex flex-col justify-end text-white">
                 <div className="text-xs font-mono font-bold text-rose-400 uppercase">Pre-Audit Clinical State</div>
                 <div className="text-base font-bold">Inconsistent Patient Intake & Revenue Volatility</div>
-                <div className="text-xs text-slate-300 mt-1">Healthcare Growth Audit™ identifies and plugs every intake leak.</div>
+                <div className="text-xs text-slate-300 mt-1">Healthcare Growth Audit identifies and plugs every intake leak.</div>
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@ export const HealthcareVisualShowcaseSection: React.FC<VisualShowcaseProps> = ({
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1877F2]/20 border border-[#1877F2]/30 text-blue-300 text-xs font-bold uppercase font-mono">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#1877F2]" />
-                <span>Clinical Trust Architecture™</span>
+                <span>Clinical Trust Architecture</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">

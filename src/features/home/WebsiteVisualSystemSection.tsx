@@ -131,7 +131,7 @@ export const WebsiteVisualSystemSection: React.FC<VisualSystemProps> = ({ onOpen
               <div className="w-full md:w-64 p-5 rounded-2xl bg-slate-950 border border-white/10 text-center space-y-2 shrink-0">
                 <div className="text-[10px] font-mono text-amber-400 uppercase font-bold">Growth Outcome Metric</div>
                 <div className="text-2xl font-extrabold text-amber-300">{currentJourney.metric}</div>
-                <p className="text-[11px] text-slate-400">Automated feedback loop in Healthcare Growth System™</p>
+                <p className="text-[11px] text-slate-400">Automated feedback loop in Healthcare Growth System</p>
               </div>
             </div>
           </div>

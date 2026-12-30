@@ -30,10 +30,10 @@ export const SITE_CONFIG = {
     whatsapp: 'https://wa.me/919335817155?text=Hello%20MK%20Digitalverse%2C%20I%20would%20like%20to%20discuss%20my%20digital%20growth%20requirements.'
   },
   frameworks: {
-    healthcare: 'Healthcare Growth System™',
-    audit: 'Healthcare Growth Audit™',
-    index: 'Healthcare Growth Index™',
-    playbook: 'Implementation Playbook™'
+    healthcare: 'Healthcare Growth System',
+    audit: 'Healthcare Growth Audit',
+    index: 'Healthcare Growth Index',
+    playbook: 'Implementation Playbook'
   },
   featureFlags: {
     enableAnalytics: true,

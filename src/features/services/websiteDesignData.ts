@@ -536,7 +536,7 @@ export const VERIFIED_PORTFOLIO_ITEMS: WebPortfolioItem[] = [
   },
   {
     id: 'mk-healthcare-vertical',
-    name: 'Healthcare Growth System™ Vertical Platform',
+    name: 'Healthcare Growth System Vertical Platform',
     industry: 'Healthcare Organisations',
     typeLabel: 'MK Digitalverse-Owned Vertical · Work Demonstration',
     requirements:

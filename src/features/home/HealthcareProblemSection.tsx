@@ -34,7 +34,7 @@ export const HealthcareProblemSection: React.FC<ProblemSectionProps> = ({ onOpen
     { label: "Website", detail: "Sub-second Web Conversion Platform", highlight: "#1877F2" },
     { label: "Acquisition", detail: "High-Intent Geo-Search & Catchment Ads", highlight: "#C5A059" },
     { label: "AI Systems", detail: "24/7 Sub-60s Qualification & Nurture", highlight: "#1877F2" },
-    { label: "Measurement", detail: "Closed-Loop Healthcare Growth Index™", highlight: "#D4AF37" }
+    { label: "Measurement", detail: "Closed-Loop Healthcare Growth Index", highlight: "#D4AF37" }
   ];
 
   return (
@@ -166,7 +166,7 @@ export const HealthcareProblemSection: React.FC<ProblemSectionProps> = ({ onOpen
                 <div className="flex items-center gap-2">
                   <span className={`w-2.5 h-2.5 rounded-full ${activeTab === 'disconnected' ? 'bg-rose-500' : 'bg-emerald-400'}`} />
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-                    {activeTab === 'disconnected' ? 'DISCONNECTED ACTIVITY' : 'INTEGRATED GROWTH SYSTEM™'}
+                    {activeTab === 'disconnected' ? 'DISCONNECTED ACTIVITY' : 'INTEGRATED GROWTH SYSTEM'}
                   </span>
                 </div>
                 <span className="text-[10px] font-mono text-slate-400 bg-slate-900/90 px-3 py-1 rounded-full border border-white/10">

@@ -270,7 +270,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                 className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#050B18] hover:bg-[#0F203C] text-white font-bold text-xs uppercase tracking-wider transition-all border border-[#C5A059]/40 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 text-[#D4AF37]" />
-                <span>Request Growth Audit™</span>
+                <span>Request Growth Audit</span>
               </button>
             </div>
 

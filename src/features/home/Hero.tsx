@@ -143,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 bg-[#0B172A]/90 text-white border border-[#C5A059]/35 hover:bg-[#102240] hover:border-[#D4AF37]/70 transition-all duration-250"
               >
                 <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                <span>Explore Growth System™</span>
+                <span>Explore Growth System</span>
               </a>
             </div>
 
@@ -210,7 +210,7 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* Subtle Floating Healthcare Growth Index™ Indicator Card */}
+            {/* Subtle Floating Healthcare Growth Index Indicator Card */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: [0, -8, 0], opacity: 1 }}
@@ -226,7 +226,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className="flex items-center gap-2">
                     <Activity className="w-4 h-4 text-[#D4AF37]" />
                     <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                      Healthcare Growth Index™
+                      Healthcare Growth Index
                     </span>
                   </div>
                   <span className="text-[9px] text-amber-300/80 font-mono ml-6">System Benchmark</span>
@@ -312,7 +312,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             <h3 className="text-xl font-bold text-white">
-              Healthcare Growth System™ — 15s Executive Overview
+              Healthcare Growth System — 15s Executive Overview
             </h3>
 
             <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-video border border-white/10 flex items-center justify-center">

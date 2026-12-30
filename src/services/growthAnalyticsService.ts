@@ -580,7 +580,7 @@ export class GrowthAnalyticsService {
         title: 'Discovery Call Booking Drop-Off',
         observation: `Only ${funnel.discoveryBookingRate.toFixed(1)}% of qualified leads advance to the Discovery Diagnosis stage.`,
         hypothesis: 'Growth Partner response time after intake may be delayed, or initial outreach script lacks direct diagnostic value.',
-        action: 'Enforce immediate 15-minute follow-up SLA on urgent leads and position initial outreach around the Healthcare Growth Audit™.',
+        action: 'Enforce immediate 15-minute follow-up SLA on urgent leads and position initial outreach around the Healthcare Growth Audit.',
         affectedMetric: 'Discovery Booking Rate'
       });
     }

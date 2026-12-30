@@ -71,14 +71,14 @@ export async function submitGrowthAudit(payload: SubmitAuditPayload): Promise<{
   if (!result.success) {
     return {
       success: false,
-      message: result.error || 'Unable to submit your Healthcare Growth Audit™ request at this time. Please try again.',
+      message: result.error || 'Unable to submit your Healthcare Growth Audit request at this time. Please try again.',
       recordId: result.leadId
     };
   }
 
   return {
     success: true,
-    message: 'Your Healthcare Growth Audit™ request has been received. Our team will review the information and contact you regarding the next step.',
+    message: 'Your Healthcare Growth Audit request has been received. Our team will review the information and contact you regarding the next step.',
     recordId: result.leadId
   };
 }

@@ -405,7 +405,7 @@ export const AdminLeadFilters: React.FC<AdminLeadFiltersProps> = ({
               className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-md px-2 py-1.5 focus:border-amber-500 focus:bg-white"
             >
               <option value="all">All Types</option>
-              <option value="growth_audit">Growth Audit™</option>
+              <option value="growth_audit">Growth Audit</option>
               <option value="discovery_call">Discovery Call</option>
               <option value="contact_enquiry">General Contact</option>
             </select>
