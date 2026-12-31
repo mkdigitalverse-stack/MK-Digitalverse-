@@ -328,23 +328,23 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 export const FAQS = [
   {
-    question: 'How is MK Digitalverse different from a traditional marketing agency?',
-    answer: 'Traditional agencies sell generic, tactical services like posting on social media, running basic ad campaigns, or designing static templates. MK Digitalverse operates as a Digital Growth Partner. We design, deploy, and manage complete business growth systems tailored specifically to Healthcare Organizations — combining strategy, enterprise web platforms, AI pre-qualification, performance marketing, and analytics tied directly to revenue.'
+    question: 'What does MK Digitalverse do for healthcare organisations?',
+    answer: 'MK Digitalverse works as a Healthcare Digital Growth & Technology Partner, supporting hospitals, clinics, specialty practices, diagnostic networks and eligible healthcare organisations with digital strategy, website design and development, digital platforms, SaaS solutions, AI and suitable administrative automation, and structured digital information experiences.'
   },
   {
-    question: 'Why do you specialize exclusively in Healthcare Organizations?',
-    answer: 'High-ticket, decision-heavy industries like Healthcare require deep domain understanding. Patient acquisition requires clinical trust, medical compliance, authority profiling, and empathy. Broad agencies apply generic templates; we bring battle-tested playbooks engineered specifically for hospitals, clinics, IVF centres, dental groups, and diagnostic networks.'
+    question: 'What healthcare website design and development services do you provide?',
+    answer: 'We design and develop responsive, accessible and clearly structured websites tailored to institutional information needs, including clear navigation and information architecture, department and facility organisation, mobile-friendly interfaces, factual content structures for client review and approval, and maintainable technical foundations.'
   },
   {
-    question: 'How does the AI Patient Qualification system work?',
-    answer: 'When a prospective patient lands on your digital platform, our custom AI pre-qualification system engages them with conversational micro-questions (e.g. specialty needed, treatment urgency, preferred location). It filters out non-serious inquiries, answers common clinical FAQs 24/7, and instantly routes qualified leads directly to your patient care team via WhatsApp, SMS, or CRM.'
+    question: 'How can AI and automation support healthcare operations?',
+    answer: 'AI and automation can assist with suitable administrative and informational workflows such as organising routine non-clinical enquiries, reducing repetitive manual coordination tasks and routing administrative messages. Any AI-supported workflow includes appropriate human oversight and transparency; AI does not replace qualified medical professionals, exercise clinical judgement or independently provide clinical advice.'
   },
   {
-    question: 'How quickly can we expect measurable business results?',
-    answer: 'Our initial Phase 1 Audit and Phase 2 Platform deployment typically complete within 3–4 weeks. Once performance campaigns and AI systems go live in Phase 3 & 4, our partners typically see an immediate uptick in qualified patient inquiries within the first 14 days, with full momentum and compounding ROI achieved within 60–90 days.'
+    question: 'How do you approach responsible healthcare communication and RMP boundaries?',
+    answer: 'Our approach emphasises factual, verifiable information, privacy and confidentiality safeguards, and client review and approvals before publication. We do not provide prohibited promotional personal branding or patient solicitation for individual Registered Medical Practitioners (RMPs); support for individual RMPs is limited to factual professional information and permitted educational or academic communication. MK Digitalverse does not provide legal opinions, regulatory approval or legal compliance certification.'
   },
   {
-    question: 'Do you work on monthly retainers or performance project engagements?',
-    answer: 'We partner on a strategic growth basis combining an initial system implementation phase followed by a performance growth management retainer. This ensures complete alignment — our success is measured directly by your patient volume, consultation show-up rates, and overall healthcare organization revenue growth.'
+    question: 'How does a healthcare digital project begin and how is it implemented?',
+    answer: 'Projects begin with a structured discovery conversation to understand organisational priorities, existing digital presence, technology requirements and audiences, followed by gap assessment, a prioritised roadmap, design and engineering, technical validation, client and authorised professional approvals before launch, and optional ongoing website and platform management.'
   }
 ];

@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
                 MK Digitalverse
               </span>
               <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#D4AF37] uppercase tracking-wider block leading-tight mt-0.5">
-                DIGITAL GROWTH PARTNER FOR HEALTHCARE
+                HEALTHCARE DIGITAL GROWTH & TECHNOLOGY PARTNER
               </span>
             </div>
           </a>
@@ -390,7 +390,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
 
               <p className="text-[10px] text-[#D4AF37] text-center font-mono font-bold uppercase tracking-wider">
-                DIGITAL GROWTH PARTNER FOR HEALTHCARE
+                HEALTHCARE DIGITAL GROWTH & TECHNOLOGY PARTNER
               </p>
             </div>
 

@@ -1,26 +1,22 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  FAQ_DATA, 
-  FaqCategories, 
-  FaqCategoryKey, 
-  FaqItem 
+import {
+  FAQ_DATA,
+  FaqCategories,
+  FaqCategoryKey
 } from '../../data/faqs';
-import { 
-  HelpCircle, 
-  ChevronDown, 
-  Search, 
-  Building2, 
-  HeartPulse, 
-  Compass, 
-  CreditCard, 
-  ArrowRight, 
-  Sparkles, 
-  PhoneCall, 
+import {
+  HelpCircle,
+  ChevronDown,
+  Search,
+  Building2,
+  HeartPulse,
+  Compass,
+  ArrowRight,
+  Sparkles,
   MessageSquare,
   X,
   CheckCircle2,
-  ShieldCheck,
-  Zap
+  ShieldCheck
 } from 'lucide-react';
 
 interface FaqSectionProps {
@@ -30,17 +26,17 @@ interface FaqSectionProps {
 export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
   const [selectedCategory, setSelectedCategory] = useState<FaqCategoryKey | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [openFaqId, setOpenFaqId] = useState<string | null>('gen-1');
+  const [openFaqId, setOpenFaqId] = useState<string | null>('strat-1');
 
   // Filter FAQs based on selected category and search input
   const filteredFaqs = useMemo(() => {
     return FAQ_DATA.filter(item => {
       const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
       const query = searchQuery.trim().toLowerCase();
-      
+
       if (!query) return matchesCategory;
 
-      const matchesQuery = 
+      const matchesQuery =
         item.question.toLowerCase().includes(query) ||
         item.answer.toLowerCase().includes(query) ||
         (item.tags && item.tags.some(tag => tag.toLowerCase().includes(query)));
@@ -61,9 +57,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
       case 'healthcare':
         return <HeartPulse className="w-3.5 h-3.5 text-[#D4AF37]" />;
       case 'process':
-        return <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />;
       case 'pricing_engagement':
-        return <CreditCard className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />;
       default:
         return <HelpCircle className="w-3.5 h-3.5 text-[#D4AF37]" />;
     }
@@ -72,30 +68,30 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
   return (
     <section id="faq-section" className="py-20 md:py-28 bg-[#FDFBF7] text-[#0A192F] relative border-b border-[#0A192F]/10 overflow-hidden">
       <div className="absolute inset-0 bg-cream-grid pointer-events-none opacity-50" />
-      
+
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F5F2EB] border border-[#C5A059]/40 shadow-xs">
             <span className="flex h-2 w-2 rounded-full bg-[#C5A059]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#8B6B23]">
-              Executive FAQ & Knowledge Base
+              Healthcare FAQ &amp; Knowledge Base
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#0A192F] tracking-tight leading-[1.12]">
-            Clarity & <span className="gold-text-gradient">Strategic Transparency</span>
+            Clarity &amp; <span className="gold-text-gradient">Strategic Transparency</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
-            Everything you need to know about partnering with MK Digitalverse as your dedicated Healthcare Digital Growth Partner.
+            Clear answers about our healthcare digital strategy, website development, technology capabilities, responsible communication and engagement approach.
           </p>
         </div>
 
         {/* Search Bar & Quick Filter Container */}
         <div className="mb-10 space-y-6">
-          
+
           {/* Search Input Box */}
           <div className="relative max-w-2xl mx-auto">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#D4AF37]">
@@ -105,7 +101,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search growth questions (e.g., Healthcare Audit, AI Triage, Retainer)..."
+              placeholder="Search digital strategy, websites, AI, automation..."
               className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#0B172A] border border-[#C5A059]/40 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-all shadow-lg"
             />
             {searchQuery && (
@@ -121,7 +117,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
 
           {/* Categorization Tabs */}
           <div className="flex items-center justify-center flex-wrap gap-2 pt-2">
-            
+
             {/* All Tab */}
             <button
               onClick={() => setSelectedCategory('all')}
@@ -198,7 +194,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                       className="px-6 py-5 text-sm sm:text-base text-slate-800 leading-relaxed border-t border-[#C5A059]/30 bg-[#FDFBF7]"
                     >
                       <p className="mb-4 text-slate-700 leading-relaxed font-normal">{faq.answer}</p>
-                      
+
                       {faq.tags && faq.tags.length > 0 && (
                         <div className="flex items-center gap-2 pt-3 border-t border-slate-200">
                           <span className="text-[10px] font-mono text-[#8B6B23] uppercase font-bold">Focus Area:</span>
@@ -222,9 +218,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
           ) : (
             <div className="p-12 text-center rounded-2xl bg-[#0B172A] border border-[#C5A059]/40 space-y-3">
               <HelpCircle className="w-8 h-8 text-[#D4AF37] mx-auto" />
-              <h3 className="text-base font-bold text-white">No questions matched your search criteria</h3>
+              <h3 className="text-base font-bold text-white">No questions matched your search</h3>
               <p className="text-xs text-slate-300 max-w-md mx-auto">
-                Try searching for broader terms like "Healthcare", "Audit", or "Retainer", or browse our categories above.
+                Try searching for terms such as &ldquo;website&rdquo;, &ldquo;AI&rdquo;, &ldquo;automation&rdquo;, &ldquo;RMP&rdquo; or &ldquo;governance&rdquo;, or browse the categories above.
               </p>
               <button
                 onClick={() => {
@@ -233,26 +229,26 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                 }}
                 className="mt-2 text-xs font-bold text-[#D4AF37] underline cursor-pointer"
               >
-                Reset Search & Filters
+                Reset Search &amp; Filters
               </button>
             </div>
           )}
         </div>
 
-        {/* Executive CTA Card */}
+        {/* Bottom CTA Card */}
         <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-[#0B172A] border border-[#C5A059]/40 text-center relative overflow-hidden shadow-2xl text-white">
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#050B18] border border-[#C5A059]/40 text-[#D4AF37] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>Direct Executive Access</span>
+              <span>Direct Conversation</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight leading-snug">
-              Didn’t find the exact answer for your clinic’s growth bottleneck?
+              Have a specific digital requirement?
             </h3>
 
             <p className="text-sm text-slate-200 leading-relaxed">
-              Every hospital, fertility centre, and medical practice has unique operational friction. Schedule a 1-on-1 strategic growth consultation with our leadership team.
+              Let&apos;s understand your healthcare organisation&apos;s priorities and explore whether our digital strategy and technology capabilities are the right fit.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
@@ -260,8 +256,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                 onClick={onOpenAuditModal}
                 className="btn-gold-primary w-full sm:w-auto px-9 py-4 rounded-full text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2.5 cursor-pointer"
               >
-                <PhoneCall className="w-4 h-4 text-[#0A192F]" />
-                <span>Book Strategic Discovery Call</span>
+                <span>Discuss Your Digital Priorities</span>
                 <ArrowRight className="w-4 h-4 text-[#0A192F]" />
               </button>
 
@@ -270,19 +265,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenAuditModal }) => {
                 className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#050B18] hover:bg-[#0F203C] text-white font-bold text-xs uppercase tracking-wider transition-all border border-[#C5A059]/40 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4 text-[#D4AF37]" />
-                <span>Request Growth Audit</span>
+                <span>Request a Strategic Digital Assessment</span>
               </button>
             </div>
 
             <div className="pt-2 flex items-center justify-center gap-4 text-[11px] text-slate-300 font-mono">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>100% Confidential</span>
+                <span>Confidential Discussion</span>
               </span>
               <span>•</span>
               <span className="flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Zero Sales Pressure</span>
+                <span>Objective Assessment</span>
               </span>
             </div>
           </div>

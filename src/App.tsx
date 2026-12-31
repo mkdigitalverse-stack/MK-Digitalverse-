@@ -76,8 +76,8 @@ export default function App() {
     };
 
     if (currentRoute === 'healthcare') {
-      const healthcareTitle = 'Healthcare Digital Growth Partner | MK Digitalverse';
-      const healthcareDesc = 'Predictable patient acquisition systems, AI business automation, conversion-focused websites, and authority branding built for hospitals, specialty clinics, and medical groups.';
+      const healthcareTitle = 'Healthcare Digital Growth & Technology Partner | MK Digitalverse';
+      const healthcareDesc = 'MK Digitalverse helps healthcare organisations strengthen digital presence, institutional credibility, patient education, websites and intelligent operations through responsible digital strategy and technology.';
       const healthcareUrl = 'https://mkdigitalverse.in/Industries/Healthcare';
 
       document.title = healthcareTitle;

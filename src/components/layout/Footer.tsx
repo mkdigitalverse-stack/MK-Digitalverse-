@@ -160,14 +160,14 @@ export const Footer: React.FC<FooterProps> = ({
                 MK Digitalverse
               </span>
               <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#D4AF37] uppercase tracking-wider block leading-tight mt-0.5">
-                DIGITAL GROWTH PARTNER FOR HEALTHCARE
+                HEALTHCARE DIGITAL GROWTH & TECHNOLOGY PARTNER
               </span>
             </div>
           </div>
 
           {/* CTO Brand Statement */}
           <p className="text-xs text-slate-300 leading-relaxed font-normal">
-            MK Digitalverse is a Digital Growth Partner helping healthcare organizations achieve measurable business growth through strategy, branding, AI-powered systems, high-converting websites, and performance marketing.
+            MK Digitalverse helps healthcare organisations strengthen their digital presence, institutional credibility and digital experiences through responsible digital strategy, website development, intelligent technology and suitable AI-powered administrative systems.
           </p>
 
           {/* Contact Details */}

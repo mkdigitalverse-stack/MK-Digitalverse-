@@ -6,10 +6,10 @@ export interface FaqItem {
   tags?: string[];
 }
 
-export type FaqCategoryKey = 
-  | 'general' 
-  | 'healthcare' 
-  | 'process' 
+export type FaqCategoryKey =
+  | 'general'
+  | 'healthcare'
+  | 'process'
   | 'pricing_engagement';
 
 export interface FaqCategory {
@@ -23,136 +23,149 @@ export class FaqCategories {
   static readonly ALL: FaqCategory[] = [
     {
       key: 'general',
-      label: 'General & Positioning',
-      description: 'Understanding our Digital Growth Partner model vs traditional agencies.',
+      label: 'Strategy & Partnership',
+      description: 'How MK Digitalverse works as a Healthcare Digital Growth & Technology Partner.',
       iconName: 'Building2'
     },
     {
       key: 'healthcare',
-      label: 'Healthcare Growth',
-      description: 'Patient acquisition, clinical trust building, and AI triage systems.',
+      label: 'Digital Capabilities',
+      description: 'Websites, digital platforms, SaaS, AI, automation, information experiences and digital marketing.',
       iconName: 'HeartPulse'
     },
     {
       key: 'process',
-      label: 'Audit & Process',
-      description: 'Onboarding timelines, growth audits, and success measurement.',
-      iconName: 'Compass'
+      label: 'Responsible Communication & Governance',
+      description: 'Professional boundaries, RMP communication limits, privacy awareness and client approvals.',
+      iconName: 'ShieldCheck'
     },
     {
       key: 'pricing_engagement',
-      label: 'Pricing & Engagement',
-      description: 'Partnership structures, custom plans, and target business fits.',
-      iconName: 'CreditCard'
+      label: 'Engagement & Implementation',
+      description: 'How projects begin, ongoing platform management and scope planning.',
+      iconName: 'Compass'
     }
   ];
 }
 
 export const FAQ_DATA: FaqItem[] = [
-  // General
+  // Strategy & Partnership (3)
   {
-    id: 'gen-1',
+    id: 'strat-1',
     category: 'general',
-    question: 'What is a Digital Growth Partner, and how does it differ from a traditional marketing agency?',
-    answer: 'Traditional marketing agencies sell isolated, tactical deliverables—such as basic ad management, generic social media posts, or template websites with no conversion strategy. As a Digital Growth Partner, MK Digitalverse takes complete end-to-end accountability for your revenue expansion. We build custom growth infrastructure, deploy AI pre-qualification engines, engineer enterprise web platforms, and run targeted performance acquisition campaigns tied directly to qualified patient enquiries, consultation show-up rates, and revenue growth.',
-    tags: ['agency', 'growth partner', 'strategy']
+    question: 'What does MK Digitalverse do for healthcare organisations?',
+    answer:
+      'MK Digitalverse works as a Healthcare Digital Growth & Technology Partner. We support hospitals, clinics, specialty practices, diagnostic networks and eligible healthcare organisations with digital strategy, website design and development, digital platforms, SaaS solutions, AI and suitable administrative automation, and structured digital information experiences. Our focus is on building dependable, accessible and well-organised digital foundations rather than offering disconnected promotional deliverables or guaranteed commercial outcomes.',
+    tags: ['digital strategy', 'healthcare partner', 'technology']
   },
   {
-    id: 'gen-2',
+    id: 'strat-2',
     category: 'general',
-    question: 'Why do you specialize exclusively in Healthcare organizations?',
-    answer: 'Healthcare is a high-ticket, decision-heavy sector that demands deep domain expertise. Patient acquisition requires clinical trust, medical ethics, patient privacy compliance, and genuine empathy. Generalist agencies apply generic e-commerce or lead-generation templates that fail in clinical markets. We bring battle-tested, healthcare-specific growth playbooks engineered specifically for hospitals, multi-specialty clinics, IVF centres, dental practices, diagnostic labs, cosmetic clinics, and wellness centres.',
-    tags: ['specialization', 'healthcare']
+    question: 'How is a Digital Growth & Technology Partner different from a traditional digital agency?',
+    answer:
+      'A traditional digital agency often focuses on standalone campaigns, ad execution or isolated website tasks. As a Digital Growth & Technology Partner, MK Digitalverse connects digital strategy, information architecture, website engineering, software platforms and suitable automation around actual organisational requirements. We prioritise clarity, maintainability, responsible communication and practical long-term digital development rather than short-term promotional volume or revenue guarantees.',
+    tags: ['partnership', 'strategy', 'digital foundation']
   },
   {
-    id: 'gen-3',
+    id: 'strat-3',
     category: 'general',
-    question: 'How does MK Digitalverse work alongside our existing clinical coordinators or internal team?',
-    answer: 'We operate as a high-level strategic and technical growth engine for your organization. If you have an in-house marketing coordinator or front-desk intake team, we empower them by automating patient pre-qualification, setting up CRM lead routing, and providing real-time intake analytics. We eliminate administrative friction so your clinical staff can focus 100% on patient care and consultations.',
-    tags: ['internal team', 'collaboration', 'operations']
+    question: 'Does MK Digitalverse work alongside existing internal teams?',
+    answer:
+      'Yes. We regularly collaborate with an organisation’s leadership, administrative coordinators, internal IT staff, communications personnel and authorised clinical reviewers. Roles, review checkpoints and handover responsibilities are agreed upfront so our digital strategy and technical execution support your team without overlapping clinical judgement or institutional governance.',
+    tags: ['internal teams', 'collaboration', 'governance']
   },
 
-  // Healthcare
+  // Digital Capabilities (5)
   {
-    id: 'hc-1',
+    id: 'cap-1',
     category: 'healthcare',
-    question: 'How do you help hospitals and medical clinics attract more high-value patients?',
-    answer: 'We architect patient-centric growth systems engineered to build clinical authority. Rather than driving low-intent traffic, we build specialized patient acquisition funnels featuring doctor trust profiling, interactive consultation quizzes, 24/7 AI intake triage, and hyper-targeted Google Search authority campaigns. This ensures your medical coordinators only spend time with pre-qualified patients seeking specific treatments.',
-    tags: ['patient acquisition', 'clinic growth', 'medical marketing']
+    question: 'What healthcare website design and development services do you provide?',
+    answer:
+      'We design and develop responsive, accessible and clearly structured websites tailored to institutional information needs. This includes planning clear navigation and information architecture, organising department, facility and service details, building mobile-friendly interfaces, preparing factual content structures for client review and approval, and implementing maintainable technical foundations.',
+    tags: ['websites', 'web development', 'information architecture']
   },
   {
-    id: 'hc-2',
+    id: 'cap-2',
     category: 'healthcare',
-    question: 'Can you optimize or re-engineer our existing clinic website?',
-    answer: 'Yes. Most clinic websites suffer from slow load times, poor mobile UX, and lack of clear patient triage. We perform a comprehensive Healthcare Growth Audit to identify intake bottlenecks, then re-architect your digital platform with zero operational downtime—transforming your website into a high-converting patient acquisition asset.',
-    tags: ['website optimization', 'growth audit', 'conversion rate']
+    question: 'Can you develop digital platforms and SaaS solutions for healthcare organisations?',
+    answer:
+      'Yes. We design and engineer custom web platforms, portals, digital workflow systems and SaaS solutions aligned with documented organisational requirements. Depending on scope, this can include structured information management, role-appropriate access, administrative coordination tools and scalable architecture designed for ongoing maintenance. Every platform is scoped around practical needs and appropriate privacy and data safeguards.',
+    tags: ['digital platforms', 'saas', 'software']
   },
   {
-    id: 'hc-3',
+    id: 'cap-3',
     category: 'healthcare',
-    question: 'Do you help improve Google Search visibility and local clinic reputation?',
-    answer: 'Over 80% of patient journeys begin on Google Search. We deploy localized Search Engine Dominance campaigns, doctor-specific schema markup, and automated post-consultation review generation systems that position your practice as the top trusted authority in your geographic area.',
-    tags: ['google search', 'seo', 'local reputation']
+    question: 'How can AI and automation support healthcare operations?',
+    answer:
+      'AI and automation can assist with suitable administrative and informational workflows — such as organising routine non-clinical enquiries, reducing repetitive manual coordination tasks, routing administrative messages and supporting structured internal processes. Any AI-supported workflow is designed with appropriate human oversight and transparency. AI does not replace qualified medical professionals, exercise clinical judgement or independently provide clinical advice or diagnosis.',
+    tags: ['ai', 'automation', 'human oversight']
   },
   {
-    id: 'hc-4',
+    id: 'cap-4',
     category: 'healthcare',
-    question: 'What is included in the Healthcare Growth Audit?',
-    answer: 'The Healthcare Growth Audit is a diagnostic review of your practice’s digital intake efficiency, online search authority, competitive positioning, and inquiry-to-appointment conversion drop-offs. You receive a strategic blueprint mapping out uncaptured patient revenue opportunities and immediate action items.',
-    tags: ['healthcare growth audit', 'diagnostic', 'blueprint']
+    question: 'Can you help organise patient education and institutional information?',
+    answer:
+      'Yes. We help healthcare organisations structure factual institutional information and educational resource libraries so patients and families can find and understand relevant details more easily. All healthcare educational content requires appropriate medical or institutional review and client approval before publication, and must remain informative rather than promotional or misleading.',
+    tags: ['patient education', 'institutional information', 'review']
   },
   {
-    id: 'hc-5',
+    id: 'cap-5',
     category: 'healthcare',
-    question: 'How does 24/7 AI Triage handle patient enquiries after hours?',
-    answer: 'Our conversational AI Triage system engages prospective patients in under 30 seconds via web or WhatsApp. It screens treatment intent, answers common clinical FAQs, gathers basic health history, and routes qualified consultation holds directly to your front-desk CRM.',
-    tags: ['ai triage', 'whatsapp', 'after-hours']
+    question: 'Do you provide digital marketing and performance marketing services?',
+    answer:
+      'We provide digital marketing strategy and, where appropriate to the organisation and applicable professional requirements, performance marketing services. Not every marketing channel or activity is suitable for every healthcare organisation or individual practitioner. Recommendations are made carefully based on actual requirements, factual communication standards and client review and approvals — without guaranteeing enquiries, bookings or revenue.',
+    tags: ['digital marketing', 'performance marketing', 'strategy']
   },
 
-  // Process
+  // Responsible Communication & Governance (3)
   {
-    id: 'proc-1',
+    id: 'gov-1',
     category: 'process',
-    question: 'What happens during a Discovery Call with MK Digitalverse?',
-    answer: 'During our 30-minute Discovery Call, we analyze your current patient enquiry volume, appointment conversion bottlenecks, and growth targets. If there is a mutual strategic fit, we present a customized Growth Blueprint detailing the exact technical infrastructure, timeline, and projected ROI required to reach your goals.',
-    tags: ['discovery call', 'growth blueprint', 'strategy']
+    question: 'How do you approach responsible healthcare communication?',
+    answer:
+      'Our approach emphasises factual, verifiable information, clear presentation of institutional services and facilities, appropriate privacy and confidentiality safeguards for patient data, and human oversight in suitable AI-supported workflows. We develop digital work with awareness of relevant professional standards and applicable requirements, including relevant National Medical Commission guidance for Registered Medical Practitioners, while noting that MK Digitalverse does not provide legal opinions, regulatory approval or legal compliance certification.',
+    tags: ['responsible communication', 'privacy', 'governance']
   },
   {
-    id: 'proc-2',
+    id: 'gov-2',
     category: 'process',
-    question: 'How long does onboarding and system deployment take?',
-    answer: 'Our rapid implementation methodology typically completes system architecture, web platform re-engineering, and AI integration within 3 to 4 weeks. Performance patient acquisition campaigns and lead triage pipelines go live immediately following platform deployment.',
-    tags: ['onboarding', 'timeline', 'implementation']
+    question: 'Do you provide promotional personal branding or patient solicitation for individual RMPs?',
+    answer:
+      'No. We do not provide prohibited promotional personal branding, inappropriate advertising or patient solicitation for individual Registered Medical Practitioners (RMPs). For individual RMPs, our digital support is strictly limited to factual professional information, permitted educational or academic communication, and suitable administrative technology systems.',
+    tags: ['rmp', 'professional boundaries', 'factual communication']
   },
   {
-    id: 'proc-3',
+    id: 'gov-3',
     category: 'process',
-    question: 'How do you measure and report growth success?',
-    answer: 'We measure success by bottom-line business metrics—specifically Cost Per Acquired Patient (CAC), Inquiry-to-Consultation Show-Up Rate, and Total Incremental Treatment Revenue. Partners receive an executive real-time dashboard displaying full visibility into pipeline health.',
-    tags: ['metrics', 'roi', 'executive dashboard']
+    question: 'Who is responsible for clinical accuracy, medical review and professional approvals?',
+    answer:
+      'MK Digitalverse is responsible for the agreed digital strategy, website development, technology platforms and technical implementation. The healthcare organisation remains responsible for clinical accuracy, medical review of educational information, institutional authorisation, appropriate professional approvals and safeguarding patient confidentiality in its operations. Client-specific legal or regulatory questions should be reviewed by suitably qualified legal or regulatory professionals.',
+    tags: ['medical review', 'client responsibility', 'approvals']
   },
 
-  // Pricing & Engagement
+  // Engagement & Implementation (3)
   {
-    id: 'price-1',
+    id: 'eng-1',
     category: 'pricing_engagement',
-    question: 'How do your client engagements work?',
-    answer: 'We operate on a structured Growth Partnership model combining an initial System Buildout Phase (architecting your web platform, AI pre-qualification engines, and conversion funnels) followed by a monthly Growth Management Retainer (ongoing CRO, campaign optimization, and pipeline scaling).',
-    tags: ['engagement model', 'partnership', 'retainer']
+    question: 'How does a healthcare digital project begin?',
+    answer:
+      'Projects begin with a structured discovery conversation to understand your organisation, specialties, audiences, existing digital presence, technology requirements and practical priorities. From there, we assess current digital gaps, outline a prioritised roadmap, agree on scope and responsibilities, and move into design, engineering, testing, client review and authorised approvals prior to launch.',
+    tags: ['discovery', 'project approach', 'implementation']
   },
   {
-    id: 'price-2',
+    id: 'eng-2',
     category: 'pricing_engagement',
-    question: 'Do you offer customized growth plans for multi-location clinic groups and hospital networks?',
-    answer: 'Yes. Engagements are tailored to your operating scale. Whether you manage a single specialized clinic, a multi-city hospital network, or a chain of IVF/Dental centers, we configure multi-location routing and centralized executive reporting.',
-    tags: ['custom plans', 'multi-location', 'scaling']
+    question: 'Can you support ongoing website and digital platform management?',
+    answer:
+      'Yes. Beyond initial design and engineering, we can support ongoing website and platform maintenance, technical monitoring, approved content updates and phased digital improvements as your organisation’s requirements evolve. Support arrangements are tailored to what your internal team needs rather than bundling unnecessary deliverables.',
+    tags: ['ongoing support', 'maintenance', 'platform management']
   },
   {
-    id: 'price-3',
+    id: 'eng-3',
     category: 'pricing_engagement',
-    question: 'What types of healthcare organizations are the best fit for MK Digitalverse?',
-    answer: 'We achieve maximum impact with ambitious Healthcare Practices (Hospitals, Multi-Specialty Clinics, IVF Centres, Dental Chains, Cosmetic & Wellness Clinics, Diagnostic Networks) generating or aiming for ₹1 Cr to ₹50 Cr+ in annual revenue, who value predictable patient acquisition systems over trial-and-error marketing experiments.',
-    tags: ['target profile', 'ideal client', 'revenue scale']
+    question: 'How are project scope and engagement costs determined?',
+    answer:
+      'Scope and investment are determined after understanding your actual requirements — such as website complexity, information architecture, custom platform or SaaS development, administrative automation needs, integration scope and ongoing management expectations. We prepare clear proposals detailing deliverables, responsibilities and approval stages rather than using one-size-fits-all packages or promising financial returns.',
+    tags: ['scope', 'engagement', 'proposal']
   }
 ];
-

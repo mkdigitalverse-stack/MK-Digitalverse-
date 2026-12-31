@@ -77,14 +77,18 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
           'name': 'MK Digitalverse',
           'url': baseUrl,
           'logo': `${CANONICAL_ORIGIN}/icon-512.png`,
-          'description': 'Premier Digital Growth Partner for Healthcare Organizations.',
+          'description':
+            'MK Digitalverse is a Healthcare Digital Growth & Technology Partner helping healthcare organisations strengthen their digital presence, institutional credibility, patient education, websites and intelligent operations through responsible digital strategy and technology.',
           'knowsAbout': [
-            'Healthcare Patient Acquisition',
-            'Hospital Marketing Systems',
-            'Clinical Reputation Engineering',
-            'AI Lead Pre-Qualification',
-            'High-Converting Healthcare Web Development',
-            'Performance Marketing'
+            'Healthcare Digital Strategy',
+            'Healthcare Website Design and Development',
+            'Healthcare Digital Platforms',
+            'Digital Information Architecture',
+            'Healthcare Digital Communication',
+            'Patient Education and Information Accessibility',
+            'AI and Administrative Workflow Automation',
+            'Digital Technology Solutions',
+            'SaaS and Digital Platforms'
           ],
           'address': {
             '@type': 'PostalAddress',
@@ -113,10 +117,10 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
     ? {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        'name': 'Healthcare Digital Growth Partner | MK Digitalverse',
+        'name': 'Healthcare Digital Growth & Technology Partner | MK Digitalverse',
         'url': HEALTHCARE_CANONICAL_URL,
         'description':
-          'Predictable patient acquisition systems, AI business automation, conversion-focused websites, and authority branding built for hospitals, specialty clinics, and medical groups.',
+          'MK Digitalverse helps healthcare organisations strengthen digital presence, institutional credibility, patient education, websites and intelligent operations through responsible digital strategy and technology.',
         'isPartOf': {
           '@type': 'WebSite',
           'name': 'MK Digitalverse',
@@ -124,7 +128,7 @@ export const SeoStructuredData: React.FC<SeoStructuredDataProps> = ({ route = 'h
         },
         'about': {
           '@type': 'Service',
-          'name': 'Healthcare Digital Growth Systems',
+          'name': 'Healthcare Digital Strategy and Technology Solutions',
           'provider': {
             '@type': 'Organization',
             'name': 'MK Digitalverse',

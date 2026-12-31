@@ -1,27 +1,11 @@
 import React, { useState } from 'react';
 import { 
-  Search, 
-  Award, 
-  Bot, 
-  Layout, 
-  Target, 
-  TrendingUp, 
+  Workflow, 
   CheckCircle2, 
-  ArrowLeft,
-  ArrowRight,
-  ShieldCheck,
-  Workflow,
+  ShieldCheck, 
+  Compass, 
   Sparkles,
-  ChevronRight,
-  Compass,
-  Code2,
-  BarChart3,
-  Play,
-  X,
-  Layers,
-  Zap,
-  Activity,
-  Cpu
+  ArrowRight
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -29,112 +13,113 @@ interface FrameworkProps {
   onOpenAuditModal: () => void;
 }
 
-interface BlueprintStage {
+interface FrameworkStage {
   id: number;
-  stageName: string;
+  stageNum: string;
   title: string;
   subtitle: string;
-  ipName: string;
-  purpose: string;
-  deliverables: string[];
-  metrics: string;
-  systemAdvantage: string;
+  description: string;
+  focusAreas: string[];
+  outcome: string;
 }
 
-const BLUEPRINT_STAGES: BlueprintStage[] = [
+const FRAMEWORK_STAGES: FrameworkStage[] = [
   {
     id: 1,
-    stageName: 'Discover',
-    title: 'Market & Catchment Discovery',
-    subtitle: 'Identify uncaptured regional patient demand & growth potential',
-    ipName: 'Healthcare Catchment Intelligence',
-    purpose: 'Deep analysis of local patient demographics, treatment search volumes, and specialty doctor capacity.',
-    deliverables: ['Catchment Demographic Audit', 'Specialty Demand Map', 'Competitor Gap Matrix'],
-    metrics: 'Pinpoint 100% of catchment opportunities',
-    systemAdvantage: 'Uncovers exact specialty demand in your 15-30 mile primary radius.'
+    stageNum: '01',
+    title: 'Understand',
+    subtitle: 'Context, objectives & institutional requirements',
+    description: 'Understand the healthcare organisation, its specialties, audiences, institutional information, existing digital presence, platforms, workflows and priorities.',
+    focusAreas: [
+      'Institutional background and objectives.',
+      'Specialties, departments and facilities.',
+      'Existing digital platforms and website experience.',
+      'Information and communication requirements.',
+      'Operational and technology priorities.'
+    ],
+    outcome: "A clear understanding of the organisation's context and digital objectives."
   },
   {
     id: 2,
-    stageName: 'Audit',
-    title: 'Growth & Intake System Audit',
-    subtitle: 'Diagnostic evaluation of patient journey friction & lead leakage',
-    ipName: 'Patient Intake Diagnostic',
-    purpose: 'Evaluate website speed, booking form drop-offs, front-desk response times, and doctor authority messaging.',
-    deliverables: ['Conversion Bottleneck Audit', 'Response Latency Report', 'Doctor Trust Scorecard'],
-    metrics: 'Sub-60s enquiry response benchmark target',
-    systemAdvantage: 'Exposes hidden revenue leakage across web, phone, and messaging intake.'
+    stageNum: '02',
+    title: 'Assess',
+    subtitle: 'Evaluation of existing digital environment & gaps',
+    description: 'Evaluate the existing digital environment to identify gaps, practical improvement opportunities and areas that require further review.',
+    focusAreas: [
+      'Website structure and user experience.',
+      'Public-facing institutional information.',
+      'Digital content and information organisation.',
+      'Existing platforms and technology.',
+      'Administrative workflows and operational friction.',
+      'Areas requiring professional or regulatory review.'
+    ],
+    outcome: 'A structured assessment of existing gaps, requirements and opportunities.'
   },
   {
     id: 3,
-    stageName: 'Strategy',
-    title: 'Growth Roadmap & Unit Economics',
-    subtitle: 'Align clinical doctor availability with high-margin treatment demand',
-    ipName: 'Healthcare Growth Strategy',
-    purpose: 'Architect predictable patient acquisition budgets, consultation fees, and doctor schedule optimization.',
-    deliverables: ['Specialty Unit Economics Model', 'Doctor Capacity Schedule', '365-Day Growth Roadmap'],
-    metrics: 'Clear unit ROI per acquired patient',
-    systemAdvantage: 'Aligns clinical capacity directly with paid acquisition targets.'
+    stageNum: '03',
+    title: 'Strategise',
+    subtitle: 'Practical digital roadmap & priority planning',
+    description: "Develop a practical digital roadmap based on the organisation's requirements, available resources, technical needs and relevant regulatory considerations.",
+    focusAreas: [
+      'Digital priorities and objectives.',
+      'Website and platform requirements.',
+      'Information architecture.',
+      'Technology and automation opportunities.',
+      'Implementation priorities and dependencies.'
+    ],
+    outcome: 'A practical and prioritised digital development plan.'
   },
   {
     id: 4,
-    stageName: 'Build',
-    title: 'Conversion-Focused Web Engine',
-    subtitle: 'Deploy sub-second, high-converting healthcare web platform',
-    ipName: 'Healthcare Web Conversion Engine',
-    purpose: 'Engineered digital platform featuring doctor profiles, verified care pathways, and interactive slot reservations.',
-    deliverables: ['Custom Next.js Web Platform', 'Interactive Appointment Widget', 'Medical Schema & Local SEO'],
-    metrics: '+185% increase in visitor-to-appointment conversion',
-    systemAdvantage: 'Replaces slow templates with high-trust, sub-second conversion architecture.'
+    stageNum: '04',
+    title: 'Design & Engineer',
+    subtitle: 'Digital experience architecture & system engineering',
+    description: 'Design and develop digital experiences, information structures, websites, platforms and suitable administrative systems aligned with the agreed requirements.',
+    focusAreas: [
+      'Website design and development.',
+      'Digital experience and information architecture.',
+      'Digital platforms and SaaS solutions.',
+      'Suitable AI and automation systems.',
+      'Structured digital workflows.'
+    ],
+    outcome: "A digital environment designed around the organisation's requirements."
   },
   {
     id: 5,
-    stageName: 'Acquire',
-    title: 'Precision Geo-Acquisition',
-    subtitle: 'Capture high-intent treatment searchers across Google & Meta',
-    ipName: 'Precision Geo-Acquisition Engine',
-    purpose: 'Dominant search visibility when treatment-ready patients search for specialized care.',
-    deliverables: ['Google Search & Maps Campaigns', 'Meta Visual Care Campaigns', 'Local SEO Map Pack Domination'],
-    metrics: '2.5x increase in qualified treatment search traffic',
-    systemAdvantage: 'Replaces generic ad spend with strict catchment geo-targeting.'
+    stageNum: '05',
+    title: 'Validate & Implement',
+    subtitle: 'Testing, verification & professional approvals',
+    description: 'Test and implement the agreed digital solutions with appropriate validation, client review and safeguards.',
+    focusAreas: [
+      'Functional and technical testing.',
+      'Verification of information against client-approved sources.',
+      'Review of agreed privacy and AI safeguards.',
+      'Client, medical or legal approvals where applicable.',
+      'Implementation and handover.'
+    ],
+    outcome: 'A tested implementation with the necessary client and professional approvals obtained before publication or use, where applicable.'
   },
   {
     id: 6,
-    stageName: 'Automate',
-    title: '24/7 AI Triage & Follow-Up',
-    subtitle: 'Automated enquiry qualification & sub-60 second response',
-    ipName: 'AI Patient Qualification Workflow',
-    purpose: 'Instant WhatsApp and CRM qualification that engages patients 24/7 without burdening front-desk teams.',
-    deliverables: ['24/7 AI Triage Assistant', 'Automated WhatsApp Nurture', 'CRM Integration'],
-    metrics: '< 60 seconds average enquiry response time',
-    systemAdvantage: 'Eliminates 40%+ lead drop-off during off-hours and weekends.'
-  },
-  {
-    id: 7,
-    stageName: 'Measure',
-    title: 'Closed-Loop ROI Intelligence',
-    subtitle: 'Track every ad click to verified clinic consultation & revenue',
-    ipName: 'Healthcare Growth Index Dashboard',
-    purpose: 'Executive reporting suite displaying enquiry volume, cost-per-acquired-patient, and doctor schedule fill rates.',
-    deliverables: ['Healthcare Growth Index Dashboard', 'Attribution Analytics', 'Unit LTV Reports'],
-    metrics: '100% closed-loop revenue accountability',
-    systemAdvantage: 'Replaces vanity metrics with real booked appointments and net practice growth.'
-  },
-  {
-    id: 8,
-    stageName: 'Optimize',
-    title: 'Continuous Growth Scaling',
-    subtitle: 'Data-driven weekly iterations to scale revenue & regional dominance',
-    ipName: 'Predictable Growth Scaling Protocol',
-    purpose: 'Continuous AI marketing optimization, A/B landing page iterations, and multi-location expansion.',
-    deliverables: ['Weekly Performance Iterations', 'Multi-Specialty Expansion', 'Quarterly Growth Review'],
-    metrics: '15-25% Month-over-Month growth lift',
-    systemAdvantage: 'Systematically lowers cost-per-acquisition while scaling patient volume.'
+    stageNum: '06',
+    title: 'Manage & Improve',
+    subtitle: 'Ongoing maintenance, monitoring & evolution',
+    description: 'Support the ongoing management and development of digital systems as organisational needs, technology and priorities evolve.',
+    focusAreas: [
+      'Website and platform maintenance.',
+      'Technical monitoring.',
+      'Relevant operational indicators.',
+      'Identifying further improvement opportunities.',
+      'Ongoing digital development.'
+    ],
+    outcome: 'An evolving and managed digital environment that can adapt to organisational requirements.'
   }
 ];
 
 export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) => {
   const [activeStageId, setActiveStageId] = useState<number>(1);
-  const activeStage = BLUEPRINT_STAGES.find(s => s.id === activeStageId) || BLUEPRINT_STAGES[0];
+  const activeStage = FRAMEWORK_STAGES.find(s => s.id === activeStageId) || FRAMEWORK_STAGES[0];
 
   return (
     <section id="growth-system" className="py-20 md:py-28 bg-[#FDFBF7] text-[#0A192F] relative border-b border-[#0A192F]/10 overflow-hidden">
@@ -149,39 +134,44 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F2EB] border border-[#C5A059]/40 text-[#8B6B23] text-xs font-bold uppercase tracking-widest mb-6 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F2EB] border border-[#C5A059]/40 text-[#8B6B23] text-xs font-bold uppercase tracking-widest shadow-xs">
             <Workflow className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>Interactive Blueprint</span>
+            <span>OUR WORKING METHODOLOGY</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#0A192F] tracking-tight leading-[1.15]">
-            The Healthcare Growth System
+            A structured approach to healthcare <span className="gold-text-gradient">digital transformation.</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-            An 8-stage interactive blueprint engineered for sustainable, high-trust digital growth.
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            Every healthcare organisation has a different environment, set of priorities, operational structure and technology requirements. Our framework provides a structured way to understand those requirements, identify meaningful opportunities and develop digital solutions that are appropriate to the organisation.
           </p>
+
+          <div className="pt-2">
+            <span className="text-xs font-mono font-bold text-[#8B6B23] uppercase tracking-wider block">
+              The MK Healthcare Digital Transformation Framework
+            </span>
+          </div>
         </motion.div>
 
-        {/* INTERACTIVE BLUEPRINT STEP BAR (All 8 Stages) */}
+        {/* INTERACTIVE 6-STAGE SELECTOR BAR */}
         <div className="mb-12">
           <div className="text-center mb-6">
             <span className="text-[11px] font-mono font-extrabold uppercase tracking-widest text-[#8B6B23]">
-              8-Stage Blueprint — Select Stage to View Architecture
+              6-Stage Framework — Select Stage to Inspect Details
             </span>
           </div>
 
-          {/* Desktop Connected 8-Stage Nodes */}
-          <div className="hidden lg:grid grid-cols-8 gap-2 p-3 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 shadow-2xl relative">
-            
-            {BLUEPRINT_STAGES.map((stage) => {
+          {/* Desktop Connected 6-Stage Nodes */}
+          <div className="hidden lg:grid grid-cols-6 gap-3 p-3 rounded-2xl bg-[#0B172A] border border-[#C5A059]/30 shadow-2xl relative">
+            {FRAMEWORK_STAGES.map((stage) => {
               const isActive = stage.id === activeStageId;
               return (
                 <button
                   key={stage.id}
                   onClick={() => setActiveStageId(stage.id)}
-                  className={`p-3 rounded-xl transition-all duration-200 cursor-pointer text-left relative group border ${
+                  className={`p-4 rounded-xl transition-all duration-200 cursor-pointer text-left relative group border ${
                     isActive
                       ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] text-white border-[#D4AF37] shadow-xl ring-1 ring-[#D4AF37]/35 z-10'
                       : 'bg-[#050B18] text-slate-200 hover:bg-[#102240] border-white/10 hover:border-[#C5A059]/35'
@@ -189,7 +179,7 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span className={`text-[10px] font-mono font-bold uppercase tabular-nums ${isActive ? 'text-[#D4AF37]' : 'text-slate-400'}`}>
-                      0{stage.id}
+                      {stage.stageNum}
                     </span>
                     {isActive && (
                       <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
@@ -197,186 +187,174 @@ export const GrowthFramework: React.FC<FrameworkProps> = ({ onOpenAuditModal }) 
                   </div>
 
                   <div className="text-xs font-extrabold truncate text-white">
-                    {stage.stageName}
+                    {stage.title}
                   </div>
                   <div className={`text-[9px] truncate mt-0.5 ${isActive ? 'text-slate-200' : 'text-slate-400'}`}>
-                    {stage.title}
+                    {stage.subtitle}
                   </div>
                 </button>
               );
             })}
-
           </div>
 
           {/* Mobile Responsive Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:hidden gap-2">
-            {BLUEPRINT_STAGES.map((stage) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:hidden gap-2">
+            {FRAMEWORK_STAGES.map((stage) => {
               const isActive = stage.id === activeStageId;
               return (
                 <button
                   key={stage.id}
                   onClick={() => setActiveStageId(stage.id)}
-                  className={`p-2.5 rounded-xl text-left transition-all border ${
+                  className={`p-3 rounded-xl text-left transition-all border ${
                     isActive
                       ? 'bg-gradient-to-br from-[#16437E] via-[#123668] to-[#0A2246] border-[#D4AF37] text-white shadow-md ring-1 ring-[#D4AF37]/30'
                       : 'bg-[#0B172A] border-white/10 text-slate-200'
                   }`}
                 >
-                  <div className="text-[9px] font-mono text-[#D4AF37] font-bold">0{stage.id}</div>
-                  <div className="text-xs font-bold truncate">{stage.stageName}</div>
+                  <div className="text-[10px] font-mono text-[#D4AF37] font-bold">{stage.stageNum}</div>
+                  <div className="text-xs font-bold truncate mt-0.5">{stage.title}</div>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Active Stage Interactive Blueprint Details */}
+        {/* Active Stage Details Panel */}
         <motion.div 
           key={activeStage.id}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="rounded-3xl p-6 sm:p-10 border border-[#C5A059]/40 shadow-2xl bg-[#0B172A] text-white relative overflow-hidden mb-16"
+          className="rounded-3xl p-6 sm:p-10 border border-[#C5A059]/40 shadow-2xl bg-[#0B172A] text-white relative overflow-hidden mb-20"
         >
-          
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* Left Column: Stage Purpose & Deliverables */}
             <div className="lg:col-span-7 space-y-6">
-              
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-2">
                   <span className="px-3 py-1 rounded-full bg-[#050B18] text-[#D4AF37] border border-[#C5A059]/40 font-mono text-xs font-bold uppercase tracking-wider">
-                    Stage 0{activeStage.id} // {activeStage.stageName}
+                    Stage {activeStage.stageNum} // {activeStage.title}
                   </span>
-                  <span className="text-xs font-semibold text-[#D4AF37] bg-[#050B18] px-3 py-1 rounded-full border border-[#C5A059]/30">
-                    {activeStage.ipName}
+                  <span className="text-xs text-slate-300 font-mono">
+                    {activeStage.subtitle}
                   </span>
                 </div>
-
-                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-display">
+                <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
                   {activeStage.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-[#60A5FA] mt-1">
-                  {activeStage.subtitle}
-                </p>
               </div>
 
-              {/* Purpose Box */}
-              <div className="p-4 rounded-xl bg-[#050B18] border border-white/10">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37] block mb-1">
-                  Blueprint Purpose
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+                {activeStage.description}
+              </p>
+
+              <div className="space-y-3 pt-2">
+                <span className="text-xs font-mono font-bold text-[#D4AF37] uppercase tracking-wider block">
+                  Focus Areas
                 </span>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-semibold">
-                  "{activeStage.purpose}"
+                <ul className="space-y-2 text-sm text-slate-200">
+                  {activeStage.focusAreas.map((area, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-white/10">
+                <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">
+                  Stage Outcome
+                </span>
+                <p className="text-sm text-slate-200 font-medium mt-1">
+                  {activeStage.outcome}
                 </p>
               </div>
-
-              {/* Deliverables */}
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Stage Deliverables:</span>
-                </h4>
-                <div className="space-y-2">
-                  {activeStage.deliverables.map((deliv, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-200 p-2.5 rounded-lg bg-[#050B18] border border-white/10 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                      <span>{deliv}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
             </div>
 
-            {/* Right Column: Key Metrics & System Advantage */}
-            <div className="lg:col-span-5 space-y-6">
-              
-              {/* Target Benchmark Box */}
-              <div className="p-5 rounded-2xl bg-[#050B18] border border-[#C5A059]/30 space-y-2">
-                <span className="text-[10px] font-mono font-bold text-[#D4AF37] uppercase tracking-wider block">
-                  TARGET BENCHMARK METRIC
-                </span>
-                <div className="text-xl font-bold text-white font-display">
-                  {activeStage.metrics}
+            <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-[#050B18] border border-[#C5A059]/30 h-full space-y-6">
+              <div className="space-y-4">
+                <div className="w-10 h-10 rounded-xl bg-[#C5A059]/15 border border-[#C5A059]/30 flex items-center justify-center text-[#D4AF37]">
+                  <Compass className="w-5 h-5" />
                 </div>
-              </div>
-
-              {/* System Advantage */}
-              <div className="p-5 rounded-2xl bg-[#1877F2]/10 border border-[#1877F2]/30 space-y-2">
-                <span className="text-[10px] font-mono font-bold text-[#60A5FA] uppercase tracking-wider block flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#60A5FA]" />
-                  <span>SYSTEM ADVANTAGE</span>
-                </span>
-                <p className="text-xs text-slate-200 leading-relaxed font-medium">
-                  {activeStage.systemAdvantage}
+                <h4 className="font-display font-bold text-white text-lg">
+                  Framework Methodology
+                </h4>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Every stage is executed with rigorous attention to accuracy, transparency, operational feasibility and appropriate institutional review.
                 </p>
               </div>
 
-              {/* Stage Call-to-Action & Navigation Controls */}
-              <div className="pt-2 space-y-3">
-                <button
-                  onClick={onOpenAuditModal}
-                  className="w-full btn-gold-primary py-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg"
-                >
-                  <span>Inquire About Stage 0{activeStage.id}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <div className="flex gap-2">
-                  <button
-                    disabled={activeStageId === 1}
-                    onClick={() => setActiveStageId(prev => Math.max(1, prev - 1))}
-                    className="flex-1 py-2.5 rounded-xl bg-[#050B18] text-slate-200 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all border border-white/10 cursor-pointer inline-flex items-center justify-center gap-1.5"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Prev Stage</span>
-                  </button>
-                  <button
-                    disabled={activeStageId === BLUEPRINT_STAGES.length}
-                    onClick={() => setActiveStageId(prev => Math.min(BLUEPRINT_STAGES.length, prev + 1))}
-                    className="flex-1 py-2.5 rounded-xl bg-[#050B18] text-[#D4AF37] border border-[#C5A059]/40 font-bold text-xs uppercase tracking-wider hover:bg-[#102240] disabled:opacity-30 transition-all cursor-pointer shadow-md inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span>Next Stage</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
+              <button
+                type="button"
+                onClick={onOpenAuditModal}
+                className="btn-gold-primary w-full py-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Discuss Your Digital Priorities</span>
+                <ArrowRight className="w-4 h-4 text-[#0A192F]" />
+              </button>
             </div>
 
           </div>
-
         </motion.div>
 
-        {/* High-Impact Closing CTA Banner */}
-        <div className="p-8 sm:p-12 rounded-2xl bg-[#0B172A] text-white text-center max-w-4xl mx-auto shadow-2xl relative border border-[#C5A059]/40">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#050B18] border border-[#C5A059]/40 text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Strategic System Deployment</span>
+        {/* RESPONSIBLE DIGITAL IMPLEMENTATION (GOVERNANCE SECTION) */}
+        <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-3xl bg-[#0B172A] border border-[#C5A059]/40 shadow-2xl space-y-8 text-white">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102240] border border-[#C5A059]/30 text-[#D4AF37] text-xs font-mono uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Governance & Accountability</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
+              Responsible Digital Implementation
+            </h3>
+            <p className="text-slate-300 text-sm max-w-2xl mx-auto">
+              Our working methodology is built upon strict governance principles designed to protect organizational integrity, data privacy, and clinical accountability.
+            </p>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white mb-3">
-            Ready to Build Your Healthcare Growth System?
-          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-200">
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Accurate and verified institutional information.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Appropriate medical review of healthcare educational content.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Professional and institutional accountability.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Patient privacy, confidentiality and applicable data safeguards.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Human oversight in appropriate AI-supported workflows.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>Client approvals and clearly documented responsibilities.</span>
+            </div>
+            <div className="p-4 rounded-xl bg-[#050B18] border border-white/10 flex items-start gap-3 md:col-span-2">
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <span>No misleading or prohibited promotional communication.</span>
+            </div>
+          </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-            We partner with ambitious healthcare organizations serious about building measurable, long-term business growth.
-          </p>
-
-          <button
-            onClick={onOpenAuditModal}
-            className="btn-gold-primary px-8 py-4 rounded-xl text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4 text-[#0A192F]" />
-            <span>Book Discovery Call</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="p-6 rounded-2xl bg-[#050B18] border border-[#C5A059]/30 space-y-3 text-xs text-slate-300 leading-relaxed">
+            <p className="font-semibold text-white">
+              Responsibility Clarification:
+            </p>
+            <p>
+              MK Digitalverse is responsible for the agreed digital strategy, technology, website development and implementation. Healthcare organisations remain responsible for clinical accuracy, institutional authorisation and appropriate professional approvals. Client-specific legal or regulatory interpretations should be reviewed by suitably qualified professionals.
+            </p>
+          </div>
         </div>
 
       </div>
-
     </section>
   );
 };
